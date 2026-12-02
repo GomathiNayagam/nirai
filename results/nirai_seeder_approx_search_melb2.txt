@@ -1,0 +1,10 @@
+
+=== approximate search test: 20000 reads, v2, K=3 V=3, HNSW M=32 efSearch=64, 4 threads ===
+  5000 reads, bank 126087, search seconds so far: exact 31, hnsw 4
+  10000 reads, bank 247495, search seconds so far: exact 226, hnsw 10
+  15000 reads, bank 410398, search seconds so far: exact 723, hnsw 19
+  20000 reads, bank 558955, search seconds so far: exact 1425, hnsw 28
+exact  reported   22187 (labelled 19673) precision  90.3% | recall 300-500  58.6  500-1000  85.4  1-2kb  96.8  2kb+  98.7 | search 1425s = 71.3 ms/read, add 1s
+hnsw   reported   21744 (labelled 19262) precision  90.1% | recall 300-500  56.7  500-1000  84.1  1-2kb  96.5  2kb+  98.7 | search 28s = 1.4 ms/read, add 92s
+share of exact pairs also found by HNSW 97.3%; HNSW-only pairs 156
+APPROX_DONE

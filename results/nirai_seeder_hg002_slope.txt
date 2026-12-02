@@ -1,0 +1,75 @@
+
+=== slope vs fixed chain check (v3, slope prefilter, first 100 files), region chr20: reads 25492, region reads 7568, true region pairs 3938, votes file /data/nirai/hg002_time/zs_votes_v3s_100.pkl ===
+fixed tol=0.1 V=3: reported   1110 precision  68.3% | recall 300-500 0.6 500-1k 2.3 1-2k 8.1 2-4k 25.9 4k+ 50.7 | >=2kb by speed ratio 1-1.1 72.4 1.1-1.2 62.4 1.2-1.4 30.9 1.4+ 4.6
+fixed tol=0.1 V=4: reported    756 precision  79.5% | recall 300-500 0.1 500-1k 1.0 1-2k 3.3 2-4k 17.0 4k+ 43.4 | >=2kb by speed ratio 1-1.1 65.4 1.1-1.2 53.5 1.2-1.4 17.0 1.4+ 1.7
+fixed tol=0.1 V=5: reported    597 precision  84.1% | recall 300-500 0.0 500-1k 0.0 1-2k 1.8 2-4k 10.9 4k+ 38.0 | >=2kb by speed ratio 1-1.1 59.3 1.1-1.2 42.6 1.2-1.4 11.2 1.4+ 1.2
+fixed tol=0.05 V=3: reported   1004 precision  68.9% | recall 300-500 0.6 500-1k 2.3 1-2k 7.5 2-4k 24.1 4k+ 46.4 | >=2kb by speed ratio 1-1.1 70.7 1.1-1.2 53.9 1.2-1.4 23.9 1.4+ 4.1
+fixed tol=0.05 V=4: reported    669 precision  80.6% | recall 300-500 0.1 500-1k 1.0 1-2k 3.1 2-4k 16.0 4k+ 38.5 | >=2kb by speed ratio 1-1.1 63.4 1.1-1.2 41.1 1.2-1.4 12.4 1.4+ 1.4
+fixed tol=0.05 V=5: reported    493 precision  84.8% | recall 300-500 0.0 500-1k 0.0 1-2k 1.8 2-4k 9.5 4k+ 31.8 | >=2kb by speed ratio 1-1.1 54.9 1.1-1.2 27.5 1.2-1.4 7.7 1.4+ 1.2
+slope tol=0.1 V=3: reported   1345 precision  68.3% | recall 300-500 0.6 500-1k 2.3 1-2k 8.6 2-4k 27.6 4k+ 63.5 | >=2kb by speed ratio 1-1.1 73.6 1.1-1.2 71.3 1.2-1.4 52.1 1.4+ 21.2
+slope tol=0.1 V=4: reported    952 precision  79.6% | recall 300-500 0.1 500-1k 1.0 1-2k 3.5 2-4k 18.0 4k+ 56.3 | >=2kb by speed ratio 1-1.1 66.5 1.1-1.2 64.3 1.2-1.4 44.4 1.4+ 12.2
+slope tol=0.1 V=5: reported    769 precision  84.8% | recall 300-500 0.0 500-1k 0.0 1-2k 2.0 2-4k 11.6 4k+ 50.5 | >=2kb by speed ratio 1-1.1 60.6 1.1-1.2 55.0 1.2-1.4 37.8 1.4+ 9.0
+slope tol=0.05 V=3: reported   1307 precision  69.1% | recall 300-500 0.6 500-1k 2.3 1-2k 8.1 2-4k 27.2 4k+ 62.7 | >=2kb by speed ratio 1-1.1 73.0 1.1-1.2 70.9 1.2-1.4 51.7 1.4+ 20.0
+slope tol=0.05 V=4: reported    920 precision  80.8% | recall 300-500 0.1 500-1k 1.0 1-2k 3.5 2-4k 17.3 4k+ 55.2 | >=2kb by speed ratio 1-1.1 66.1 1.1-1.2 62.8 1.2-1.4 42.1 1.4+ 11.6
+slope tol=0.05 V=5: reported    737 precision  85.9% | recall 300-500 0.0 500-1k 0.0 1-2k 2.0 2-4k 11.6 4k+ 48.9 | >=2kb by speed ratio 1-1.1 59.1 1.1-1.2 53.1 1.2-1.4 35.9 1.4+ 9.0
+SLOPEEVAL_DONE
+
+=== slope vs fixed chain check (v4_slope), region chr20: reads 25492, region reads 7568, true region pairs 3938, votes file /data/nirai/hg002_time/zs_votes_v4s_100.pkl ===
+fixed tol=0.1 V=3: reported   1089 precision  69.3% | recall 300-500 0.2 500-1k 2.3 1-2k 7.3 2-4k 25.2 4k+ 51.0 | >=2kb by speed ratio 1-1.1 73.6 1.1-1.2 62.8 1.2-1.4 30.5 1.4+ 3.5
+fixed tol=0.1 V=4: reported    745 precision  80.3% | recall 300-500 0.0 500-1k 1.2 1-2k 2.4 2-4k 16.7 4k+ 43.2 | >=2kb by speed ratio 1-1.1 65.7 1.1-1.2 53.1 1.2-1.4 16.2 1.4+ 1.4
+fixed tol=0.1 V=5: reported    589 precision  84.2% | recall 300-500 0.0 500-1k 0.0 1-2k 1.5 2-4k 10.5 4k+ 38.1 | >=2kb by speed ratio 1-1.1 59.8 1.1-1.2 43.0 1.2-1.4 10.4 1.4+ 0.9
+fixed tol=0.05 V=3: reported    998 precision  69.9% | recall 300-500 0.2 500-1k 2.3 1-2k 6.8 2-4k 23.8 4k+ 47.2 | >=2kb by speed ratio 1-1.1 72.2 1.1-1.2 56.6 1.2-1.4 23.2 1.4+ 2.6
+fixed tol=0.05 V=4: reported    641 precision  80.7% | recall 300-500 0.0 500-1k 1.2 1-2k 2.4 2-4k 14.3 4k+ 37.5 | >=2kb by speed ratio 1-1.1 62.4 1.1-1.2 38.4 1.2-1.4 11.2 1.4+ 1.2
+fixed tol=0.05 V=5: reported    492 precision  84.8% | recall 300-500 0.0 500-1k 0.0 1-2k 1.3 2-4k 9.2 4k+ 32.4 | >=2kb by speed ratio 1-1.1 56.5 1.1-1.2 27.5 1.2-1.4 6.9 1.4+ 0.9
+slope tol=0.1 V=3: reported   1348 precision  70.0% | recall 300-500 0.2 500-1k 2.3 1-2k 7.5 2-4k 27.6 4k+ 66.4 | >=2kb by speed ratio 1-1.1 74.4 1.1-1.2 69.8 1.2-1.4 56.0 1.4+ 27.2
+slope tol=0.1 V=4: reported    969 precision  81.0% | recall 300-500 0.0 500-1k 1.2 1-2k 2.9 2-4k 19.0 4k+ 58.2 | >=2kb by speed ratio 1-1.1 66.7 1.1-1.2 62.4 1.2-1.4 45.9 1.4+ 18.8
+slope tol=0.1 V=5: reported    789 precision  84.4% | recall 300-500 0.0 500-1k 0.0 1-2k 1.5 2-4k 11.9 4k+ 52.4 | >=2kb by speed ratio 1-1.1 60.8 1.1-1.2 57.0 1.2-1.4 40.2 1.4+ 11.6
+slope tol=0.05 V=3: reported   1322 precision  70.7% | recall 300-500 0.2 500-1k 2.3 1-2k 7.3 2-4k 27.2 4k+ 65.8 | >=2kb by speed ratio 1-1.1 74.0 1.1-1.2 69.8 1.2-1.4 55.6 1.4+ 26.1
+slope tol=0.05 V=4: reported    939 precision  81.5% | recall 300-500 0.0 500-1k 1.2 1-2k 2.9 2-4k 17.7 4k+ 57.2 | >=2kb by speed ratio 1-1.1 66.1 1.1-1.2 60.5 1.2-1.4 44.4 1.4+ 18.0
+slope tol=0.05 V=5: reported    763 precision  84.7% | recall 300-500 0.0 500-1k 0.0 1-2k 1.5 2-4k 11.6 4k+ 50.8 | >=2kb by speed ratio 1-1.1 59.8 1.1-1.2 54.7 1.2-1.4 37.8 1.4+ 11.6
+SLOPEEVAL_DONE
+
+=== slope vs fixed chain check (v4_stride250), region chr20: reads 25492, region reads 7568, true region pairs 3938, votes file /data/nirai/hg002_time/zs_votes_v4s250_100.pkl ===
+fixed tol=0.1 V=3: reported   2937 precision  50.8% | recall 300-500 4.2 500-1k 14.8 1-2k 36.7 2-4k 62.6 4k+ 75.9 | >=2kb by speed ratio 1-1.1 92.9 1.1-1.2 88.0 1.2-1.4 72.2 1.4+ 34.2
+fixed tol=0.1 V=4: reported   1932 precision  65.0% | recall 300-500 1.7 500-1k 9.1 1-2k 26.6 2-4k 51.7 4k+ 69.5 | >=2kb by speed ratio 1-1.1 89.6 1.1-1.2 84.1 1.2-1.4 62.9 1.4+ 19.7
+fixed tol=0.1 V=5: reported   1482 precision  72.5% | recall 300-500 0.3 500-1k 4.9 1-2k 20.7 2-4k 47.6 4k+ 63.2 | >=2kb by speed ratio 1-1.1 87.8 1.1-1.2 80.2 1.2-1.4 51.7 1.4+ 10.7
+fixed tol=0.05 V=3: reported   2826 precision  51.7% | recall 300-500 4.2 500-1k 14.6 1-2k 35.6 2-4k 59.9 4k+ 74.4 | >=2kb by speed ratio 1-1.1 91.7 1.1-1.2 87.2 1.2-1.4 69.9 1.4+ 31.3
+fixed tol=0.05 V=4: reported   1844 precision  65.7% | recall 300-500 1.7 500-1k 8.9 1-2k 25.1 2-4k 50.0 4k+ 67.5 | >=2kb by speed ratio 1-1.1 88.4 1.1-1.2 82.2 1.2-1.4 60.2 1.4+ 17.1
+fixed tol=0.05 V=5: reported   1378 precision  73.8% | recall 300-500 0.3 500-1k 4.7 1-2k 19.3 2-4k 43.2 4k+ 60.3 | >=2kb by speed ratio 1-1.1 86.2 1.1-1.2 76.0 1.2-1.4 44.0 1.4+ 9.3
+slope tol=0.1 V=3: reported   3202 precision  50.7% | recall 300-500 4.2 500-1k 15.0 1-2k 38.0 2-4k 68.0 4k+ 85.0 | >=2kb by speed ratio 1-1.1 93.1 1.1-1.2 89.9 1.2-1.4 80.7 1.4+ 58.6
+slope tol=0.1 V=4: reported   2192 precision  65.0% | recall 300-500 1.7 500-1k 8.9 1-2k 28.8 2-4k 57.1 4k+ 82.1 | >=2kb by speed ratio 1-1.1 90.4 1.1-1.2 87.2 1.2-1.4 74.9 1.4+ 50.4
+slope tol=0.1 V=5: reported   1738 precision  73.7% | recall 300-500 0.3 500-1k 5.0 1-2k 21.5 2-4k 52.4 4k+ 80.0 | >=2kb by speed ratio 1-1.1 88.6 1.1-1.2 84.1 1.2-1.4 71.8 1.4+ 47.2
+slope tol=0.05 V=3: reported   3157 precision  51.0% | recall 300-500 4.2 500-1k 14.9 1-2k 37.6 2-4k 67.0 4k+ 84.4 | >=2kb by speed ratio 1-1.1 92.7 1.1-1.2 89.9 1.2-1.4 79.9 1.4+ 57.1
+slope tol=0.05 V=4: reported   2161 precision  65.6% | recall 300-500 1.7 500-1k 8.7 1-2k 28.4 2-4k 56.8 4k+ 81.9 | >=2kb by speed ratio 1-1.1 90.2 1.1-1.2 87.2 1.2-1.4 74.5 1.4+ 50.1
+slope tol=0.05 V=5: reported   1701 precision  74.1% | recall 300-500 0.3 500-1k 5.0 1-2k 20.4 2-4k 50.3 4k+ 79.2 | >=2kb by speed ratio 1-1.1 87.4 1.1-1.2 83.3 1.2-1.4 71.0 1.4+ 46.1
+SLOPEEVAL_DONE
+
+=== slope vs fixed chain check (v4_sim70), region chr20: reads 25492, region reads 7568, true region pairs 3938, votes file /data/nirai/hg002_time/zs_votes_v4_sim70.pkl ===
+fixed tol=0.1 V=3: reported   9803 precision  20.6% | recall 300-500 9.1 500-1k 33.8 1-2k 61.5 2-4k 83.7 4k+ 85.5 | >=2kb by speed ratio 1-1.1 97.2 1.1-1.2 96.5 1.2-1.4 90.0 1.4+ 55.7
+fixed tol=0.1 V=4: reported   5369 precision  31.0% | recall 300-500 3.8 500-1k 20.8 1-2k 48.4 2-4k 77.6 4k+ 78.6 | >=2kb by speed ratio 1-1.1 96.5 1.1-1.2 95.3 1.2-1.4 84.6 1.4+ 35.1
+fixed tol=0.1 V=5: reported   3585 precision  40.0% | recall 300-500 1.1 500-1k 12.2 1-2k 39.1 2-4k 72.4 4k+ 73.8 | >=2kb by speed ratio 1-1.1 96.1 1.1-1.2 94.2 1.2-1.4 76.8 1.4+ 23.2
+fixed tol=0.05 V=3: reported   8741 precision  22.6% | recall 300-500 9.0 500-1k 32.1 1-2k 59.1 2-4k 82.0 4k+ 84.9 | >=2kb by speed ratio 1-1.1 97.0 1.1-1.2 96.5 1.2-1.4 89.2 1.4+ 53.3
+fixed tol=0.05 V=4: reported   4618 precision  34.1% | recall 300-500 3.8 500-1k 19.8 1-2k 42.2 2-4k 71.8 4k+ 76.4 | >=2kb by speed ratio 1-1.1 96.3 1.1-1.2 93.0 1.2-1.4 78.4 1.4+ 30.1
+fixed tol=0.05 V=5: reported   3010 precision  43.6% | recall 300-500 1.1 500-1k 11.7 1-2k 31.9 2-4k 66.0 4k+ 68.8 | >=2kb by speed ratio 1-1.1 95.1 1.1-1.2 90.7 1.2-1.4 63.3 1.4+ 16.5
+slope tol=0.1 V=3: reported  12075 precision  18.4% | recall 300-500 9.2 500-1k 37.2 1-2k 73.2 2-4k 91.8 4k+ 92.2 | >=2kb by speed ratio 1-1.1 97.4 1.1-1.2 96.5 1.2-1.4 92.7 1.4+ 80.9
+slope tol=0.1 V=4: reported   6708 precision  28.9% | recall 300-500 3.8 500-1k 22.8 1-2k 60.9 2-4k 90.1 4k+ 91.4 | >=2kb by speed ratio 1-1.1 96.7 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 78.3
+slope tol=0.1 V=5: reported   4514 precision  38.2% | recall 300-500 1.1 500-1k 13.1 1-2k 47.0 2-4k 86.1 4k+ 90.5 | >=2kb by speed ratio 1-1.1 96.3 1.1-1.2 95.3 1.2-1.4 90.7 1.4+ 74.5
+slope tol=0.05 V=3: reported  11583 precision  19.0% | recall 300-500 9.2 500-1k 36.8 1-2k 72.3 2-4k 91.8 4k+ 91.8 | >=2kb by speed ratio 1-1.1 97.2 1.1-1.2 96.5 1.2-1.4 92.7 1.4+ 80.0
+slope tol=0.05 V=4: reported   6267 precision  30.5% | recall 300-500 3.8 500-1k 22.5 1-2k 57.8 2-4k 89.1 4k+ 91.0 | >=2kb by speed ratio 1-1.1 96.5 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 76.5
+slope tol=0.05 V=5: reported   4200 precision  40.5% | recall 300-500 1.1 500-1k 12.6 1-2k 44.4 2-4k 85.7 4k+ 90.1 | >=2kb by speed ratio 1-1.1 96.3 1.1-1.2 95.0 1.2-1.4 90.3 1.4+ 73.6
+SLOPEEVAL_DONE
+
+=== slope vs fixed chain check (v5_sim70), region chr20: reads 25492, region reads 7568, true region pairs 3938, votes file /data/nirai/hg002_time/zs_votes_v5_sim70.pkl ===
+fixed tol=0.1 V=3: reported   9650 precision  19.7% | recall 300-500 7.3 500-1k 27.9 1-2k 57.4 2-4k 83.0 4k+ 84.2 | >=2kb by speed ratio 1-1.1 96.7 1.1-1.2 96.1 1.2-1.4 88.4 1.4+ 53.0
+fixed tol=0.1 V=4: reported   5269 precision  30.1% | recall 300-500 3.3 500-1k 18.5 1-2k 45.1 2-4k 75.9 4k+ 76.7 | >=2kb by speed ratio 1-1.1 96.1 1.1-1.2 94.6 1.2-1.4 83.4 1.4+ 29.9
+fixed tol=0.1 V=5: reported   3488 precision  39.6% | recall 300-500 1.2 500-1k 11.4 1-2k 34.7 2-4k 70.1 4k+ 72.5 | >=2kb by speed ratio 1-1.1 95.3 1.1-1.2 93.0 1.2-1.4 74.9 1.4+ 20.6
+fixed tol=0.05 V=3: reported   8551 precision  21.6% | recall 300-500 7.3 500-1k 26.8 1-2k 54.1 2-4k 80.6 4k+ 82.7 | >=2kb by speed ratio 1-1.1 96.3 1.1-1.2 95.3 1.2-1.4 86.5 1.4+ 49.3
+fixed tol=0.05 V=4: reported   4511 precision  33.3% | recall 300-500 3.3 500-1k 17.3 1-2k 39.1 2-4k 69.0 4k+ 74.4 | >=2kb by speed ratio 1-1.1 95.1 1.1-1.2 91.9 1.2-1.4 75.3 1.4+ 26.7
+fixed tol=0.05 V=5: reported   2914 precision  43.1% | recall 300-500 1.2 500-1k 10.9 1-2k 27.7 2-4k 60.5 4k+ 67.9 | >=2kb by speed ratio 1-1.1 93.9 1.1-1.2 87.2 1.2-1.4 62.2 1.4+ 14.5
+slope tol=0.1 V=3: reported  12073 precision  17.5% | recall 300-500 7.5 500-1k 31.5 1-2k 68.4 2-4k 91.2 4k+ 91.5 | >=2kb by speed ratio 1-1.1 97.0 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 79.1
+slope tol=0.1 V=4: reported   6620 precision  28.1% | recall 300-500 3.3 500-1k 20.0 1-2k 54.9 2-4k 90.1 4k+ 90.8 | >=2kb by speed ratio 1-1.1 96.5 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 76.5
+slope tol=0.1 V=5: reported   4402 precision  37.9% | recall 300-500 1.2 500-1k 11.9 1-2k 42.0 2-4k 83.3 4k+ 90.2 | >=2kb by speed ratio 1-1.1 95.5 1.1-1.2 95.0 1.2-1.4 89.2 1.4+ 73.9
+slope tol=0.05 V=3: reported  11528 precision  18.2% | recall 300-500 7.5 500-1k 30.9 1-2k 67.0 2-4k 91.2 4k+ 91.4 | >=2kb by speed ratio 1-1.1 97.0 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 78.8
+slope tol=0.05 V=4: reported   6179 precision  29.8% | recall 300-500 3.3 500-1k 19.9 1-2k 52.7 2-4k 88.4 4k+ 90.6 | >=2kb by speed ratio 1-1.1 95.9 1.1-1.2 96.5 1.2-1.4 92.3 1.4+ 75.4
+slope tol=0.05 V=5: reported   4081 precision  40.1% | recall 300-500 1.2 500-1k 11.6 1-2k 39.6 2-4k 81.3 4k+ 89.4 | >=2kb by speed ratio 1-1.1 94.9 1.1-1.2 94.2 1.2-1.4 88.4 1.4+ 71.9
+SLOPEEVAL_DONE

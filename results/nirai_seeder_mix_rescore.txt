@@ -1,0 +1,39 @@
+
+=== mix rescore (v4 votes, stride 500): true causal pairs 297783 ===
+-- crowd ON, ranks < 1, V=3: reported 16381, precision 97.8%
+   M1: pair recall (ov>=1kb) 12% | reads with >=1 true partner 3858, of them finding >=1: 49% | mean share of true partners found per read 11% | median true partners 8, median found 0
+   K2: pair recall (ov>=1kb) 43% | reads with >=1 true partner 1217, of them finding >=1: 83% | mean share of true partners found per read 40% | median true partners 11, median found 4
+   K3: pair recall (ov>=1kb) 49% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 42% | median true partners 4, median found 1
+   H4: pair recall (ov>=1kb) 48% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 44% | median true partners 4, median found 1
+   H5: pair recall (ov>=1kb) 48% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 48% | median true partners 2, median found 1
+-- crowd ON, ranks < 3, V=3: reported 21962, precision 97.9%
+   M1: pair recall (ov>=1kb) 19% | reads with >=1 true partner 3858, of them finding >=1: 56% | mean share of true partners found per read 15% | median true partners 8, median found 1
+   K2: pair recall (ov>=1kb) 53% | reads with >=1 true partner 1217, of them finding >=1: 85% | mean share of true partners found per read 48% | median true partners 11, median found 4
+   K3: pair recall (ov>=1kb) 53% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 44% | median true partners 4, median found 2
+   H4: pair recall (ov>=1kb) 51% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 46% | median true partners 4, median found 1
+   H5: pair recall (ov>=1kb) 49% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 49% | median true partners 2, median found 1
+-- crowd ON, ranks < 5, V=3: reported 22551, precision 97.9%
+   M1: pair recall (ov>=1kb) 19% | reads with >=1 true partner 3858, of them finding >=1: 56% | mean share of true partners found per read 15% | median true partners 8, median found 1
+   K2: pair recall (ov>=1kb) 54% | reads with >=1 true partner 1217, of them finding >=1: 85% | mean share of true partners found per read 48% | median true partners 11, median found 5
+   K3: pair recall (ov>=1kb) 53% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 44% | median true partners 4, median found 2
+   H4: pair recall (ov>=1kb) 51% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 46% | median true partners 4, median found 1
+   H5: pair recall (ov>=1kb) 49% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 49% | median true partners 2, median found 1
+-- crowd OFF, ranks < 1, V=3: reported 16727, precision 96.2%
+   M1: pair recall (ov>=1kb) 12% | reads with >=1 true partner 3858, of them finding >=1: 49% | mean share of true partners found per read 11% | median true partners 8, median found 0
+   K2: pair recall (ov>=1kb) 43% | reads with >=1 true partner 1217, of them finding >=1: 83% | mean share of true partners found per read 40% | median true partners 11, median found 4
+   K3: pair recall (ov>=1kb) 49% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 42% | median true partners 4, median found 1
+   H4: pair recall (ov>=1kb) 48% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 45% | median true partners 4, median found 1
+   H5: pair recall (ov>=1kb) 48% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 48% | median true partners 2, median found 1
+-- crowd OFF, ranks < 3, V=3: reported 22783, precision 95.0%
+   M1: pair recall (ov>=1kb) 19% | reads with >=1 true partner 3858, of them finding >=1: 56% | mean share of true partners found per read 15% | median true partners 8, median found 1
+   K2: pair recall (ov>=1kb) 53% | reads with >=1 true partner 1217, of them finding >=1: 85% | mean share of true partners found per read 48% | median true partners 11, median found 4
+   K3: pair recall (ov>=1kb) 53% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 44% | median true partners 4, median found 2
+   H4: pair recall (ov>=1kb) 51% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 47% | median true partners 4, median found 2
+   H5: pair recall (ov>=1kb) 49% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 49% | median true partners 2, median found 1
+-- crowd OFF, ranks < 5, V=3: reported 23707, precision 93.9%
+   M1: pair recall (ov>=1kb) 20% | reads with >=1 true partner 3858, of them finding >=1: 57% | mean share of true partners found per read 15% | median true partners 8, median found 1
+   K2: pair recall (ov>=1kb) 54% | reads with >=1 true partner 1217, of them finding >=1: 85% | mean share of true partners found per read 48% | median true partners 11, median found 5
+   K3: pair recall (ov>=1kb) 53% | reads with >=1 true partner 349, of them finding >=1: 69% | mean share of true partners found per read 44% | median true partners 4, median found 2
+   H4: pair recall (ov>=1kb) 52% | reads with >=1 true partner 491, of them finding >=1: 71% | mean share of true partners found per read 47% | median true partners 4, median found 2
+   H5: pair recall (ov>=1kb) 49% | reads with >=1 true partner 112, of them finding >=1: 64% | mean share of true partners found per read 49% | median true partners 2, median found 1
+MIX_RESCORE_DONE

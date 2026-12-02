@@ -1,0 +1,56 @@
+
+=== repeat rules on saved votes (v3, 3x), region chr20: reads 69604, region reads 21306, true region pairs 26561; genome share in rmsk on chr20 53.0% ===
+true pairs by repeat share of their overlap (<0.1 / 0.1-0.5 / >=0.5), for overlaps >= 2 kb: 126 / 3447 / 4411
+baseline hard crowd 0.08, V=3 : reported   5484 precision  78.5% | recall 300-500 0.6 500-1k 1.7 1-2k 6.4 2-4k 19.3 4k+ 51.1 | >=2kb pairs: repeat-poor (<10% rmsk) 34.9%, repeat-rich (>=50%) 40.9%
+soft G=0.08 hub=0 T=1.5 span>=0: reported  11323 precision  44.2% | recall 300-500 0.6 500-1k 2.0 1-2k 7.1 2-4k 21.1 4k+ 55.9 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 46.8%
+soft G=0.08 hub=0 T=1.5 span>=4000: reported   8530 precision  52.5% | recall 300-500 0.0 500-1k 0.7 1-2k 5.1 2-4k 18.0 4k+ 52.4 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 43.9%
+soft G=0.08 hub=0 T=1.5 span>=8000: reported   7491 precision  54.6% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.8 4k+ 49.8 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 41.0%
+soft G=0.08 hub=0 T=1.5 span>=16000: reported   6257 precision  58.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.4 4k+ 46.8 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 37.8%
+soft G=0.08 hub=0 T=2.0 span>=0: reported   9282 precision  52.8% | recall 300-500 0.6 500-1k 2.0 1-2k 7.1 2-4k 20.7 4k+ 55.4 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 46.1%
+soft G=0.08 hub=0 T=2.0 span>=4000: reported   7451 precision  59.0% | recall 300-500 0.0 500-1k 0.7 1-2k 5.1 2-4k 17.9 4k+ 52.0 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 43.2%
+soft G=0.08 hub=0 T=2.0 span>=8000: reported   6624 precision  60.7% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.7 4k+ 49.4 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 40.4%
+soft G=0.08 hub=0 T=2.0 span>=16000: reported   5657 precision  63.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.3 4k+ 46.4 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 37.2%
+soft G=0.08 hub=0 T=3.0 span>=0: reported   6514 precision  71.1% | recall 300-500 0.6 500-1k 1.7 1-2k 6.5 2-4k 19.6 4k+ 53.2 | >=2kb pairs: repeat-poor (<10% rmsk) 36.5%, repeat-rich (>=50%) 43.4%
+soft G=0.08 hub=0 T=3.0 span>=4000: reported   5779 precision  72.7% | recall 300-500 0.0 500-1k 0.6 1-2k 4.7 2-4k 17.1 4k+ 50.4 | >=2kb pairs: repeat-poor (<10% rmsk) 31.7%, repeat-rich (>=50%) 41.1%
+soft G=0.08 hub=0 T=3.0 span>=8000: reported   5264 precision  73.4% | recall 300-500 0.0 500-1k 0.1 1-2k 2.8 2-4k 14.1 4k+ 47.9 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 38.4%
+soft G=0.08 hub=0 T=3.0 span>=16000: reported   4665 precision  74.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.0 4k+ 45.1 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 35.6%
+soft G=0.08 hub=1 T=1.5 span>=0: reported   8838 precision  54.5% | recall 300-500 0.6 500-1k 2.0 1-2k 7.0 2-4k 20.8 4k+ 54.8 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 45.2%
+soft G=0.08 hub=1 T=1.5 span>=4000: reported   7074 precision  61.0% | recall 300-500 0.0 500-1k 0.7 1-2k 5.0 2-4k 17.9 4k+ 51.4 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 42.3%
+soft G=0.08 hub=1 T=1.5 span>=8000: reported   6315 precision  62.4% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.7 4k+ 48.7 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 39.4%
+soft G=0.08 hub=1 T=1.5 span>=16000: reported   5398 precision  65.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.3 4k+ 45.8 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 36.4%
+soft G=0.08 hub=1 T=2.0 span>=0: reported   7256 precision  65.2% | recall 300-500 0.6 500-1k 2.0 1-2k 7.0 2-4k 20.5 4k+ 54.2 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 44.5%
+soft G=0.08 hub=1 T=2.0 span>=4000: reported   6106 precision  69.5% | recall 300-500 0.0 500-1k 0.6 1-2k 5.0 2-4k 17.9 4k+ 50.9 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 41.7%
+soft G=0.08 hub=1 T=2.0 span>=8000: reported   5506 precision  70.4% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.6 4k+ 48.3 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 38.9%
+soft G=0.08 hub=1 T=2.0 span>=16000: reported   4819 precision  71.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.2 4k+ 45.4 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 35.8%
+soft G=0.08 hub=1 T=3.0 span>=0: reported   5534 precision  79.0% | recall 300-500 0.5 500-1k 1.6 1-2k 6.1 2-4k 18.5 4k+ 51.2 | >=2kb pairs: repeat-poor (<10% rmsk) 33.3%, repeat-rich (>=50%) 41.3%
+soft G=0.08 hub=1 T=3.0 span>=4000: reported   5002 precision  79.8% | recall 300-500 0.0 500-1k 0.6 1-2k 4.4 2-4k 16.2 4k+ 48.8 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 39.2%
+soft G=0.08 hub=1 T=3.0 span>=8000: reported   4599 precision  79.9% | recall 300-500 0.0 500-1k 0.1 1-2k 2.6 2-4k 13.5 4k+ 46.6 | >=2kb pairs: repeat-poor (<10% rmsk) 28.6%, repeat-rich (>=50%) 36.8%
+soft G=0.08 hub=1 T=3.0 span>=16000: reported   4125 precision  80.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.4 2-4k 8.6 4k+ 43.9 | >=2kb pairs: repeat-poor (<10% rmsk) 23.0%, repeat-rich (>=50%) 34.1%
+soft G=0.15 hub=0 T=1.5 span>=0: reported   7398 precision  64.9% | recall 300-500 0.6 500-1k 1.9 1-2k 7.0 2-4k 20.6 4k+ 54.8 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 45.3%
+soft G=0.15 hub=0 T=1.5 span>=4000: reported   6272 precision  68.8% | recall 300-500 0.0 500-1k 0.6 1-2k 5.0 2-4k 18.0 4k+ 51.5 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 42.4%
+soft G=0.15 hub=0 T=1.5 span>=8000: reported   5653 precision  69.7% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.7 4k+ 48.7 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 39.5%
+soft G=0.15 hub=0 T=1.5 span>=16000: reported   4952 precision  71.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.2 4k+ 45.8 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 36.4%
+soft G=0.15 hub=0 T=2.0 span>=0: reported   6303 precision  74.1% | recall 300-500 0.6 500-1k 1.8 1-2k 6.9 2-4k 20.2 4k+ 53.8 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 44.1%
+soft G=0.15 hub=0 T=2.0 span>=4000: reported   5581 precision  75.6% | recall 300-500 0.0 500-1k 0.6 1-2k 4.9 2-4k 17.8 4k+ 50.8 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 41.5%
+soft G=0.15 hub=0 T=2.0 span>=8000: reported   5073 precision  76.0% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.6 4k+ 48.1 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 38.7%
+soft G=0.15 hub=0 T=2.0 span>=16000: reported   4500 precision  76.6% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.1 4k+ 45.2 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 35.6%
+soft G=0.15 hub=0 T=3.0 span>=0: reported   5012 precision  81.3% | recall 300-500 0.5 500-1k 1.3 1-2k 4.9 2-4k 15.9 4k+ 48.9 | >=2kb pairs: repeat-poor (<10% rmsk) 33.3%, repeat-rich (>=50%) 38.8%
+soft G=0.15 hub=0 T=3.0 span>=4000: reported   4656 precision  81.7% | recall 300-500 0.0 500-1k 0.4 1-2k 3.7 2-4k 14.6 4k+ 47.3 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 37.6%
+soft G=0.15 hub=0 T=3.0 span>=8000: reported   4336 precision  81.8% | recall 300-500 0.0 500-1k 0.0 1-2k 2.1 2-4k 12.4 4k+ 45.4 | >=2kb pairs: repeat-poor (<10% rmsk) 28.6%, repeat-rich (>=50%) 35.6%
+soft G=0.15 hub=0 T=3.0 span>=16000: reported   3953 precision  81.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.3 2-4k 8.1 4k+ 43.1 | >=2kb pairs: repeat-poor (<10% rmsk) 23.0%, repeat-rich (>=50%) 33.5%
+soft G=0.15 hub=1 T=1.5 span>=0: reported   6314 precision  73.3% | recall 300-500 0.6 500-1k 1.9 1-2k 6.9 2-4k 20.4 4k+ 53.6 | >=2kb pairs: repeat-poor (<10% rmsk) 37.3%, repeat-rich (>=50%) 43.6%
+soft G=0.15 hub=1 T=1.5 span>=4000: reported   5464 precision  76.0% | recall 300-500 0.0 500-1k 0.6 1-2k 5.0 2-4k 17.9 4k+ 50.3 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 40.8%
+soft G=0.15 hub=1 T=1.5 span>=8000: reported   4949 precision  76.5% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.6 4k+ 47.6 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 38.0%
+soft G=0.15 hub=1 T=1.5 span>=16000: reported   4385 precision  76.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.2 4k+ 44.7 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 34.9%
+soft G=0.15 hub=1 T=2.0 span>=0: reported   5693 precision  79.4% | recall 300-500 0.6 500-1k 1.8 1-2k 6.8 2-4k 19.9 4k+ 52.8 | >=2kb pairs: repeat-poor (<10% rmsk) 36.5%, repeat-rich (>=50%) 42.7%
+soft G=0.15 hub=1 T=2.0 span>=4000: reported   5083 precision  80.3% | recall 300-500 0.0 500-1k 0.6 1-2k 4.9 2-4k 17.6 4k+ 49.9 | >=2kb pairs: repeat-poor (<10% rmsk) 32.5%, repeat-rich (>=50%) 40.2%
+soft G=0.15 hub=1 T=2.0 span>=8000: reported   4636 precision  80.4% | recall 300-500 0.0 500-1k 0.1 1-2k 2.9 2-4k 14.5 4k+ 47.3 | >=2kb pairs: repeat-poor (<10% rmsk) 30.2%, repeat-rich (>=50%) 37.5%
+soft G=0.15 hub=1 T=2.0 span>=16000: reported   4128 precision  80.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.5 2-4k 9.1 4k+ 44.4 | >=2kb pairs: repeat-poor (<10% rmsk) 23.8%, repeat-rich (>=50%) 34.5%
+soft G=0.15 hub=1 T=3.0 span>=0: reported   4657 precision  83.4% | recall 300-500 0.4 500-1k 1.2 1-2k 4.4 2-4k 15.2 4k+ 47.6 | >=2kb pairs: repeat-poor (<10% rmsk) 31.0%, repeat-rich (>=50%) 37.4%
+soft G=0.15 hub=1 T=3.0 span>=4000: reported   4359 precision  83.3% | recall 300-500 0.0 500-1k 0.4 1-2k 3.4 2-4k 14.0 4k+ 46.2 | >=2kb pairs: repeat-poor (<10% rmsk) 28.6%, repeat-rich (>=50%) 36.3%
+soft G=0.15 hub=1 T=3.0 span>=8000: reported   4081 precision  83.2% | recall 300-500 0.0 500-1k 0.0 1-2k 2.0 2-4k 11.9 4k+ 44.5 | >=2kb pairs: repeat-poor (<10% rmsk) 27.0%, repeat-rich (>=50%) 34.6%
+soft G=0.15 hub=1 T=3.0 span>=16000: reported   3725 precision  83.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.3 2-4k 7.7 4k+ 42.3 | >=2kb pairs: repeat-poor (<10% rmsk) 22.2%, repeat-rich (>=50%) 32.5%
+hard crowd 0.08 V=3 span>=4000: reported   4851 precision  80.3% | recall 300-500 0.0 500-1k 0.5 1-2k 4.6 2-4k 16.9 4k+ 48.5 | >=2kb pairs: repeat-poor (<10% rmsk) 31.0%, repeat-rich (>=50%) 38.7%
+hard crowd 0.08 V=3 span>=8000: reported   4424 precision  80.6% | recall 300-500 0.0 500-1k 0.1 1-2k 2.7 2-4k 13.9 4k+ 46.1 | >=2kb pairs: repeat-poor (<10% rmsk) 29.4%, repeat-rich (>=50%) 36.1%
+hard crowd 0.08 V=3 span>=16000: reported   3938 precision  80.6% | recall 300-500 0.0 500-1k 0.0 1-2k 0.4 2-4k 8.8 4k+ 43.4 | >=2kb pairs: repeat-poor (<10% rmsk) 23.0%, repeat-rich (>=50%) 33.3%
+REPEATRULES_DONE

@@ -1,0 +1,34 @@
+
+=== chain score (v4_cut70_stride500), step 500: candidate pairs with a chain of >= 3: 12522; true region pairs 3938; votes /data/nirai/hg002_time/zs_votes_v4_sim70.pkl ===
+base n>=3: reported  12522 precision  17.8% | recall 500-1k 37.2 1-2k 73.8 2-4k 91.8 4k+ 92.3
+base n>=4: reported   7139 precision  27.5% | recall 500-1k 24.5 1-2k 62.0 2-4k 90.5 4k+ 91.7
+base n>=5: reported   4860 precision  36.4% | recall 500-1k 14.2 1-2k 50.8 2-4k 87.4 4k+ 91.3
+base n>=6: reported   3667 precision  44.3% | recall 500-1k 7.6 1-2k 40.0 2-4k 85.7 4k+ 90.7
+dens>=0.3 (n>=3): reported   2831 precision  26.4% | recall 500-1k 32.1 1-2k 32.7 2-4k 26.2 4k+ 8.8
+dens>=0.4 (n>=3): reported   2008 precision  21.4% | recall 500-1k 24.5 1-2k 15.4 2-4k 6.1 4k+ 1.0
+dens>=0.5 (n>=3): reported   1685 precision  18.3% | recall 500-1k 18.9 1-2k 7.9 2-4k 1.0 4k+ 0.0
+dens>=0.6 (n>=3): reported   1407 precision  16.1% | recall 500-1k 13.1 1-2k 4.2 2-4k 0.0 4k+ 0.0
+dens>=0.7 (n>=3): reported   1180 precision  14.0% | recall 500-1k 9.6 1-2k 2.4 2-4k 0.0 4k+ 0.0
+dens>=0.8 (n>=3): reported    947 precision  13.1% | recall 500-1k 7.4 1-2k 1.3 2-4k 0.0 4k+ 0.0
+score>=0.2: reported  10261 precision  21.0% | recall 500-1k 33.5 1-2k 68.6 2-4k 91.2 4k+ 92.2
+score>=0.4: reported   5086 precision  35.3% | recall 500-1k 17.1 1-2k 46.8 2-4k 85.7 4k+ 90.8
+score>=0.6: reported   2916 precision  53.1% | recall 500-1k 6.9 1-2k 29.9 2-4k 78.9 4k+ 89.4
+score>=0.8: reported   2112 precision  64.2% | recall 500-1k 2.8 1-2k 16.3 2-4k 63.6 4k+ 87.1
+score>=1.0: reported   1691 precision  72.2% | recall 500-1k 0.9 1-2k 9.7 2-4k 49.7 4k+ 85.4
+score>=1.3: reported   1427 precision  77.2% | recall 500-1k 0.1 1-2k 5.1 2-4k 36.1 4k+ 81.8
+score>=1.6: reported   1272 precision  79.6% | recall 500-1k 0.0 1-2k 2.4 2-4k 26.5 4k+ 78.4
+score>=2.0: reported   1099 precision  81.9% | recall 500-1k 0.0 1-2k 0.7 2-4k 17.0 4k+ 72.4
+dens>=0.4 & score>=0.4: reported    651 precision  35.5% | recall 500-1k 12.7 1-2k 9.9 2-4k 6.1 4k+ 0.9
+dens>=0.4 & score>=0.8: reported    136 precision  59.6% | recall 500-1k 2.4 1-2k 5.5 2-4k 6.1 4k+ 0.8
+dens>=0.4 & score>=1.2: reported     68 precision  60.3% | recall 500-1k 0.3 1-2k 2.4 2-4k 5.8 4k+ 0.8
+dens>=0.6 & score>=0.4: reported    397 precision  24.7% | recall 500-1k 6.3 1-2k 1.5 2-4k 0.0 4k+ 0.0
+dens>=0.6 & score>=0.8: reported     52 precision  32.7% | recall 500-1k 1.2 1-2k 0.4 2-4k 0.0 4k+ 0.0
+dens>=0.6 & score>=1.2: reported     20 precision  20.0% | recall 500-1k 0.1 1-2k 0.4 2-4k 0.0 4k+ 0.0
+mean sim>=0.78 (n>=3): reported   6902 precision  23.7% | recall 500-1k 24.4 1-2k 47.9 2-4k 65.0 4k+ 72.2
+mean sim>=0.8 (n>=3): reported   3622 precision  22.3% | recall 500-1k 15.7 1-2k 24.6 2-4k 31.3 4k+ 29.7
+mean sim>=0.82 (n>=3): reported   1431 precision  15.2% | recall 500-1k 6.8 1-2k 7.5 2-4k 8.2 4k+ 4.1
+mean sim>=0.85 (n>=3): reported    298 precision  12.4% | recall 500-1k 1.2 1-2k 1.1 2-4k 0.0 4k+ 0.3
+best 4k+ recall at precision >= X, by family:
+  precision>=70% score>=     : score>=1.0 -> precision 72.2%, 4k+ recall 85.4, 2-4k 49.7
+  precision>=80% score>=     : score>=2.0 -> precision 81.9%, 4k+ recall 72.4, 2-4k 17.0
+CHAINSCORE_DONE

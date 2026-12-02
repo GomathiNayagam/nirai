@@ -1,0 +1,304 @@
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.1, 10 label files, HNSW, 20 threads ===
+  file 0/10: reads 441, bank 25098, reported pairs 1157, 9s
+reads in bank 4351; region reads 655; region depth ~0.11x (aligned bases / chromosome length); read length samples median 13979
+reported 29981, precision (true overlap >= 100 bases) 0.1%
+true same-strand overlapping pairs among chr20 reads: 21
+recall by true overlap length (bases): 0-300: 100.0% (n 1) | 300-500: 20.0% (n 5) | 500-1000: 33.3% (n 3) | 1000-2000: 66.7% (n 3) | 2000-4000: 100.0% (n 4) | 4000-inf: 100.0% (n 5)
+HG002ZERO_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.1, 270 label files, HNSW, 20 threads ===
+  file 0/270: reads 441, bank 25098, reported pairs 1157, 8s
+  file 20/270: reads 9128, bank 2327100, reported pairs 45273, 996s
+  file 40/270: reads 17939, bank 4438646, reported pairs 61874, 1991s
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.1, 10 label files, HNSW, 22 threads ===
+  file 0/10: reads 441, bank 25098, reported pairs 0, 9s
+reads in bank 4351; region reads 655; region depth ~0.11x; read length samples median 13979; pairs with >=3 raw votes 532004
+HG002ZERO_DONE
+\n=== offline rules on saved votes, region chr20: reads 4351, region reads 655, true same-strand pairs among region reads 21 ===
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 29981 precision 0.1% | recall 300-500 20.0 500-1k 33.3 1-2k 66.7 2-4k 100.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 6295 precision 0.4% | recall 300-500 20.0 500-1k 33.3 1-2k 66.7 2-4k 75.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 5660 precision 0.4% | recall 300-500 0.0 500-1k 0.0 1-2k 33.3 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 2759 precision 0.7% | recall 300-500 0.0 500-1k 0.0 1-2k 33.3 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 16184 precision 0.2% | recall 300-500 20.0 500-1k 33.3 1-2k 33.3 2-4k 75.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 5265 precision 0.4% | recall 300-500 20.0 500-1k 33.3 1-2k 33.3 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 2659 precision 0.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 1701 precision 0.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 25.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 6779 precision 0.4% | recall 300-500 0.0 500-1k 33.3 1-2k 33.3 2-4k 100.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 3018 precision 0.8% | recall 300-500 0.0 500-1k 33.3 1-2k 33.3 2-4k 100.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 1784 precision 1.1% | recall 300-500 0.0 500-1k 0.0 1-2k 33.3 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 1147 precision 1.6% | recall 300-500 0.0 500-1k 0.0 1-2k 33.3 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 4352 precision 0.5% | recall 300-500 0.0 500-1k 33.3 1-2k 33.3 2-4k 75.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 2310 precision 1.0% | recall 300-500 0.0 500-1k 33.3 1-2k 33.3 2-4k 75.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 1049 precision 1.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 50.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 791 precision 1.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 50.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 365 precision 0.5% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 359 precision 0.6% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 151 precision 1.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 151 precision 1.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 249 precision 0.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 248 precision 0.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 72 precision 2.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 72 precision 2.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 12 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 12 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 6 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 6 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 9 precision 22.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 9 precision 22.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 20.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 3 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 3 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 205 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 203 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 100 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 100 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 142 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 142 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 40 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 40 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+EVAL_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.1, 270 label files, HNSW, 22 threads ===
+  file 0/270: reads 441, bank 25098, reported pairs 0, 8s
+  file 20/270: reads 9128, bank 2327100, reported pairs 0, 966s
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 6 label files, HNSW, 22 threads ===
+  file 0/6: reads 254, bank 14009, reported pairs 0, 5s
+reads in bank 1486; region reads 417; region depth ~0.06x; read length samples median 12532; pairs with >=3 raw votes 214
+HG002ZERO_DONE
+\n=== offline rules on saved votes, region chr20: reads 1486, region reads 417, true same-strand pairs among region reads 12 ===
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 170 precision 1.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 161 precision 1.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 72 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 72 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 113 precision 1.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 111 precision 1.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 32 precision 3.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 32 precision 3.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 32 precision 6.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 32 precision 6.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 6 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 6 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 20 precision 10.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 20 precision 10.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 3 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 3 precision 33.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 99 precision 1.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 99 precision 1.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 56 precision 1.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 56 precision 1.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 78 precision 1.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 78 precision 1.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 27 precision 3.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 27 precision 3.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 9 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 9 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 4 precision 25.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 4 precision 25.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 6 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 6 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 100.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 63 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 63 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 34 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 34 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 45 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 45 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 12 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 12 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+EVAL_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 270 label files, HNSW, 22 threads ===
+  file 0/270: reads 254, bank 14009, reported pairs 0, 5s
+  file 20/270: reads 5170, bank 1347212, reported pairs 0, 575s
+  file 40/270: reads 10327, bank 2593659, reported pairs 0, 1129s
+  file 60/270: reads 15394, bank 3702962, reported pairs 0, 1640s
+  file 80/270: reads 20612, bank 4709331, reported pairs 0, 2101s
+  file 100/270: reads 25808, bank 5792351, reported pairs 0, 2603s
+  file 120/270: reads 31097, bank 6648733, reported pairs 0, 3033s
+  file 140/270: reads 35808, bank 7677291, reported pairs 0, 3538s
+  file 160/270: reads 41267, bank 8893693, reported pairs 0, 4135s
+  file 180/270: reads 46733, bank 9930552, reported pairs 0, 4659s
+  file 200/270: reads 51481, bank 11092300, reported pairs 0, 5261s
+  file 220/270: reads 57096, bank 12250647, reported pairs 0, 5881s
+  file 240/270: reads 62146, bank 13296592, reported pairs 0, 6442s
+  file 260/270: reads 67159, bank 14109179, reported pairs 0, 6893s
+reads in bank 69604; region reads 21306; region depth ~2.34x; read length samples median 11540; pairs with >=3 raw votes 27996
+HG002ZERO_DONE
+\n=== offline rules on saved votes, region chr20: reads 69604, region reads 21306, true same-strand pairs among region reads 26561 ===
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 18634 precision 25.9% | recall 300-500 0.5 500-1k 1.8 1-2k 6.4 2-4k 19.8 4k+ 54.9
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 14991 precision 30.0% | recall 300-500 0.5 500-1k 1.7 1-2k 6.1 2-4k 18.8 4k+ 52.5
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 6382 precision 50.8% | recall 300-500 0.0 500-1k 0.3 1-2k 1.6 2-4k 7.7 4k+ 41.2
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 6071 precision 51.0% | recall 300-500 0.0 500-1k 0.3 1-2k 1.6 2-4k 7.5 4k+ 40.1
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 13745 precision 29.9% | recall 300-500 0.5 500-1k 1.6 1-2k 5.2 2-4k 15.5 4k+ 46.9
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 12039 precision 32.2% | recall 300-500 0.5 500-1k 1.5 1-2k 5.1 2-4k 14.9 4k+ 45.2
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 3969 precision 61.3% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 5.0 4k+ 30.9
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 3856 precision 61.3% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 5.0 4k+ 30.5
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 5331 precision 77.7% | recall 300-500 0.5 500-1k 1.6 1-2k 5.9 2-4k 17.8 4k+ 49.9
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 5220 precision 78.2% | recall 300-500 0.5 500-1k 1.6 1-2k 5.6 2-4k 17.3 4k+ 49.3
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 3198 precision 84.1% | recall 300-500 0.0 500-1k 0.2 1-2k 1.4 2-4k 6.9 4k+ 36.6
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 3168 precision 84.3% | recall 300-500 0.0 500-1k 0.2 1-2k 1.4 2-4k 6.7 4k+ 36.3
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 4355 precision 79.1% | recall 300-500 0.4 500-1k 1.4 1-2k 4.6 2-4k 13.9 4k+ 41.9
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 4289 precision 79.5% | recall 300-500 0.4 500-1k 1.4 1-2k 4.5 2-4k 13.6 4k+ 41.6
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 2351 precision 85.2% | recall 300-500 0.0 500-1k 0.2 1-2k 1.1 2-4k 4.6 4k+ 27.4
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 2347 precision 85.3% | recall 300-500 0.0 500-1k 0.2 1-2k 1.1 2-4k 4.6 4k+ 27.4
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 8445 precision 14.2% | recall 300-500 0.1 500-1k 0.1 1-2k 0.5 2-4k 1.3 4k+ 14.2
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 7184 precision 15.7% | recall 300-500 0.1 500-1k 0.1 1-2k 0.5 2-4k 1.3 4k+ 13.8
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 2363 precision 21.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 6.0
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 2332 precision 21.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 6.0
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 5829 precision 16.0% | recall 300-500 0.1 500-1k 0.1 1-2k 0.5 2-4k 1.1 4k+ 10.7
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 5414 precision 16.5% | recall 300-500 0.1 500-1k 0.1 1-2k 0.5 2-4k 1.0 4k+ 10.6
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 1115 precision 30.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 3.7
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 1106 precision 29.6% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 3.7
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 932 precision 83.9% | recall 300-500 0.0 500-1k 0.1 1-2k 0.4 2-4k 1.0 4k+ 10.7
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 932 precision 83.9% | recall 300-500 0.0 500-1k 0.1 1-2k 0.4 2-4k 1.0 4k+ 10.7
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 322 precision 87.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.1 4k+ 4.1
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 322 precision 87.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.1 4k+ 4.1
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 692 precision 85.0% | recall 300-500 0.0 500-1k 0.1 1-2k 0.3 2-4k 0.8 4k+ 7.9
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 692 precision 85.0% | recall 300-500 0.0 500-1k 0.1 1-2k 0.3 2-4k 0.8 4k+ 7.9
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 198 precision 88.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.1 4k+ 2.5
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 198 precision 88.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.1 4k+ 2.5
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 5166 precision 0.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.3
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 4517 precision 0.5% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.3
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 1452 precision 0.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.1
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 1444 precision 0.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.1
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 3512 precision 0.5% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.2
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 3340 precision 0.5% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.2
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 605 precision 0.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.1
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 605 precision 0.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.1
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 12 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 12 precision 16.7% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 9 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 9 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 1 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 1 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+EVAL_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 270 label files, HNSW, 22 threads ===
+  file 0/270: reads 254, bank 14009, reported pairs 0, 8s
+  file 20/270: reads 5170, bank 1347212, reported pairs 0, 591s
+  file 40/270: reads 10327, bank 2593659, reported pairs 0, 1142s
+  file 60/270: reads 15394, bank 3702962, reported pairs 0, 1640s
+  file 80/270: reads 20612, bank 4709331, reported pairs 0, 2096s
+  file 100/270: reads 25808, bank 5792351, reported pairs 0, 2599s
+  file 120/270: reads 31097, bank 6648733, reported pairs 0, 3004s
+  file 140/270: reads 35808, bank 7677291, reported pairs 0, 3484s
+  file 160/270: reads 41267, bank 8893693, reported pairs 0, 4057s
+  file 180/270: reads 46733, bank 9930552, reported pairs 0, 4572s
+  file 200/270: reads 51481, bank 11092300, reported pairs 0, 5156s
+  file 220/270: reads 57096, bank 12250647, reported pairs 0, 5755s
+  file 240/270: reads 62146, bank 13296592, reported pairs 0, 6307s
+  file 260/270: reads 67159, bank 14109179, reported pairs 0, 6750s
+reads in bank 69604; region reads 21306; region depth ~2.34x; read length samples median 11540; pairs with >=3 raw votes 28208
+HG002ZERO_DONE
+\n=== offline rules on saved votes, region chr20: reads 69604, region reads 21306, true same-strand pairs among region reads 26561 ===
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 18920 precision 27.2% | recall 300-500 0.6 500-1k 2.1 1-2k 7.4 2-4k 21.5 4k+ 56.6
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 15317 precision 31.2% | recall 300-500 0.6 500-1k 2.0 1-2k 6.9 2-4k 20.5 4k+ 54.2
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 6667 precision 51.1% | recall 300-500 0.0 500-1k 0.2 1-2k 1.6 2-4k 7.9 4k+ 42.9
+K=3 floor=0 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 6273 precision 51.5% | recall 300-500 0.0 500-1k 0.2 1-2k 1.6 2-4k 7.9 4k+ 41.8
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 13881 precision 31.5% | recall 300-500 0.6 500-1k 1.7 1-2k 5.7 2-4k 17.0 4k+ 48.2
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 12246 precision 33.5% | recall 300-500 0.6 500-1k 1.7 1-2k 5.6 2-4k 16.6 4k+ 46.7
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 4139 precision 62.3% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 5.2 4k+ 32.3
+K=3 floor=0 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 3966 precision 62.5% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 5.2 4k+ 31.9
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 5479 precision 78.4% | recall 300-500 0.6 500-1k 1.7 1-2k 6.4 2-4k 19.3 4k+ 51.1
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 5373 precision 79.0% | recall 300-500 0.6 500-1k 1.7 1-2k 6.2 2-4k 18.8 4k+ 50.5
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 3312 precision 83.8% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 6.9 4k+ 38.1
+K=3 floor=0 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 3286 precision 84.2% | recall 300-500 0.0 500-1k 0.2 1-2k 1.3 2-4k 6.9 4k+ 37.9
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 4491 precision 79.6% | recall 300-500 0.5 500-1k 1.5 1-2k 4.8 2-4k 15.4 4k+ 43.1
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 4436 precision 79.9% | recall 300-500 0.5 500-1k 1.5 1-2k 4.8 2-4k 15.1 4k+ 42.7
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 2413 precision 85.7% | recall 300-500 0.0 500-1k 0.1 1-2k 1.0 2-4k 4.8 4k+ 28.5
+K=3 floor=0 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 2408 precision 85.8% | recall 300-500 0.0 500-1k 0.1 1-2k 1.0 2-4k 4.8 4k+ 28.5
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 9321 precision 15.3% | recall 300-500 0.0 500-1k 0.1 1-2k 0.7 2-4k 1.7 4k+ 15.6
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 7709 precision 16.5% | recall 300-500 0.0 500-1k 0.1 1-2k 0.7 2-4k 1.6 4k+ 14.9
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 2710 precision 25.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.2 2-4k 0.2 4k+ 6.9
+K=3 floor=0.9 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 2601 precision 23.6% | recall 300-500 0.0 500-1k 0.0 1-2k 0.2 2-4k 0.2 4k+ 6.7
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 6398 precision 17.4% | recall 300-500 0.0 500-1k 0.1 1-2k 0.6 2-4k 1.0 4k+ 11.8
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 5820 precision 17.4% | recall 300-500 0.0 500-1k 0.1 1-2k 0.6 2-4k 1.0 4k+ 11.4
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 1307 precision 34.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 4.3
+K=3 floor=0.9 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 1269 precision 33.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 4.2
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 952 precision 82.7% | recall 300-500 0.0 500-1k 0.1 1-2k 0.4 2-4k 0.9 4k+ 10.8
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 952 precision 82.7% | recall 300-500 0.0 500-1k 0.1 1-2k 0.4 2-4k 0.9 4k+ 10.8
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 307 precision 87.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.0 4k+ 3.9
+K=3 floor=0.9 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 307 precision 87.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.0 4k+ 3.9
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 676 precision 83.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.4 2-4k 0.7 4k+ 7.8
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 676 precision 83.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.4 2-4k 0.7 4k+ 7.8
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 187 precision 89.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 2.4
+K=3 floor=0.9 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 187 precision 89.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 2.4
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=0: reported 5668 precision 1.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 0.9
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=3 LMAX=5: reported 4866 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.1 4k+ 0.9
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=0: reported 1559 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.4
+K=3 floor=0.95 crowd=0 tol=0.1 slack=600 V=5 LMAX=5: reported 1553 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.4
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=0: reported 3860 precision 1.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.0 4k+ 0.8
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=3 LMAX=5: reported 3637 precision 1.5% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.0 4k+ 0.8
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=0: reported 651 precision 2.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.2
+K=3 floor=0.95 crowd=0 tol=0.05 slack=200 V=5 LMAX=5: reported 651 precision 2.2% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.2
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=0: reported 18 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=3 LMAX=5: reported 18 precision 11.1% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=0: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.1 slack=600 V=5 LMAX=5: reported 4 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=0: reported 12 precision 8.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=3 LMAX=5: reported 12 precision 8.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=0: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+K=3 floor=0.95 crowd=0.08 tol=0.05 slack=200 V=5 LMAX=5: reported 2 precision 0.0% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 0.0
+EVAL_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 100 label files, HNSW, 10 threads ===
+  file 0/100: reads 254, bank 14009, reported pairs 0, 73s
+  file 20/100: reads 5170, bank 1347212, reported pairs 0, 1639s
+  file 40/100: reads 10327, bank 2593659, reported pairs 0, 3379s
+  file 60/100: reads 15394, bank 3702962, reported pairs 0, 4895s
+  file 80/100: reads 20612, bank 4709331, reported pairs 0, 6404s
+reads in bank 25492; region reads 7568; region depth ~0.95x; read length samples median 12804; pairs with >=3 raw votes 10311
+HG002ZERO_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 100 label files, HNSW, 5 threads ===
+  file 0/100: reads 254, bank 14009, reported pairs 0, 55s
+  file 20/100: reads 5170, bank 1347212, reported pairs 0, 1770s
+  file 40/100: reads 10327, bank 2593659, reported pairs 0, 3532s
+  file 60/100: reads 15394, bank 3702962, reported pairs 0, 5035s
+  file 80/100: reads 20612, bank 4709331, reported pairs 0, 6196s
+reads in bank 25492; region reads 7568; region depth ~0.95x; read length samples median 12804; pairs with >=3 raw votes 10553
+HG002ZERO_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 100 label files, HNSW, 20 threads ===
+  file 0/100: reads 254, bank 27901, reported pairs 0, 21s
+  file 20/100: reads 5170, bank 2691818, reported pairs 0, 1045s
+  file 40/100: reads 10327, bank 5182154, reported pairs 0, 1995s
+  file 60/100: reads 15394, bank 7398262, reported pairs 0, 2855s
+  file 80/100: reads 20612, bank 9408333, reported pairs 0, 3656s
+reads in bank 25492; region reads 7568; region depth ~0.95x; read length samples median 12804; pairs with >=3 raw votes 41167
+HG002ZERO_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 100 label files, HNSW, 6 threads ===
+  file 0/100: reads 254, bank 14009, reported pairs 0, 66s
+  file 20/100: reads 5170, bank 1347212, reported pairs 0, 1044s
+  file 40/100: reads 10327, bank 2593659, reported pairs 0, 2483s
+  file 60/100: reads 15394, bank 3702962, reported pairs 0, 3564s
+  file 80/100: reads 20612, bank 4709331, reported pairs 0, 4541s
+reads in bank 25492; region reads 7568; region depth ~0.95x; read length samples median 12804; pairs with >=3 raw votes 84531
+HG002ZERO_DONE
+
+=== HG002 zero-shot, v2 (melb2-trained), region chr20, distractor share 0.05, 100 label files, HNSW, 6 threads ===
+  file 0/100: reads 254, bank 14009, reported pairs 0, 10s
+  file 20/100: reads 5170, bank 1347212, reported pairs 0, 1198s
+  file 40/100: reads 10327, bank 2593659, reported pairs 0, 2064s
+  file 60/100: reads 15394, bank 3702962, reported pairs 0, 3166s
+  file 80/100: reads 20612, bank 4709331, reported pairs 0, 4169s
+reads in bank 25492; region reads 7568; region depth ~0.95x; read length samples median 12804; pairs with >=3 raw votes 83706
+HG002ZERO_DONE

@@ -1,0 +1,63 @@
+
+=== melb2 first 200000 reads; reads per quarter [53133, 44416, 47130, 55321] ===
+signals 200000
+  model 0 block 0/500: bank 16841, pairs 0
+  model 0 block 100/500: bank 1168686, pairs 644843
+  model 0 block 200/500: bank 2581834, pairs 1263119
+  model 0 block 300/500: bank 3918922, pairs 1746905
+  model 0 block 400/500: bank 5268729, pairs 2209937
+model 0 done: pairs so far 334289
+  model 1 block 0/500: bank 16841, pairs 0
+  model 1 block 100/500: bank 1168686, pairs 577236
+  model 1 block 200/500: bank 2581834, pairs 1123155
+  model 1 block 300/500: bank 3918922, pairs 1552285
+  model 1 block 400/500: bank 5268729, pairs 1971550
+model 1 done: pairs so far 605997
+  model 2 block 0/500: bank 16841, pairs 0
+  model 2 block 100/500: bank 1168686, pairs 604565
+  model 2 block 200/500: bank 2581834, pairs 1177692
+  model 2 block 300/500: bank 3918922, pairs 1639558
+  model 2 block 400/500: bank 5268729, pairs 2056812
+model 2 done: pairs so far 897644
+  model 3 block 0/500: bank 16841, pairs 0
+  model 3 block 100/500: bank 1168686, pairs 657911
+  model 3 block 200/500: bank 2581834, pairs 1292481
+  model 3 block 300/500: bank 3918922, pairs 1809612
+  model 3 block 400/500: bank 5268729, pairs 2293765
+model 3 done: pairs so far 1256427
+seeder: 1256427 pairs, 150296 reads with a record
+185842 reads with public calls, 238 Mb
+ALL reads                                      238 Mb  depth  45.1x | SNP F1  99.97 | indel F1  88.49
+-- D=5 POLICY (real Rawsamble rule): chosen 85.4% of reads, saving 42.5% of bases
+  POLICY                                       137 Mb  depth  25.5x | SNP F1  99.97 | indel F1  86.83
+  first-come, same bases                       137 Mb  depth  26.0x | SNP F1  99.97 | indel F1  86.26
+  random, same bases (mean of 2)               137 Mb  depth  25.9x | SNP F1  99.97 | indel F1  85.89
+-- D=5 ORACLE-long (true overlaps, shorts always basecalled): chosen 80.3% of reads, saving 60.6% of bases
+  ORACLE-long                                   94 Mb  depth  17.3x | SNP F1  99.96 | indel F1  84.52
+  first-come, same bases                        94 Mb  depth  17.8x | SNP F1  99.95 | indel F1  82.43
+  random, same bases (mean of 2)                94 Mb  depth  17.8x | SNP F1  99.96 | indel F1  82.67
+-- D=5 SEEDER-long (learned overlaps, shorts always basecalled): chosen 86.1% of reads, saving 47.8% of bases
+  SEEDER-long                                  124 Mb  depth  23.2x | SNP F1  99.97 | indel F1  86.03
+  first-come, same bases                       124 Mb  depth  23.6x | SNP F1  99.97 | indel F1  86.04
+  random, same bases (mean of 2)               124 Mb  depth  23.6x | SNP F1  99.96 | indel F1  85.38
+-- D=5 SEEDER-all (learned overlaps decide shorts too): chosen 81.4% of reads, saving 49.9% of bases
+  SEEDER-all                                   119 Mb  depth  22.2x | SNP F1  99.97 | indel F1  85.29
+  first-come, same bases                       119 Mb  depth  22.7x | SNP F1  99.97 | indel F1  85.53
+  random, same bases (mean of 2)               119 Mb  depth  22.6x | SNP F1  99.97 | indel F1  85.53
+-- D=10 POLICY (real Rawsamble rule): chosen 89.5% of reads, saving 29.3% of bases
+  POLICY                                       168 Mb  depth  31.6x | SNP F1  99.97 | indel F1  88.12
+  first-come, same bases                       168 Mb  depth  31.9x | SNP F1  99.97 | indel F1  87.68
+  random, same bases (mean of 2)               168 Mb  depth  31.9x | SNP F1  99.97 | indel F1  87.00
+-- D=10 ORACLE-long (true overlaps, shorts always basecalled): chosen 84.3% of reads, saving 48.6% of bases
+  ORACLE-long                                  122 Mb  depth  22.8x | SNP F1  99.97 | indel F1  85.37
+  first-come, same bases                       122 Mb  depth  23.2x | SNP F1  99.97 | indel F1  86.39
+  random, same bases (mean of 2)               122 Mb  depth  23.2x | SNP F1  99.97 | indel F1  85.18
+-- D=10 SEEDER-long (learned overlaps, shorts always basecalled): chosen 92.3% of reads, saving 31.1% of bases
+  SEEDER-long                                  164 Mb  depth  30.8x | SNP F1  99.97 | indel F1  87.86
+  first-come, same bases                       164 Mb  depth  31.1x | SNP F1  99.97 | indel F1  87.57
+  random, same bases (mean of 2)               164 Mb  depth  31.1x | SNP F1  99.97 | indel F1  87.39
+-- D=10 SEEDER-all (learned overlaps decide shorts too): chosen 91.9% of reads, saving 31.3% of bases
+  SEEDER-all                                   164 Mb  depth  30.7x | SNP F1  99.97 | indel F1  87.65
+  first-come, same bases                       164 Mb  depth  31.0x | SNP F1  99.97 | indel F1  87.57
+  random, same bases (mean of 2)               164 Mb  depth  30.9x | SNP F1  99.97 | indel F1  86.56
+DEEP_MELB2_DONE

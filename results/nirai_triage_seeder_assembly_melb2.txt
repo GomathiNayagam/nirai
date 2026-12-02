@@ -1,0 +1,11 @@
+
+=== melb2 assembly check, Flye nano-hq, reference 5.15 Mb ===
+all reads                                             56.1 Mb reads | contigs  78  total  5.10 Mb  N50  0.16 Mb | reference covered  97.8%  identity 99.532%
+Rawsamble rule D=5                                    46.6 Mb reads | contigs  85  total  4.99 Mb  N50  0.15 Mb | reference covered  95.5%  identity 99.286%
+v2 seeder D=5 (K3 V3, shorts always basecalled)       45.3 Mb reads | contigs 115  total  4.93 Mb  N50  0.09 Mb | reference covered  95.1%  identity 99.317%
+  first-come, same bases                              45.3 Mb reads | contigs 103  total  5.03 Mb  N50  0.10 Mb | reference covered  96.2%  identity 99.110%
+  random, same bases                                  45.2 Mb reads | contigs 108  total  4.95 Mb  N50  0.10 Mb | reference covered  95.2%  identity 99.199%
+oracle D=5                                            45.0 Mb reads | contigs 104  total  4.99 Mb  N50  0.09 Mb | reference covered  95.9%  identity 99.359%
+v2 seeder + crowd filter D=5 (K3 V4)                  48.6 Mb reads | contigs  95  total  5.01 Mb  N50  0.11 Mb | reference covered  96.0%  identity 99.358%
+v2 seeder + crowd filter D=5 (K1 V3)                  52.7 Mb reads | contigs  82  total  5.07 Mb  N50  0.13 Mb | reference covered  97.0%  identity 99.465%
+ASSEMBLY_DONE

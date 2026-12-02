@@ -1,0 +1,28 @@
+
+=== laptop test: 50000 reads, 4 threads, overlap_enc_v2.pt, encoder params 333472, exact faiss search ===
+  5000 reads, bank 126087 chunks, wall 125s, mean latency last 5000 reads 24.9 ms, peak RSS 1.34 GB
+  10000 reads, bank 247495 chunks, wall 388s, mean latency last 5000 reads 52.7 ms, peak RSS 1.34 GB
+  15000 reads, bank 410398 chunks, wall 997s, mean latency last 5000 reads 121.7 ms, peak RSS 3.69 GB
+  20000 reads, bank 558955 chunks, wall 1781s, mean latency last 5000 reads 156.8 ms, peak RSS 3.69 GB
+  25000 reads, bank 680270 chunks, wall 2580s, mean latency last 5000 reads 159.8 ms, peak RSS 3.69 GB
+  30000 reads, bank 816282 chunks, wall 3896s, mean latency last 5000 reads 263.0 ms, peak RSS 3.69 GB
+  35000 reads, bank 963652 chunks, wall 5596s, mean latency last 5000 reads 339.9 ms, peak RSS 3.69 GB
+  40000 reads, bank 1153946 chunks, wall 8039s, mean latency last 5000 reads 488.6 ms, peak RSS 3.69 GB
+  45000 reads, bank 1317315 chunks, wall 10592s, mean latency last 5000 reads 510.6 ms, peak RSS 3.69 GB
+  50000 reads, bank 1502232 chunks, wall 13768s, mean latency last 5000 reads 635.3 ms, peak RSS 3.69 GB
+total wall 13768s for 50000 reads = 4 reads/s; mean latency 275.3 ms, p50 91.2, p95 1082.9, p99 3207.2, last 5000 reads mean 635.3 ms
+time by stage: read+normalise 27s (0%), encode 1736s (13%), add 2s (0%), search 11984s (87%), vote 16s (0%)
+signal covered: 46.6 h of single-pore signal; run produced these reads in ~ the first 6.0 h of a 67.6 h, 568k-read run (read rate there ~2.3 reads/s); our rate 4 reads/s
+bank 1502232 chunks = 385 MB; peak RSS 3.69 GB
+LAPTOP_DONE
+
+=== laptop test: 20000 reads, 4 threads, overlap_enc_v2.pt, encoder params 333472, index hnsw ===
+  5000 reads, bank 126087 chunks, wall 113s, mean latency last 5000 reads 22.6 ms, peak RSS 1.36 GB
+  10000 reads, bank 247495 chunks, wall 232s, mean latency last 5000 reads 23.7 ms, peak RSS 1.38 GB
+  15000 reads, bank 410398 chunks, wall 401s, mean latency last 5000 reads 33.7 ms, peak RSS 3.80 GB
+  20000 reads, bank 558955 chunks, wall 557s, mean latency last 5000 reads 31.1 ms, peak RSS 3.80 GB
+total wall 557s for 20000 reads = 36 reads/s; mean latency 27.8 ms, p50 10.4, p95 95.6, p99 346.2, last 5000 reads mean 31.1 ms
+time by stage: read+normalise 9s (2%), encode 419s (75%), add 93s (17%), search 28s (5%), vote 7s (1%)
+signal covered: 17.5 h of single-pore signal; run produced these reads in ~ the first 6.0 h of a 67.6 h, 568k-read run (read rate there ~2.3 reads/s); our rate 36 reads/s
+bank 558955 chunks = 143 MB; peak RSS 3.80 GB
+LAPTOP_DONE

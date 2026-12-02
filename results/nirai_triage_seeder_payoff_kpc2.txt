@@ -1,0 +1,47 @@
+
+=== KPC2 pooled 31422 reads: signals loaded 31422; seeder search (stride 1000, blocks of 400) ===
+  block 0/78: bank 38435 chunks, 0 candidate pairs
+  block 10/78: bank 478181 chunks, 656087 candidate pairs
+  block 20/78: bank 933569 chunks, 1505549 candidate pairs
+  block 30/78: bank 1393904 chunks, 2316990 candidate pairs
+  block 40/78: bank 1815123 chunks, 3000130 candidate pairs
+  block 50/78: bank 2253890 chunks, 3654679 candidate pairs
+  block 60/78: bank 2655461 chunks, 4212843 candidate pairs
+  block 70/78: bank 3066843 chunks, 4763218 candidate pairs
+V=3: pairs 291205, reads with a record 20606
+V=4: pairs 233172, reads with a record 19081
+31222 reads with basecalls, 271 Mb
+(reference: all reads 271 Mb 44.6x SNP F1 99.97 indel F1 92.41; Rawsamble rule numbers in kpc2_pool/policy_replay.txt)
+-- SEEDER V=3 (shorts always basecalled) D=5: chosen 75.3% of reads, saving 48.5% of bases
+  seeder                                       139 Mb  depth  21.6x | SNP F1  99.97 | indel P  90.91 R  83.33 F1  86.96
+  first-come, same bases                       139 Mb  depth  22.9x | SNP F1  99.98 | indel P  92.86 R  85.12 F1  88.82
+  random, same bases (mean of 2)               139 Mb  depth  22.9x | SNP F1  99.97 | indel F1  87.93
+-- SEEDER V=3 (decides shorts too) D=5: chosen 75.3% of reads, saving 48.5% of bases
+  seeder                                       139 Mb  depth  21.6x | SNP F1  99.97 | indel P  90.91 R  83.33 F1  86.96
+  first-come, same bases                       139 Mb  depth  22.9x | SNP F1  99.98 | indel P  92.86 R  85.12 F1  88.82
+  random, same bases (mean of 2)               139 Mb  depth  22.9x | SNP F1  99.97 | indel F1  89.43
+-- SEEDER V=4 (shorts always basecalled) D=5: chosen 78.2% of reads, saving 45.9% of bases
+  seeder                                       147 Mb  depth  22.9x | SNP F1  99.97 | indel P  91.56 R  83.93 F1  87.58
+  first-come, same bases                       147 Mb  depth  24.1x | SNP F1  99.98 | indel P  93.46 R  85.12 F1  89.10
+  random, same bases (mean of 2)               147 Mb  depth  24.1x | SNP F1  99.97 | indel F1  88.78
+-- SEEDER V=4 (decides shorts too) D=5: chosen 78.2% of reads, saving 45.9% of bases
+  seeder                                       147 Mb  depth  22.9x | SNP F1  99.97 | indel P  91.56 R  83.93 F1  87.58
+  first-come, same bases                       147 Mb  depth  24.1x | SNP F1  99.98 | indel P  93.46 R  85.12 F1  89.10
+  random, same bases (mean of 2)               147 Mb  depth  24.1x | SNP F1  99.97 | indel F1  87.73
+-- SEEDER V=3 (shorts always basecalled) D=10: chosen 87.4% of reads, saving 27.7% of bases
+  seeder                                       196 Mb  depth  31.5x | SNP F1  99.97 | indel P  96.69 R  86.90 F1  91.54
+  first-come, same bases                       196 Mb  depth  32.2x | SNP F1  99.98 | indel P  96.05 R  86.90 F1  91.25
+  random, same bases (mean of 2)               196 Mb  depth  32.2x | SNP F1  99.97 | indel F1  91.50
+-- SEEDER V=3 (decides shorts too) D=10: chosen 87.4% of reads, saving 27.7% of bases
+  seeder                                       196 Mb  depth  31.5x | SNP F1  99.97 | indel P  96.69 R  86.90 F1  91.54
+  first-come, same bases                       196 Mb  depth  32.2x | SNP F1  99.98 | indel P  96.05 R  86.90 F1  91.25
+  random, same bases (mean of 2)               196 Mb  depth  32.3x | SNP F1  99.97 | indel F1  90.31
+-- SEEDER V=4 (shorts always basecalled) D=10: chosen 89.5% of reads, saving 25.2% of bases
+  seeder                                       203 Mb  depth  32.6x | SNP F1  99.97 | indel P  96.64 R  85.71 F1  90.85
+  first-come, same bases                       203 Mb  depth  33.3x | SNP F1  99.98 | indel P  96.05 R  86.90 F1  91.25
+  random, same bases (mean of 2)               203 Mb  depth  33.4x | SNP F1  99.97 | indel F1  91.88
+-- SEEDER V=4 (decides shorts too) D=10: chosen 89.5% of reads, saving 25.2% of bases
+  seeder                                       203 Mb  depth  32.6x | SNP F1  99.97 | indel P  96.64 R  85.71 F1  90.85
+  first-come, same bases                       203 Mb  depth  33.3x | SNP F1  99.98 | indel P  96.05 R  86.90 F1  91.25
+  random, same bases (mean of 2)               203 Mb  depth  33.4x | SNP F1  99.97 | indel F1  91.00
+KPC2_PAYOFF_DONE

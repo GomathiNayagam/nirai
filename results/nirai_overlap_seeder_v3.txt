@@ -1,0 +1,41 @@
+
+=== v3 fine-tune: init overlap_enc_v2.pt, steps 40, melb2 reads 46250 (12s) ===
+HG002 training reads 9358 on ['chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr21', 'chr22'] (79s)
+step 0 loss 1.368 acc 0.88 0s
+step 39 loss 1.662 acc 0.83 8s
+V3_TRAIN_DONE
+
+=== v3 fine-tune: init overlap_enc_v2.pt, steps 6000, melb2 reads 46250 (11s) ===
+HG002 training reads 163941 on ['chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr21', 'chr22'] (1142s)
+step 0 loss 1.244 acc 0.89 0s
+step 200 loss 1.652 acc 0.89 45s
+step 400 loss 0.864 acc 0.93 89s
+step 600 loss 1.232 acc 0.90 134s
+step 800 loss 1.195 acc 0.91 179s
+step 1000 loss 1.412 acc 0.84 222s
+step 1200 loss 1.174 acc 0.92 268s
+step 1400 loss 0.973 acc 0.92 312s
+step 1600 loss 1.036 acc 0.91 356s
+step 1800 loss 1.115 acc 0.91 400s
+step 2000 loss 1.205 acc 0.91 444s
+step 2200 loss 0.815 acc 0.96 489s
+step 2400 loss 1.040 acc 0.92 533s
+step 2600 loss 1.307 acc 0.86 577s
+step 2800 loss 1.049 acc 0.92 621s
+step 3000 loss 1.149 acc 0.91 665s
+step 3200 loss 1.144 acc 0.91 709s
+step 3400 loss 1.355 acc 0.91 754s
+step 3600 loss 0.850 acc 0.96 798s
+step 3800 loss 0.869 acc 0.94 843s
+step 4000 loss 0.984 acc 0.94 887s
+step 4200 loss 1.052 acc 0.86 931s
+step 4400 loss 1.038 acc 0.94 976s
+step 4600 loss 1.009 acc 0.93 1021s
+step 4800 loss 1.106 acc 0.89 1065s
+step 5000 loss 1.160 acc 0.90 1111s
+step 5200 loss 0.795 acc 0.94 1156s
+step 5400 loss 0.851 acc 0.94 1201s
+step 5600 loss 0.895 acc 0.93 1246s
+step 5800 loss 1.267 acc 0.92 1291s
+step 5999 loss 0.758 acc 0.95 1337s
+V3_TRAIN_DONE

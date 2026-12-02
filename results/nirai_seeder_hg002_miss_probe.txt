@@ -1,0 +1,8 @@
+
+=== miss probe, v3, region chr20: 7984 true region pairs with overlap >= 2 kb; speed known for 7984 ===
+funnel: A 51.7%, B 5.1%, C 43.2%   (A = no stored votes, B = votes but rule rejects, C = reported)
+read pore speed, samples per base: median 12.7, 5-95% 9.1-19.7
+by speed ratio of the two reads: 1-1.05: found 73.7% / A 23% B 4% (n 1675) | 1.05-1.1: found 69.8% / A 27% B 3% (n 1307) | 1.1-1.2: found 55.9% / A 39% B 5% (n 1566) | 1.2-1.4: found 24.0% / A 68% B 8% (n 1572) | 1.4-9: found 2.8% / A 92% B 5% (n 1864)
+by slower read speed (samples per base): 0-9: found 5.8% / A 84% B 10% (n 604) | 9-11: found 23.9% / A 68% B 8% (n 1358) | 11-13: found 52.8% / A 43% B 4% (n 4024) | 13-16: found 50.2% / A 47% B 3% (n 1864) | 16-99: found 25.4% / A 61% B 13% (n 134)
+by overlap length (bases): 2000-3000: found 17.8% / A 81% B 2% (n 1228) | 3000-5000: found 26.1% / A 71% B 3% (n 1362) | 5000-10000: found 44.0% / A 51% B 5% (n 1941) | 10000-20000: found 55.8% / A 37% B 7% (n 2385) | 20000-1e+09: found 64.9% / A 27% B 8% (n 1068)
+PROBE_DONE

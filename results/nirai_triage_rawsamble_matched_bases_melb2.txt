@@ -1,0 +1,7 @@
+
+=== Rawsamble rule with bases matched to the seeder arms (melb2 first 50k; reference: all reads 56.1 Mb SNP F1 99.60 indel 77.92) ===
+target 36.8 Mb (seeder K3V3 D=3: SNP F1 98.33 indel 72.11) -> Rawsamble rule D=1 tau=0.25: 36.8 Mb | SNP F1 98.27 | indel F1 70.51
+target 41.0 Mb (seeder+crowd K3V4 D=3: 99.03 / 73.17) -> Rawsamble rule D=1 tau=0.05: 41.1 Mb | SNP F1 98.90 | indel F1 72.39
+target 45.2 Mb (seeder K3V3 D=5: 99.39 / 76.01) -> Rawsamble rule D=3 tau=0.35: 44.9 Mb | SNP F1 99.31 | indel F1 75.17
+target 48.6 Mb (seeder+crowd K3V4 D=5: 99.52 / 76.83) -> Rawsamble rule D=5 tau=0.15: 48.5 Mb | SNP F1 99.49 | indel F1 76.61
+MATCHED_DONE

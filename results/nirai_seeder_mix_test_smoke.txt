@@ -1,0 +1,25 @@
+
+=== mix test, weights overlap_enc_v4.pt, stride 500, smoke 1: pools melb2 178013, kpc2 22935, human 1230 reads (5s) ===
+window M1: melb2 chromosome_1:1500000-1600000, target 5x, reached 5.0x with 352 reads
+window K2: kpc2 chromosome:1000000-1100000, target 5x, reached 5.1x with 57 reads
+window K3: kpc2 chromosome:3000000-3100000, target 5x, reached 5.0x with 51 reads
+window H4: human chr20:20000000-20100000, target 5x, reached 0.0x with 0 reads
+window H5: human chr20:40000000-40100000, target 5x, reached 0.6x with 2 reads
+total reads 485 (window reads + 5% distractors), random arrival order
+signals loaded for 485 reads (8s)
+  read 0/485, bank 55, 8s
+true causal pairs (overlap >= 100): 1079
+candidate pairs 165 (94s)
+crowd ON (gap > 0.08) V=3: reported 156 precision 96.2% cross-organism pairs 1.28% | per window (query read in window): M1: prec 100% K2: prec 93% K3: prec 100% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/1/13/54 | K2: -/-/4/67 | K3: -/-/18/57
+crowd ON (gap > 0.08) V=4: reported 122 precision 96.7% cross-organism pairs 1.64% | per window (query read in window): M1: prec 100% K2: prec 95% K3: prec 100% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/0/5/41 | K2: -/-/4/62 | K3: -/-/11/45
+crowd ON (gap > 0.08) V=5: reported 93 precision 95.7% cross-organism pairs 2.15% | per window (query read in window): M1: prec 100% K2: prec 93% K3: prec 100% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/0/1/30 | K2: -/-/4/49 | K3: -/-/4/37
+crowd OFF V=3: reported 163 precision 92.0% cross-organism pairs 4.29% | per window (query read in window): M1: prec 98% K2: prec 88% K3: prec 98% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/1/13/54 | K2: -/-/4/67 | K3: -/-/18/57
+crowd OFF V=4: reported 130 precision 90.8% cross-organism pairs 5.38% | per window (query read in window): M1: prec 97% K2: prec 88% K3: prec 97% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/0/5/41 | K2: -/-/4/62 | K3: -/-/11/45
+crowd OFF V=5: reported 100 precision 89.0% cross-organism pairs 6.00% | per window (query read in window): M1: prec 95% K2: prec 85% K3: prec 97% H5: prec 0%
+    recall % by window at overlap 300-500/500-1k/1-2k/2k+:  M1: 0/0/1/30 | K2: -/-/4/49 | K3: -/-/4/37
+MIX_DONE

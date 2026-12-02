@@ -1,0 +1,28 @@
+
+=== Rawsamble on HG002 chr20: 69604 reads, region reads 21306, true region pairs 26561, paf /data/nirai/hg002_rawsamble/r0428/online.paf ===
+Rawsamble: reported 38863 precision 9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+RSEVAL_DONE
+
+=== Rawsamble threshold sweep on HG002 chr20: 38863 unique pairs, 26561 true region pairs; filter on chain minimizers (cm), chain score (s1), mapq ===
+cm >= 0   : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+cm >= 5   : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+cm >= 8   : reported  38853 precision   9.6% | recall 300-500 0.1 500-1k 0.5 1-2k 3.4 2-4k 13.1 4k+ 44.0
+cm >= 10  : reported  38493 precision   9.6% | recall 300-500 0.1 500-1k 0.5 1-2k 3.4 2-4k 13.0 4k+ 44.0
+cm >= 15  : reported  31008 precision  11.5% | recall 300-500 0.0 500-1k 0.4 1-2k 2.7 2-4k 11.4 4k+ 43.4
+cm >= 20  : reported  19278 precision  16.9% | recall 300-500 0.0 500-1k 0.2 1-2k 1.4 2-4k 7.7 4k+ 41.4
+cm >= 30  : reported   7345 precision  35.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.3 2-4k 3.0 4k+ 35.6
+cm >= 50  : reported   2763 precision  63.3% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.3 4k+ 24.6
+cm >= 80  : reported   1331 precision  76.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.1 4k+ 14.7
+cm >= 120 : reported    602 precision  84.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 7.5
+s1 >= 0   : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+s1 >= 10  : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+s1 >= 20  : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+s1 >= 40  : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+s1 >= 80  : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+s1 >= 150 : reported   9581 precision  26.7% | recall 300-500 0.0 500-1k 0.1 1-2k 0.7 2-4k 4.7 4k+ 33.7
+s1 >= 300 : reported   1803 precision  70.4% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.3 4k+ 18.1
+s1 >= 600 : reported    514 precision  85.8% | recall 300-500 0.0 500-1k 0.0 1-2k 0.0 2-4k 0.0 4k+ 6.5
+mapq >= 0   : reported  38863 precision   9.6% | recall 300-500 0.1 500-1k 0.6 1-2k 3.4 2-4k 13.1 4k+ 44.0
+mapq >= 10  : reported    831 precision  36.9% | recall 300-500 0.0 500-1k 0.2 1-2k 0.5 2-4k 0.8 4k+ 4.0
+mapq >= 20  : reported    167 precision  38.9% | recall 300-500 0.0 500-1k 0.0 1-2k 0.1 2-4k 0.2 4k+ 1.0
+RSSWEEP_DONE

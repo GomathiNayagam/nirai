@@ -1,0 +1,65 @@
+
+=== v5 training: steps 12, exclude ['yeast'], init scratch, stretch 0.65-1.6, smoke 1 ===
+bact: 300 reads (1s)
+human: 30000 reads from 53 files on ['chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr21', 'chr22'] (337s)
+step 0 loss 14.529 acc 0.02 (bact 0.00 human 0.04) 1s
+step 11 loss 10.337 acc 0.02 (bact 0.02 human 0.02) 16s
+V5_TRAIN_DONE
+
+=== v5 training: steps 40, exclude ['bact', 'human'], init scratch, stretch 0.65-1.6, smoke 1 ===
+yeast: 300 reads from 1 files (2s)
+step 0 loss 10.933 acc 0.05 (yeast 0.05) 1s
+step 39 loss 5.954 acc 0.24 (yeast 0.24) 26s
+V5_TRAIN_DONE
+
+=== v5 training: steps 9000, exclude none, init scratch, stretch 0.65-1.6, smoke 0 ===
+bact: 46250 reads (12s)
+human: 110000 reads from 188 files on ['chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr21', 'chr22'] (970s)
+yeast: 60000 reads from 2 files (1016s)
+step 0 loss 11.078 acc 0.00 (bact 0.00 human 0.00 yeast 0.00) 0s
+step 200 loss 6.887 acc 0.29 (bact 0.19 human 0.28 yeast 0.41) 45s
+step 400 loss 3.789 acc 0.59 (bact 0.69 human 0.50 yeast 0.59) 89s
+step 600 loss 4.108 acc 0.57 (bact 0.47 human 0.62 yeast 0.62) 130s
+step 800 loss 3.604 acc 0.70 (bact 0.69 human 0.69 yeast 0.72) 174s
+step 1000 loss 3.567 acc 0.62 (bact 0.66 human 0.56 yeast 0.66) 227s
+step 1200 loss 2.912 acc 0.70 (bact 0.59 human 0.72 yeast 0.78) 278s
+step 1400 loss 2.504 acc 0.76 (bact 0.66 human 0.81 yeast 0.81) 331s
+step 1600 loss 2.390 acc 0.74 (bact 0.69 human 0.75 yeast 0.78) 384s
+step 1800 loss 1.949 acc 0.82 (bact 0.91 human 0.78 yeast 0.78) 433s
+step 2000 loss 2.532 acc 0.78 (bact 0.81 human 0.78 yeast 0.75) 482s
+step 2200 loss 2.175 acc 0.79 (bact 0.78 human 0.81 yeast 0.78) 530s
+step 2400 loss 1.789 acc 0.85 (bact 0.81 human 0.84 yeast 0.91) 576s
+step 2600 loss 1.402 acc 0.88 (bact 0.81 human 0.91 yeast 0.91) 626s
+step 2800 loss 1.708 acc 0.78 (bact 0.75 human 0.84 yeast 0.75) 676s
+step 3000 loss 2.127 acc 0.76 (bact 0.69 human 0.88 yeast 0.72) 721s
+step 3200 loss 2.120 acc 0.75 (bact 0.72 human 0.75 yeast 0.78) 767s
+step 3400 loss 1.713 acc 0.81 (bact 0.78 human 0.81 yeast 0.84) 815s
+step 3600 loss 1.839 acc 0.81 (bact 0.88 human 0.75 yeast 0.81) 862s
+step 3800 loss 1.278 acc 0.84 (bact 0.81 human 0.81 yeast 0.91) 908s
+step 4000 loss 2.005 acc 0.78 (bact 0.78 human 0.75 yeast 0.81) 957s
+step 4200 loss 1.323 acc 0.86 (bact 0.78 human 0.97 yeast 0.84) 1010s
+step 4400 loss 1.381 acc 0.90 (bact 0.97 human 0.84 yeast 0.88) 1065s
+step 4600 loss 1.741 acc 0.80 (bact 0.81 human 0.78 yeast 0.81) 1118s
+step 4800 loss 1.535 acc 0.88 (bact 0.81 human 0.88 yeast 0.94) 1169s
+step 5000 loss 1.445 acc 0.88 (bact 0.78 human 0.88 yeast 0.97) 1219s
+step 5200 loss 1.460 acc 0.82 (bact 0.75 human 0.84 yeast 0.88) 1265s
+step 5400 loss 1.428 acc 0.84 (bact 0.81 human 0.88 yeast 0.84) 1311s
+step 5600 loss 1.069 acc 0.92 (bact 0.91 human 0.84 yeast 1.00) 1361s
+step 5800 loss 1.334 acc 0.91 (bact 0.88 human 0.91 yeast 0.94) 1411s
+step 6000 loss 1.753 acc 0.83 (bact 0.75 human 0.88 yeast 0.88) 1461s
+step 6200 loss 0.941 acc 0.93 (bact 0.84 human 0.97 yeast 0.97) 1513s
+step 6400 loss 1.352 acc 0.88 (bact 0.94 human 0.72 yeast 0.97) 1562s
+step 6600 loss 1.451 acc 0.83 (bact 0.75 human 0.91 yeast 0.84) 1612s
+step 6800 loss 1.040 acc 0.93 (bact 0.94 human 0.88 yeast 0.97) 1662s
+step 7000 loss 1.238 acc 0.91 (bact 1.00 human 0.88 yeast 0.84) 1711s
+step 7200 loss 1.365 acc 0.84 (bact 0.94 human 0.72 yeast 0.88) 1757s
+step 7400 loss 1.205 acc 0.91 (bact 0.94 human 0.84 yeast 0.94) 1810s
+step 7600 loss 1.096 acc 0.92 (bact 0.91 human 0.91 yeast 0.94) 1858s
+step 7800 loss 1.145 acc 0.89 (bact 0.88 human 0.88 yeast 0.91) 1904s
+step 8000 loss 0.971 acc 0.93 (bact 0.91 human 0.94 yeast 0.94) 1953s
+step 8200 loss 1.081 acc 0.92 (bact 0.88 human 0.88 yeast 1.00) 2000s
+step 8400 loss 1.627 acc 0.86 (bact 0.91 human 0.81 yeast 0.88) 2048s
+step 8600 loss 1.240 acc 0.88 (bact 0.88 human 0.84 yeast 0.91) 2096s
+step 8800 loss 1.555 acc 0.91 (bact 0.94 human 0.88 yeast 0.91) 2146s
+step 8999 loss 1.157 acc 0.91 (bact 0.94 human 0.88 yeast 0.91) 2192s
+V5_TRAIN_DONE

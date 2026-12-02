@@ -1,0 +1,99 @@
+
+=== sim cutoff test, votes /data/nirai/mix/votes_K3exact.pkl, true pairs 2175 ===
+crowd ON  cutoff 0.0 V=3: reported 3922 precision 48.5% recall 500-1k/1-2k/2k+: 83/92/97
+crowd ON  cutoff 0.0 V=4: reported 2532 precision 72.4% recall 500-1k/1-2k/2k+: 74/90/96
+crowd ON  cutoff 0.0 V=5: reported 2070 precision 85.9% recall 500-1k/1-2k/2k+: 64/87/96
+crowd ON  cutoff 0.7 V=3: reported 1936 precision 94.1% recall 500-1k/1-2k/2k+: 73/88/96
+crowd ON  cutoff 0.7 V=4: reported 1804 precision 97.3% recall 500-1k/1-2k/2k+: 59/85/96
+crowd ON  cutoff 0.7 V=5: reported 1726 precision 98.0% recall 500-1k/1-2k/2k+: 45/81/95
+crowd ON  cutoff 0.8 V=3: reported 1504 precision 97.9% recall 500-1k/1-2k/2k+: 28/52/90
+crowd ON  cutoff 0.8 V=4: reported 1364 precision 98.4% recall 500-1k/1-2k/2k+: 13/35/87
+crowd ON  cutoff 0.8 V=5: reported 1239 precision 98.8% recall 500-1k/1-2k/2k+: 5/23/83
+crowd ON  cutoff 0.85 V=3: reported 963 precision 97.7% recall 500-1k/1-2k/2k+: 3/10/66
+crowd ON  cutoff 0.85 V=4: reported 811 precision 98.4% recall 500-1k/1-2k/2k+: 1/4/57
+crowd ON  cutoff 0.85 V=5: reported 699 precision 98.3% recall 500-1k/1-2k/2k+: 0/2/50
+crowd ON  cutoff 0.9 V=3: reported 148 precision 95.3% recall 500-1k/1-2k/2k+: 0/0/10
+crowd ON  cutoff 0.9 V=4: reported 74 precision 95.9% recall 500-1k/1-2k/2k+: 0/0/5
+crowd ON  cutoff 0.9 V=5: reported 42 precision 95.2% recall 500-1k/1-2k/2k+: 0/0/3
+crowd OFF cutoff 0.0 V=3: reported 6739 precision 28.7% recall 500-1k/1-2k/2k+: 85/93/98
+crowd OFF cutoff 0.0 V=4: reported 3894 precision 47.6% recall 500-1k/1-2k/2k+: 77/90/97
+crowd OFF cutoff 0.0 V=5: reported 2683 precision 67.0% recall 500-1k/1-2k/2k+: 68/89/96
+crowd OFF cutoff 0.7 V=3: reported 2158 precision 84.8% recall 500-1k/1-2k/2k+: 73/88/96
+crowd OFF cutoff 0.7 V=4: reported 1884 precision 93.7% recall 500-1k/1-2k/2k+: 61/85/96
+crowd OFF cutoff 0.7 V=5: reported 1766 precision 96.3% recall 500-1k/1-2k/2k+: 47/82/95
+crowd OFF cutoff 0.8 V=3: reported 1537 precision 95.8% recall 500-1k/1-2k/2k+: 28/52/90
+crowd OFF cutoff 0.8 V=4: reported 1393 precision 96.5% recall 500-1k/1-2k/2k+: 13/35/87
+crowd OFF cutoff 0.8 V=5: reported 1261 precision 97.2% recall 500-1k/1-2k/2k+: 5/23/83
+crowd OFF cutoff 0.85 V=3: reported 992 precision 95.0% recall 500-1k/1-2k/2k+: 3/10/66
+crowd OFF cutoff 0.85 V=4: reported 836 precision 95.6% recall 500-1k/1-2k/2k+: 1/5/57
+crowd OFF cutoff 0.85 V=5: reported 717 precision 96.0% recall 500-1k/1-2k/2k+: 0/2/50
+crowd OFF cutoff 0.9 V=3: reported 172 precision 83.1% recall 500-1k/1-2k/2k+: 0/1/10
+crowd OFF cutoff 0.9 V=4: reported 97 precision 76.3% recall 500-1k/1-2k/2k+: 0/0/5
+crowd OFF cutoff 0.9 V=5: reported 65 precision 67.7% recall 500-1k/1-2k/2k+: 0/0/3
+SIMCUT_DONE
+
+=== sim cutoff test, votes /data/nirai/mix/votes_yeast_v4.pkl, true pairs 28528 ===
+crowd ON  cutoff 0.0 V=3: reported 22902 precision 88.9% recall 500-1k/1-2k/2k+: 65/90/99
+crowd ON  cutoff 0.0 V=4: reported 19668 precision 94.5% recall 500-1k/1-2k/2k+: 50/85/98
+crowd ON  cutoff 0.0 V=5: reported 17671 precision 96.9% recall 500-1k/1-2k/2k+: 38/78/97
+crowd ON  cutoff 0.7 V=3: reported 19364 precision 98.8% recall 500-1k/1-2k/2k+: 55/86/98
+crowd ON  cutoff 0.7 V=4: reported 17418 precision 99.0% recall 500-1k/1-2k/2k+: 39/78/97
+crowd ON  cutoff 0.7 V=5: reported 15859 precision 99.1% recall 500-1k/1-2k/2k+: 26/69/96
+crowd ON  cutoff 0.8 V=3: reported 13895 precision 99.2% recall 500-1k/1-2k/2k+: 20/52/89
+crowd ON  cutoff 0.8 V=4: reported 11803 precision 99.3% recall 500-1k/1-2k/2k+: 10/36/84
+crowd ON  cutoff 0.8 V=5: reported 10270 precision 99.4% recall 500-1k/1-2k/2k+: 5/25/79
+crowd ON  cutoff 0.85 V=3: reported 7615 precision 99.4% recall 500-1k/1-2k/2k+: 4/13/60
+crowd ON  cutoff 0.85 V=4: reported 5858 precision 99.5% recall 500-1k/1-2k/2k+: 1/6/50
+crowd ON  cutoff 0.85 V=5: reported 4675 precision 99.6% recall 500-1k/1-2k/2k+: 0/3/41
+crowd ON  cutoff 0.9 V=3: reported 887 precision 99.0% recall 500-1k/1-2k/2k+: 0/1/8
+crowd ON  cutoff 0.9 V=4: reported 392 precision 99.0% recall 500-1k/1-2k/2k+: 0/0/4
+crowd ON  cutoff 0.9 V=5: reported 195 precision 97.9% recall 500-1k/1-2k/2k+: 0/0/2
+crowd OFF cutoff 0.0 V=3: reported 25182 precision 81.6% recall 500-1k/1-2k/2k+: 66/91/99
+crowd OFF cutoff 0.0 V=4: reported 20858 precision 89.9% recall 500-1k/1-2k/2k+: 52/85/98
+crowd OFF cutoff 0.0 V=5: reported 18336 precision 94.3% recall 500-1k/1-2k/2k+: 39/79/97
+crowd OFF cutoff 0.7 V=3: reported 19523 precision 98.2% recall 500-1k/1-2k/2k+: 55/86/98
+crowd OFF cutoff 0.7 V=4: reported 17542 precision 98.6% recall 500-1k/1-2k/2k+: 39/79/97
+crowd OFF cutoff 0.7 V=5: reported 15969 precision 98.8% recall 500-1k/1-2k/2k+: 27/69/96
+crowd OFF cutoff 0.8 V=3: reported 13995 precision 98.6% recall 500-1k/1-2k/2k+: 20/52/89
+crowd OFF cutoff 0.8 V=4: reported 11871 precision 98.9% recall 500-1k/1-2k/2k+: 10/36/84
+crowd OFF cutoff 0.8 V=5: reported 10317 precision 99.1% recall 500-1k/1-2k/2k+: 5/25/79
+crowd OFF cutoff 0.85 V=3: reported 7709 precision 98.5% recall 500-1k/1-2k/2k+: 4/13/61
+crowd OFF cutoff 0.85 V=4: reported 5924 precision 98.8% recall 500-1k/1-2k/2k+: 1/6/50
+crowd OFF cutoff 0.85 V=5: reported 4721 precision 99.0% recall 500-1k/1-2k/2k+: 0/3/41
+crowd OFF cutoff 0.9 V=3: reported 958 precision 93.4% recall 500-1k/1-2k/2k+: 0/1/8
+crowd OFF cutoff 0.9 V=4: reported 438 precision 91.3% recall 500-1k/1-2k/2k+: 0/0/4
+crowd OFF cutoff 0.9 V=5: reported 224 precision 87.9% recall 500-1k/1-2k/2k+: 0/0/2
+SIMCUT_DONE
+
+=== sim cutoff test, votes /data/nirai/mix/votes_yeast_v5.pkl, true pairs 28528 ===
+crowd ON  cutoff 0.0 V=3: reported 22959 precision 88.0% recall 500-1k/1-2k/2k+: 63/90/99
+crowd ON  cutoff 0.0 V=4: reported 19581 precision 94.0% recall 500-1k/1-2k/2k+: 48/84/98
+crowd ON  cutoff 0.0 V=5: reported 17495 precision 96.6% recall 500-1k/1-2k/2k+: 36/76/97
+crowd ON  cutoff 0.7 V=3: reported 19162 precision 98.7% recall 500-1k/1-2k/2k+: 52/86/98
+crowd ON  cutoff 0.7 V=4: reported 17147 precision 99.0% recall 500-1k/1-2k/2k+: 36/77/97
+crowd ON  cutoff 0.7 V=5: reported 15677 precision 99.1% recall 500-1k/1-2k/2k+: 25/67/95
+crowd ON  cutoff 0.8 V=3: reported 13465 precision 99.2% recall 500-1k/1-2k/2k+: 18/48/88
+crowd ON  cutoff 0.8 V=4: reported 11424 precision 99.3% recall 500-1k/1-2k/2k+: 9/33/82
+crowd ON  cutoff 0.8 V=5: reported 9750 precision 99.4% recall 500-1k/1-2k/2k+: 4/21/76
+crowd ON  cutoff 0.85 V=3: reported 7030 precision 99.4% recall 500-1k/1-2k/2k+: 4/11/56
+crowd ON  cutoff 0.85 V=4: reported 5293 precision 99.5% recall 500-1k/1-2k/2k+: 1/4/46
+crowd ON  cutoff 0.85 V=5: reported 4197 precision 99.7% recall 500-1k/1-2k/2k+: 0/2/37
+crowd ON  cutoff 0.9 V=3: reported 721 precision 98.9% recall 500-1k/1-2k/2k+: 0/0/6
+crowd ON  cutoff 0.9 V=4: reported 315 precision 98.1% recall 500-1k/1-2k/2k+: 0/0/3
+crowd ON  cutoff 0.9 V=5: reported 150 precision 97.3% recall 500-1k/1-2k/2k+: 0/0/1
+crowd OFF cutoff 0.0 V=3: reported 25363 precision 80.5% recall 500-1k/1-2k/2k+: 65/91/99
+crowd OFF cutoff 0.0 V=4: reported 20800 precision 89.4% recall 500-1k/1-2k/2k+: 50/85/98
+crowd OFF cutoff 0.0 V=5: reported 18175 precision 94.0% recall 500-1k/1-2k/2k+: 37/77/97
+crowd OFF cutoff 0.7 V=3: reported 19309 precision 98.1% recall 500-1k/1-2k/2k+: 53/86/98
+crowd OFF cutoff 0.7 V=4: reported 17255 precision 98.6% recall 500-1k/1-2k/2k+: 36/77/97
+crowd OFF cutoff 0.7 V=5: reported 15764 precision 98.8% recall 500-1k/1-2k/2k+: 25/68/96
+crowd OFF cutoff 0.8 V=3: reported 13561 precision 98.5% recall 500-1k/1-2k/2k+: 18/48/88
+crowd OFF cutoff 0.8 V=4: reported 11485 precision 98.8% recall 500-1k/1-2k/2k+: 9/33/82
+crowd OFF cutoff 0.8 V=5: reported 9807 precision 99.0% recall 500-1k/1-2k/2k+: 4/21/76
+crowd OFF cutoff 0.85 V=3: reported 7120 precision 98.4% recall 500-1k/1-2k/2k+: 4/11/57
+crowd OFF cutoff 0.85 V=4: reported 5354 precision 98.6% recall 500-1k/1-2k/2k+: 1/4/46
+crowd OFF cutoff 0.85 V=5: reported 4252 precision 99.0% recall 500-1k/1-2k/2k+: 0/2/37
+crowd OFF cutoff 0.9 V=3: reported 796 precision 91.6% recall 500-1k/1-2k/2k+: 0/0/6
+crowd OFF cutoff 0.9 V=4: reported 365 precision 87.7% recall 500-1k/1-2k/2k+: 0/0/3
+crowd OFF cutoff 0.9 V=5: reported 184 precision 82.6% recall 500-1k/1-2k/2k+: 0/0/1
+SIMCUT_DONE

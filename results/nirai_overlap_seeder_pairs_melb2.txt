@@ -89,3 +89,229 @@ K=20 V=4 tol=0.1: reported   20800 precision  94.2% | recall 0-300   5.2  300-50
 K=20 V=6 tol=0.2: reported   13694 precision  93.9% | recall 0-300   0.3  300-500  12.0  500-1000  48.1  1-2kb  86.1  2kb+  94.7
 K=20 V=6 tol=0.1: reported   12973 precision  94.5% | recall 0-300   0.3  300-500  11.7  500-1000  45.9  1-2kb  80.7  2kb+  90.7
 PAIRS_DONE
+
+=== pair test, V=3 K=3: 8481 held-out reads, causal bank ===
+chunks 257863
+settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases
+Rawsamble: reported 6180, precision 88.2%; recall 300-500 1.1%, 500-1000 10.6%, 1-2kb 45.7%
+K=1  V=2 tol=0.2: reported   24429 precision  91.0% | recall 0-300  13.8  300-500  42.6  500-1000  67.5  1-2kb  89.1  2kb+  97.5
+K=1  V=2 tol=0.1: reported   23985 precision  91.7% | recall 0-300  13.7  300-500  42.2  500-1000  66.4  1-2kb  88.2  2kb+  96.9
+K=1  V=3 tol=0.2: reported   16257 precision  95.1% | recall 0-300   5.0  300-500  24.7  500-1000  49.6  1-2kb  79.7  2kb+  94.7
+K=1  V=3 tol=0.1: reported   15753 precision  95.5% | recall 0-300   4.9  300-500  24.2  500-1000  47.9  1-2kb  76.9  2kb+  92.4
+K=1  V=4 tol=0.2: reported   11616 precision  95.5% | recall 0-300   1.5  300-500  13.3  500-1000  34.7  1-2kb  69.6  2kb+  90.7
+K=1  V=4 tol=0.1: reported   11041 precision  95.9% | recall 0-300   1.5  300-500  13.0  500-1000  33.2  1-2kb  64.8  2kb+  86.8
+K=1  V=6 tol=0.2: reported    6541 precision  95.8% | recall 0-300   0.0  300-500   3.0  500-1000  15.6  1-2kb  47.2  2kb+  82.3
+K=1  V=6 tol=0.1: reported    6094 precision  96.4% | recall 0-300   0.0  300-500   2.9  500-1000  14.9  1-2kb  43.5  2kb+  76.4
+K=3  V=2 tol=0.2: reported   44537 precision  76.1% | recall 0-300  31.3  300-500  76.2  500-1000  93.2  1-2kb  98.9  2kb+  99.2
+K=3  V=2 tol=0.1: reported   42949 precision  78.6% | recall 0-300  31.2  300-500  75.6  500-1000  92.8  1-2kb  98.7  2kb+  99.1
+K=3  V=3 tol=0.2: reported   28941 precision  91.8% | recall 0-300  14.5  300-500  58.3  500-1000  85.5  1-2kb  97.0  2kb+  98.9
+K=3  V=3 tol=0.1: reported   28040 precision  93.0% | recall 0-300  14.3  300-500  57.0  500-1000  83.5  1-2kb  95.5  2kb+  98.3
+K=3  V=4 tol=0.2: reported   22174 precision  93.5% | recall 0-300   5.4  300-500  39.4  500-1000  74.9  1-2kb  94.3  2kb+  98.1
+K=3  V=4 tol=0.1: reported   21287 precision  94.2% | recall 0-300   5.4  300-500  38.0  500-1000  71.7  1-2kb  91.5  2kb+  96.2
+K=3  V=6 tol=0.2: reported   14131 precision  94.0% | recall 0-300   0.3  300-500  13.0  500-1000  50.2  1-2kb  87.4  2kb+  95.6
+K=3  V=6 tol=0.1: reported   13374 precision  94.5% | recall 0-300   0.3  300-500  12.6  500-1000  47.5  1-2kb  82.5  2kb+  91.5
+K=5  V=2 tol=0.2: reported   44537 precision  76.1% | recall 0-300  31.3  300-500  76.2  500-1000  93.2  1-2kb  98.9  2kb+  99.2
+K=5  V=2 tol=0.1: reported   42949 precision  78.6% | recall 0-300  31.2  300-500  75.6  500-1000  92.8  1-2kb  98.7  2kb+  99.1
+K=5  V=3 tol=0.2: reported   28941 precision  91.8% | recall 0-300  14.5  300-500  58.3  500-1000  85.5  1-2kb  97.0  2kb+  98.9
+K=5  V=3 tol=0.1: reported   28040 precision  93.0% | recall 0-300  14.3  300-500  57.0  500-1000  83.5  1-2kb  95.5  2kb+  98.3
+K=5  V=4 tol=0.2: reported   22174 precision  93.5% | recall 0-300   5.4  300-500  39.4  500-1000  74.9  1-2kb  94.3  2kb+  98.1
+K=5  V=4 tol=0.1: reported   21287 precision  94.2% | recall 0-300   5.4  300-500  38.0  500-1000  71.7  1-2kb  91.5  2kb+  96.2
+K=5  V=6 tol=0.2: reported   14131 precision  94.0% | recall 0-300   0.3  300-500  13.0  500-1000  50.2  1-2kb  87.4  2kb+  95.6
+K=5  V=6 tol=0.1: reported   13374 precision  94.5% | recall 0-300   0.3  300-500  12.6  500-1000  47.5  1-2kb  82.5  2kb+  91.5
+K=20 V=2 tol=0.2: reported   44537 precision  76.1% | recall 0-300  31.3  300-500  76.2  500-1000  93.2  1-2kb  98.9  2kb+  99.2
+K=20 V=2 tol=0.1: reported   42949 precision  78.6% | recall 0-300  31.2  300-500  75.6  500-1000  92.8  1-2kb  98.7  2kb+  99.1
+K=20 V=3 tol=0.2: reported   28941 precision  91.8% | recall 0-300  14.5  300-500  58.3  500-1000  85.5  1-2kb  97.0  2kb+  98.9
+K=20 V=3 tol=0.1: reported   28040 precision  93.0% | recall 0-300  14.3  300-500  57.0  500-1000  83.5  1-2kb  95.5  2kb+  98.3
+K=20 V=4 tol=0.2: reported   22174 precision  93.5% | recall 0-300   5.4  300-500  39.4  500-1000  74.9  1-2kb  94.3  2kb+  98.1
+K=20 V=4 tol=0.1: reported   21287 precision  94.2% | recall 0-300   5.4  300-500  38.0  500-1000  71.7  1-2kb  91.5  2kb+  96.2
+K=20 V=6 tol=0.2: reported   14131 precision  94.0% | recall 0-300   0.3  300-500  13.0  500-1000  50.2  1-2kb  87.4  2kb+  95.6
+K=20 V=6 tol=0.1: reported   13374 precision  94.5% | recall 0-300   0.3  300-500  12.6  500-1000  47.5  1-2kb  82.5  2kb+  91.5
+PAIRS_DONE
+
+=== pair test, V=3 K=3: 8481 held-out reads, causal bank ===
+chunks 257863
+chain check: SLOPE (speed ratio free, 0.55-1.8)
+settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases
+Rawsamble: reported 6180, precision 88.2%; recall 300-500 1.1%, 500-1000 10.6%, 1-2kb 45.7%
+K=1  V=2 tol=0.2: reported   24984 precision  89.3% | recall 0-300  13.7  300-500  42.5  500-1000  67.9  1-2kb  90.0  2kb+  98.1
+K=1  V=2 tol=0.1: reported   24984 precision  89.3% | recall 0-300  13.7  300-500  42.5  500-1000  67.9  1-2kb  90.0  2kb+  98.1
+K=1  V=3 tol=0.2: reported   16550 precision  94.8% | recall 0-300   4.9  300-500  24.7  500-1000  50.4  1-2kb  81.8  2kb+  96.7
+K=1  V=3 tol=0.1: reported   16452 precision  95.0% | recall 0-300   4.9  300-500  24.6  500-1000  50.2  1-2kb  81.6  2kb+  96.6
+K=1  V=4 tol=0.2: reported   11931 precision  95.4% | recall 0-300   1.5  300-500  13.3  500-1000  35.4  1-2kb  72.2  2kb+  94.6
+K=1  V=4 tol=0.1: reported   11805 precision  95.7% | recall 0-300   1.5  300-500  13.2  500-1000  35.1  1-2kb  71.4  2kb+  94.4
+K=1  V=6 tol=0.2: reported    6885 precision  95.8% | recall 0-300   0.0  300-500   3.0  500-1000  15.9  1-2kb  50.3  2kb+  88.1
+K=1  V=6 tol=0.1: reported    6729 precision  96.2% | recall 0-300   0.0  300-500   2.9  500-1000  15.6  1-2kb  48.9  2kb+  87.3
+K=3  V=2 tol=0.2: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=3  V=2 tol=0.1: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=3  V=3 tol=0.2: reported   29524 precision  90.3% | recall 0-300  14.3  300-500  58.3  500-1000  86.3  1-2kb  97.8  2kb+  99.0
+K=3  V=3 tol=0.1: reported   29139 precision  91.3% | recall 0-300  14.2  300-500  58.1  500-1000  86.1  1-2kb  97.8  2kb+  99.0
+K=3  V=4 tol=0.2: reported   22592 precision  93.0% | recall 0-300   5.4  300-500  39.3  500-1000  76.6  1-2kb  96.4  2kb+  99.0
+K=3  V=4 tol=0.1: reported   22288 precision  93.8% | recall 0-300   5.4  300-500  39.0  500-1000  76.0  1-2kb  96.3  2kb+  98.9
+K=3  V=6 tol=0.2: reported   14589 precision  93.9% | recall 0-300   0.3  300-500  13.0  500-1000  51.6  1-2kb  91.6  2kb+  98.7
+K=3  V=6 tol=0.1: reported   14322 precision  94.5% | recall 0-300   0.3  300-500  12.7  500-1000  50.6  1-2kb  91.0  2kb+  98.6
+K=5  V=2 tol=0.2: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=5  V=2 tol=0.1: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=5  V=3 tol=0.2: reported   29524 precision  90.3% | recall 0-300  14.3  300-500  58.3  500-1000  86.3  1-2kb  97.8  2kb+  99.0
+K=5  V=3 tol=0.1: reported   29139 precision  91.3% | recall 0-300  14.2  300-500  58.1  500-1000  86.1  1-2kb  97.8  2kb+  99.0
+K=5  V=4 tol=0.2: reported   22592 precision  93.0% | recall 0-300   5.4  300-500  39.3  500-1000  76.6  1-2kb  96.4  2kb+  99.0
+K=5  V=4 tol=0.1: reported   22288 precision  93.8% | recall 0-300   5.4  300-500  39.0  500-1000  76.0  1-2kb  96.3  2kb+  98.9
+K=5  V=6 tol=0.2: reported   14589 precision  93.9% | recall 0-300   0.3  300-500  13.0  500-1000  51.6  1-2kb  91.6  2kb+  98.7
+K=5  V=6 tol=0.1: reported   14322 precision  94.5% | recall 0-300   0.3  300-500  12.7  500-1000  50.6  1-2kb  91.0  2kb+  98.6
+K=20 V=2 tol=0.2: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=20 V=2 tol=0.1: reported   47359 precision  71.2% | recall 0-300  30.9  300-500  75.7  500-1000  93.2  1-2kb  98.8  2kb+  99.2
+K=20 V=3 tol=0.2: reported   29524 precision  90.3% | recall 0-300  14.3  300-500  58.3  500-1000  86.3  1-2kb  97.8  2kb+  99.0
+K=20 V=3 tol=0.1: reported   29139 precision  91.3% | recall 0-300  14.2  300-500  58.1  500-1000  86.1  1-2kb  97.8  2kb+  99.0
+K=20 V=4 tol=0.2: reported   22592 precision  93.0% | recall 0-300   5.4  300-500  39.3  500-1000  76.6  1-2kb  96.4  2kb+  99.0
+K=20 V=4 tol=0.1: reported   22288 precision  93.8% | recall 0-300   5.4  300-500  39.0  500-1000  76.0  1-2kb  96.3  2kb+  98.9
+K=20 V=6 tol=0.2: reported   14589 precision  93.9% | recall 0-300   0.3  300-500  13.0  500-1000  51.6  1-2kb  91.6  2kb+  98.7
+K=20 V=6 tol=0.1: reported   14322 precision  94.5% | recall 0-300   0.3  300-500  12.7  500-1000  50.6  1-2kb  91.0  2kb+  98.6
+PAIRS_DONE
+
+=== pair test, V=3 K=3: 8481 held-out reads, causal bank ===
+chunks 257863
+chain check: SLOPE (speed ratio free, 0.55-1.8)
+settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases
+Rawsamble: reported 6180, precision 88.2%; recall 300-500 1.1%, 500-1000 10.6%, 1-2kb 45.7%
+K=1  V=2 tol=0.2: reported   24819 precision  89.9% | recall 0-300  13.4  300-500  42.4  500-1000  68.5  1-2kb  90.8  2kb+  98.2
+K=1  V=2 tol=0.1: reported   24819 precision  89.9% | recall 0-300  13.4  300-500  42.4  500-1000  68.5  1-2kb  90.8  2kb+  98.2
+K=1  V=3 tol=0.2: reported   16549 precision  94.9% | recall 0-300   4.9  300-500  24.4  500-1000  50.7  1-2kb  82.7  2kb+  97.1
+K=1  V=3 tol=0.1: reported   16446 precision  95.2% | recall 0-300   4.9  300-500  24.3  500-1000  50.5  1-2kb  82.4  2kb+  96.9
+K=1  V=4 tol=0.2: reported   11841 precision  95.4% | recall 0-300   1.4  300-500  12.7  500-1000  35.4  1-2kb  72.4  2kb+  95.1
+K=1  V=4 tol=0.1: reported   11713 precision  95.7% | recall 0-300   1.4  300-500  12.6  500-1000  35.0  1-2kb  71.6  2kb+  94.8
+K=1  V=6 tol=0.2: reported    6842 precision  95.9% | recall 0-300   0.0  300-500   2.8  500-1000  15.6  1-2kb  50.8  2kb+  88.1
+K=1  V=6 tol=0.1: reported    6690 precision  96.2% | recall 0-300   0.0  300-500   2.7  500-1000  15.2  1-2kb  49.5  2kb+  87.5
+K=3  V=2 tol=0.2: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=3  V=2 tol=0.1: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=3  V=3 tol=0.2: reported   29389 precision  90.3% | recall 0-300  13.8  300-500  58.0  500-1000  86.6  1-2kb  97.8  2kb+  99.0
+K=3  V=3 tol=0.1: reported   28981 precision  91.4% | recall 0-300  13.7  300-500  57.9  500-1000  86.4  1-2kb  97.8  2kb+  99.0
+K=3  V=4 tol=0.2: reported   22536 precision  92.8% | recall 0-300   5.1  300-500  38.8  500-1000  76.8  1-2kb  96.6  2kb+  99.0
+K=3  V=4 tol=0.1: reported   22198 precision  93.7% | recall 0-300   5.0  300-500  38.5  500-1000  76.3  1-2kb  96.4  2kb+  98.9
+K=3  V=6 tol=0.2: reported   14544 precision  93.8% | recall 0-300   0.3  300-500  12.6  500-1000  51.6  1-2kb  91.8  2kb+  98.8
+K=3  V=6 tol=0.1: reported   14240 precision  94.4% | recall 0-300   0.3  300-500  12.3  500-1000  50.4  1-2kb  91.0  2kb+  98.8
+K=5  V=2 tol=0.2: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=5  V=2 tol=0.1: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=5  V=3 tol=0.2: reported   29389 precision  90.3% | recall 0-300  13.8  300-500  58.0  500-1000  86.6  1-2kb  97.8  2kb+  99.0
+K=5  V=3 tol=0.1: reported   28981 precision  91.4% | recall 0-300  13.7  300-500  57.9  500-1000  86.4  1-2kb  97.8  2kb+  99.0
+K=5  V=4 tol=0.2: reported   22536 precision  92.8% | recall 0-300   5.1  300-500  38.8  500-1000  76.8  1-2kb  96.6  2kb+  99.0
+K=5  V=4 tol=0.1: reported   22198 precision  93.7% | recall 0-300   5.0  300-500  38.5  500-1000  76.3  1-2kb  96.4  2kb+  98.9
+K=5  V=6 tol=0.2: reported   14544 precision  93.8% | recall 0-300   0.3  300-500  12.6  500-1000  51.6  1-2kb  91.8  2kb+  98.8
+K=5  V=6 tol=0.1: reported   14240 precision  94.4% | recall 0-300   0.3  300-500  12.3  500-1000  50.4  1-2kb  91.0  2kb+  98.8
+K=20 V=2 tol=0.2: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=20 V=2 tol=0.1: reported   46396 precision  72.5% | recall 0-300  30.3  300-500  75.7  500-1000  93.7  1-2kb  98.7  2kb+  99.2
+K=20 V=3 tol=0.2: reported   29389 precision  90.3% | recall 0-300  13.8  300-500  58.0  500-1000  86.6  1-2kb  97.8  2kb+  99.0
+K=20 V=3 tol=0.1: reported   28981 precision  91.4% | recall 0-300  13.7  300-500  57.9  500-1000  86.4  1-2kb  97.8  2kb+  99.0
+K=20 V=4 tol=0.2: reported   22536 precision  92.8% | recall 0-300   5.1  300-500  38.8  500-1000  76.8  1-2kb  96.6  2kb+  99.0
+K=20 V=4 tol=0.1: reported   22198 precision  93.7% | recall 0-300   5.0  300-500  38.5  500-1000  76.3  1-2kb  96.4  2kb+  98.9
+K=20 V=6 tol=0.2: reported   14544 precision  93.8% | recall 0-300   0.3  300-500  12.6  500-1000  51.6  1-2kb  91.8  2kb+  98.8
+K=20 V=6 tol=0.1: reported   14240 precision  94.4% | recall 0-300   0.3  300-500  12.3  500-1000  50.4  1-2kb  91.0  2kb+  98.8
+PAIRS_DONE
+
+=== pair test, V=3 K=3: 8481 held-out reads, causal bank ===
+chunks 511615
+chain check: SLOPE (speed ratio free, 0.55-1.8)
+settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases
+Rawsamble: reported 6180, precision 88.2%; recall 300-500 1.1%, 500-1000 10.6%, 1-2kb 45.7%
+K=1  V=2 tol=0.2: reported   40071 precision  80.8% | recall 0-300  30.9  300-500  69.4  500-1000  88.5  1-2kb  96.9  2kb+  98.9
+K=1  V=2 tol=0.1: reported   40071 precision  80.8% | recall 0-300  30.9  300-500  69.4  500-1000  88.5  1-2kb  96.9  2kb+  98.9
+K=1  V=3 tol=0.2: reported   28805 precision  93.1% | recall 0-300  19.5  300-500  55.5  500-1000  80.0  1-2kb  94.8  2kb+  98.5
+K=1  V=3 tol=0.1: reported   28678 precision  93.3% | recall 0-300  19.4  300-500  55.4  500-1000  79.8  1-2kb  94.5  2kb+  98.5
+K=1  V=4 tol=0.2: reported   23576 precision  95.2% | recall 0-300  11.9  300-500  43.5  500-1000  71.5  1-2kb  92.5  2kb+  98.2
+K=1  V=4 tol=0.1: reported   23435 precision  95.5% | recall 0-300  11.9  300-500  43.4  500-1000  71.2  1-2kb  92.1  2kb+  97.9
+K=1  V=5 tol=0.2: reported   19727 precision  96.0% | recall 0-300   7.3  300-500  33.4  500-1000  62.6  1-2kb  88.7  2kb+  97.6
+K=1  V=5 tol=0.1: reported   19565 precision  96.2% | recall 0-300   7.2  300-500  33.2  500-1000  62.2  1-2kb  88.2  2kb+  97.3
+K=1  V=6 tol=0.2: reported   16779 precision  96.3% | recall 0-300   4.3  300-500  25.8  500-1000  53.8  1-2kb  84.9  2kb+  96.9
+K=1  V=6 tol=0.1: reported   16611 precision  96.5% | recall 0-300   4.3  300-500  25.6  500-1000  53.3  1-2kb  84.2  2kb+  96.7
+K=1  V=8 tol=0.2: reported   12526 precision  96.6% | recall 0-300   1.4  300-500  14.6  500-1000  39.4  1-2kb  76.0  2kb+  95.2
+K=1  V=8 tol=0.1: reported   12350 precision  96.9% | recall 0-300   1.4  300-500  14.4  500-1000  38.9  1-2kb  74.7  2kb+  94.8
+K=3  V=2 tol=0.2: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=3  V=2 tol=0.1: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=3  V=3 tol=0.2: reported   49075 precision  83.5% | recall 0-300  49.2  300-500  92.2  500-1000  98.5  1-2kb  99.1  2kb+  99.3
+K=3  V=3 tol=0.1: reported   48510 precision  84.4% | recall 0-300  49.2  300-500  92.1  500-1000  98.5  1-2kb  99.1  2kb+  99.2
+K=3  V=4 tol=0.2: reported   40969 precision  91.3% | recall 0-300  37.8  300-500  87.3  500-1000  97.6  1-2kb  98.9  2kb+  99.2
+K=3  V=4 tol=0.1: reported   40521 precision  92.2% | recall 0-300  37.8  300-500  87.2  500-1000  97.5  1-2kb  98.9  2kb+  99.2
+K=3  V=5 tol=0.2: reported   36200 precision  93.7% | recall 0-300  27.6  300-500  81.1  500-1000  96.3  1-2kb  98.8  2kb+  99.2
+K=3  V=5 tol=0.1: reported   35864 precision  94.4% | recall 0-300  27.6  300-500  81.0  500-1000  96.2  1-2kb  98.8  2kb+  99.0
+K=3  V=6 tol=0.2: reported   32501 precision  94.6% | recall 0-300  19.3  300-500  74.2  500-1000  94.3  1-2kb  98.7  2kb+  99.1
+K=3  V=6 tol=0.1: reported   32201 precision  95.2% | recall 0-300  19.2  300-500  73.9  500-1000  94.2  1-2kb  98.6  2kb+  99.0
+K=3  V=8 tol=0.2: reported   26796 precision  95.4% | recall 0-300   8.3  300-500  59.2  500-1000  89.3  1-2kb  98.1  2kb+  98.9
+K=3  V=8 tol=0.1: reported   26572 precision  95.8% | recall 0-300   8.3  300-500  58.7  500-1000  88.9  1-2kb  98.0  2kb+  98.8
+K=5  V=2 tol=0.2: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=5  V=2 tol=0.1: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=5  V=3 tol=0.2: reported   49075 precision  83.5% | recall 0-300  49.2  300-500  92.2  500-1000  98.5  1-2kb  99.1  2kb+  99.3
+K=5  V=3 tol=0.1: reported   48510 precision  84.4% | recall 0-300  49.2  300-500  92.1  500-1000  98.5  1-2kb  99.1  2kb+  99.2
+K=5  V=4 tol=0.2: reported   40969 precision  91.3% | recall 0-300  37.8  300-500  87.3  500-1000  97.6  1-2kb  98.9  2kb+  99.2
+K=5  V=4 tol=0.1: reported   40521 precision  92.2% | recall 0-300  37.8  300-500  87.2  500-1000  97.5  1-2kb  98.9  2kb+  99.2
+K=5  V=5 tol=0.2: reported   36200 precision  93.7% | recall 0-300  27.6  300-500  81.1  500-1000  96.3  1-2kb  98.8  2kb+  99.2
+K=5  V=5 tol=0.1: reported   35864 precision  94.4% | recall 0-300  27.6  300-500  81.0  500-1000  96.2  1-2kb  98.8  2kb+  99.0
+K=5  V=6 tol=0.2: reported   32501 precision  94.6% | recall 0-300  19.3  300-500  74.2  500-1000  94.3  1-2kb  98.7  2kb+  99.1
+K=5  V=6 tol=0.1: reported   32201 precision  95.2% | recall 0-300  19.2  300-500  73.9  500-1000  94.2  1-2kb  98.6  2kb+  99.0
+K=5  V=8 tol=0.2: reported   26796 precision  95.4% | recall 0-300   8.3  300-500  59.2  500-1000  89.3  1-2kb  98.1  2kb+  98.9
+K=5  V=8 tol=0.1: reported   26572 precision  95.8% | recall 0-300   8.3  300-500  58.7  500-1000  88.9  1-2kb  98.0  2kb+  98.8
+K=20 V=2 tol=0.2: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=20 V=2 tol=0.1: reported   85347 precision  51.9% | recall 0-300  61.0  300-500  95.9  500-1000  99.0  1-2kb  99.3  2kb+  99.4
+K=20 V=3 tol=0.2: reported   49075 precision  83.5% | recall 0-300  49.2  300-500  92.2  500-1000  98.5  1-2kb  99.1  2kb+  99.3
+K=20 V=3 tol=0.1: reported   48510 precision  84.4% | recall 0-300  49.2  300-500  92.1  500-1000  98.5  1-2kb  99.1  2kb+  99.2
+K=20 V=4 tol=0.2: reported   40969 precision  91.3% | recall 0-300  37.8  300-500  87.3  500-1000  97.6  1-2kb  98.9  2kb+  99.2
+K=20 V=4 tol=0.1: reported   40521 precision  92.2% | recall 0-300  37.8  300-500  87.2  500-1000  97.5  1-2kb  98.9  2kb+  99.2
+K=20 V=5 tol=0.2: reported   36200 precision  93.7% | recall 0-300  27.6  300-500  81.1  500-1000  96.3  1-2kb  98.8  2kb+  99.2
+K=20 V=5 tol=0.1: reported   35864 precision  94.4% | recall 0-300  27.6  300-500  81.0  500-1000  96.2  1-2kb  98.8  2kb+  99.0
+K=20 V=6 tol=0.2: reported   32501 precision  94.6% | recall 0-300  19.3  300-500  74.2  500-1000  94.3  1-2kb  98.7  2kb+  99.1
+K=20 V=6 tol=0.1: reported   32201 precision  95.2% | recall 0-300  19.2  300-500  73.9  500-1000  94.2  1-2kb  98.6  2kb+  99.0
+K=20 V=8 tol=0.2: reported   26796 precision  95.4% | recall 0-300   8.3  300-500  59.2  500-1000  89.3  1-2kb  98.1  2kb+  98.9
+K=20 V=8 tol=0.1: reported   26572 precision  95.8% | recall 0-300   8.3  300-500  58.7  500-1000  88.9  1-2kb  98.0  2kb+  98.8
+PAIRS_DONE
+
+=== pair test, V=3 K=3: 8481 held-out reads, causal bank ===
+chunks 257863
+chain check: SLOPE (speed ratio free, 0.55-1.8)
+settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases
+Rawsamble: reported 6180, precision 88.2%; recall 300-500 1.1%, 500-1000 10.6%, 1-2kb 45.7%
+K=1  V=2 tol=0.2: reported   24125 precision  89.2% | recall 0-300  12.2  300-500  40.1  500-1000  66.7  1-2kb  90.5  2kb+  98.3
+K=1  V=2 tol=0.1: reported   24125 precision  89.2% | recall 0-300  12.2  300-500  40.1  500-1000  66.7  1-2kb  90.5  2kb+  98.3
+K=1  V=3 tol=0.2: reported   15752 precision  94.6% | recall 0-300   4.2  300-500  22.0  500-1000  48.0  1-2kb  81.2  2kb+  97.1
+K=1  V=3 tol=0.1: reported   15625 precision  94.9% | recall 0-300   4.2  300-500  21.9  500-1000  47.7  1-2kb  80.8  2kb+  97.0
+K=1  V=4 tol=0.2: reported   11244 precision  95.2% | recall 0-300   1.2  300-500  11.4  500-1000  32.5  1-2kb  70.6  2kb+  94.8
+K=1  V=4 tol=0.1: reported   11108 precision  95.5% | recall 0-300   1.2  300-500  11.3  500-1000  32.2  1-2kb  69.7  2kb+  94.5
+K=1  V=5 tol=0.2: reported    8378 precision  95.6% | recall 0-300   0.2  300-500   5.3  500-1000  21.7  1-2kb  59.3  2kb+  91.4
+K=1  V=5 tol=0.1: reported    8227 precision  95.9% | recall 0-300   0.2  300-500   5.2  500-1000  21.4  1-2kb  58.1  2kb+  90.7
+K=1  V=6 tol=0.2: reported    6436 precision  95.7% | recall 0-300   0.0  300-500   2.4  500-1000  13.5  1-2kb  48.2  2kb+  87.4
+K=1  V=6 tol=0.1: reported    6272 precision  96.1% | recall 0-300   0.0  300-500   2.4  500-1000  13.1  1-2kb  46.8  2kb+  86.5
+K=1  V=8 tol=0.2: reported    4152 precision  96.1% | recall 0-300   0.0  300-500   0.3  500-1000   5.2  1-2kb  29.7  2kb+  78.5
+K=1  V=8 tol=0.1: reported    4031 precision  96.4% | recall 0-300   0.0  300-500   0.3  500-1000   5.0  1-2kb  28.5  2kb+  77.5
+K=3  V=2 tol=0.2: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=3  V=2 tol=0.1: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=3  V=3 tol=0.2: reported   27948 precision  89.5% | recall 0-300  11.7  300-500  52.5  500-1000  83.6  1-2kb  97.6  2kb+  98.9
+K=3  V=3 tol=0.1: reported   27510 precision  90.8% | recall 0-300  11.7  300-500  52.4  500-1000  83.5  1-2kb  97.5  2kb+  98.9
+K=3  V=4 tol=0.2: reported   21183 precision  92.2% | recall 0-300   4.0  300-500  33.7  500-1000  72.5  1-2kb  96.2  2kb+  98.9
+K=3  V=4 tol=0.1: reported   20817 precision  93.2% | recall 0-300   4.0  300-500  33.2  500-1000  71.9  1-2kb  95.9  2kb+  98.9
+K=3  V=5 tol=0.2: reported   16676 precision  93.2% | recall 0-300   1.1  300-500  19.4  500-1000  59.2  1-2kb  93.5  2kb+  98.8
+K=3  V=5 tol=0.1: reported   16360 precision  94.0% | recall 0-300   1.0  300-500  19.1  500-1000  58.2  1-2kb  93.0  2kb+  98.8
+K=3  V=6 tol=0.2: reported   13490 precision  93.5% | recall 0-300   0.2  300-500  10.0  500-1000  45.8  1-2kb  89.6  2kb+  98.6
+K=3  V=6 tol=0.1: reported   13245 precision  94.1% | recall 0-300   0.2  300-500   9.8  500-1000  45.0  1-2kb  89.0  2kb+  98.5
+K=3  V=8 tol=0.2: reported    9316 precision  93.7% | recall 0-300   0.0  300-500   1.8  500-1000  23.6  1-2kb  78.5  2kb+  97.8
+K=3  V=8 tol=0.1: reported    9072 precision  94.2% | recall 0-300   0.0  300-500   1.8  500-1000  22.8  1-2kb  76.5  2kb+  97.7
+K=5  V=2 tol=0.2: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=5  V=2 tol=0.1: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=5  V=3 tol=0.2: reported   27948 precision  89.5% | recall 0-300  11.7  300-500  52.5  500-1000  83.6  1-2kb  97.6  2kb+  98.9
+K=5  V=3 tol=0.1: reported   27510 precision  90.8% | recall 0-300  11.7  300-500  52.4  500-1000  83.5  1-2kb  97.5  2kb+  98.9
+K=5  V=4 tol=0.2: reported   21183 precision  92.2% | recall 0-300   4.0  300-500  33.7  500-1000  72.5  1-2kb  96.2  2kb+  98.9
+K=5  V=4 tol=0.1: reported   20817 precision  93.2% | recall 0-300   4.0  300-500  33.2  500-1000  71.9  1-2kb  95.9  2kb+  98.9
+K=5  V=5 tol=0.2: reported   16676 precision  93.2% | recall 0-300   1.1  300-500  19.4  500-1000  59.2  1-2kb  93.5  2kb+  98.8
+K=5  V=5 tol=0.1: reported   16360 precision  94.0% | recall 0-300   1.0  300-500  19.1  500-1000  58.2  1-2kb  93.0  2kb+  98.8
+K=5  V=6 tol=0.2: reported   13490 precision  93.5% | recall 0-300   0.2  300-500  10.0  500-1000  45.8  1-2kb  89.6  2kb+  98.6
+K=5  V=6 tol=0.1: reported   13245 precision  94.1% | recall 0-300   0.2  300-500   9.8  500-1000  45.0  1-2kb  89.0  2kb+  98.5
+K=5  V=8 tol=0.2: reported    9316 precision  93.7% | recall 0-300   0.0  300-500   1.8  500-1000  23.6  1-2kb  78.5  2kb+  97.8
+K=5  V=8 tol=0.1: reported    9072 precision  94.2% | recall 0-300   0.0  300-500   1.8  500-1000  22.8  1-2kb  76.5  2kb+  97.7
+K=20 V=2 tol=0.2: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=20 V=2 tol=0.1: reported   45502 precision  70.8% | recall 0-300  27.3  300-500  72.0  500-1000  91.8  1-2kb  98.6  2kb+  99.2
+K=20 V=3 tol=0.2: reported   27948 precision  89.5% | recall 0-300  11.7  300-500  52.5  500-1000  83.6  1-2kb  97.6  2kb+  98.9
+K=20 V=3 tol=0.1: reported   27510 precision  90.8% | recall 0-300  11.7  300-500  52.4  500-1000  83.5  1-2kb  97.5  2kb+  98.9
+K=20 V=4 tol=0.2: reported   21183 precision  92.2% | recall 0-300   4.0  300-500  33.7  500-1000  72.5  1-2kb  96.2  2kb+  98.9
+K=20 V=4 tol=0.1: reported   20817 precision  93.2% | recall 0-300   4.0  300-500  33.2  500-1000  71.9  1-2kb  95.9  2kb+  98.9
+K=20 V=5 tol=0.2: reported   16676 precision  93.2% | recall 0-300   1.1  300-500  19.4  500-1000  59.2  1-2kb  93.5  2kb+  98.8
+K=20 V=5 tol=0.1: reported   16360 precision  94.0% | recall 0-300   1.0  300-500  19.1  500-1000  58.2  1-2kb  93.0  2kb+  98.8
+K=20 V=6 tol=0.2: reported   13490 precision  93.5% | recall 0-300   0.2  300-500  10.0  500-1000  45.8  1-2kb  89.6  2kb+  98.6
+K=20 V=6 tol=0.1: reported   13245 precision  94.1% | recall 0-300   0.2  300-500   9.8  500-1000  45.0  1-2kb  89.0  2kb+  98.5
+K=20 V=8 tol=0.2: reported    9316 precision  93.7% | recall 0-300   0.0  300-500   1.8  500-1000  23.6  1-2kb  78.5  2kb+  97.8
+K=20 V=8 tol=0.1: reported    9072 precision  94.2% | recall 0-300   0.0  300-500   1.8  500-1000  22.8  1-2kb  76.5  2kb+  97.7
+PAIRS_DONE

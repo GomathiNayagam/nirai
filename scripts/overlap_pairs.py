@@ -22,7 +22,7 @@ with pod5.Reader(W + 'fc50k/stream/sorted.pod5') as rd:
 E, RID, CPOS, RK = [], [], [], []
 with torch.no_grad():
     for k, r in enumerate(test):
-        cs = np.arange(CH // 2, len(sig[r]) - CH // 2, 500)
+        cs = np.arange(CH // 2, len(sig[r]) - CH // 2, int(os.environ.get('STRIDE', 500)))
         if len(cs) == 0: continue
         X = torch.tensor(np.stack([sig[r][c - CH // 2: c + CH // 2] for c in cs]))[:, None]; E.append(net(X)); RID += [k] * len(cs); CPOS += list(cs); RK += [k] * len(cs)
 E = torch.cat(E); RID = np.array(RID); CPOS = np.array(CPOS); n = len(E); P(f'chunks {n}')
@@ -58,10 +58,23 @@ def consistent(v, tol):
             if di > 0 and dj > 0 and abs(dj - di) <= tol * di + 600: cnt += 1
         best = max(best, cnt)
     return best
+def consistent_slope(v, tol, slack=600, smin=0.55, smax=1.8):
+    v = sorted(set((x, y) for x, y, _ in v))[:30]; best = 1 if v else 0
+    for x in range(len(v)):
+        for y in range(x + 1, len(v)):
+            di, dj = v[y][0] - v[x][0], v[y][1] - v[x][1]
+            if di <= 0 or dj <= 0 or not (smin <= dj / di <= smax): continue
+            s = dj / di; c = 2
+            for z in range(y + 1, len(v)):
+                zi, zj = v[z][0] - v[x][0], v[z][1] - v[x][1]
+                if zi > 0 and zj > 0 and abs(zj - s * zi) <= tol * zi + slack: c += 1
+            best = max(best, c)
+    return best
+if os.environ.get('CHAIN') == 'slope': consistent = consistent_slope; P('chain check: SLOPE (speed ratio free, 0.55-1.8)')
 P('settings: K = neighbours per chunk, V = consistent chunk matches, tol = allowed speed difference.  precision = reported pairs with true overlap >= 100 bases')
 P(f'Rawsamble: reported {len(raw)}, precision {100*np.mean([tp.get(p,0)>=100 for p in raw]):.1f}%; recall 300-500 {100*np.mean([p in raw for p in tp if 300<=tp[p]<500]):.1f}%, 500-1000 {100*np.mean([p in raw for p in tp if 500<=tp[p]<1000]):.1f}%, 1-2kb {100*np.mean([p in raw for p in tp if 1000<=tp[p]<2000]):.1f}%')
 for K_ in (1, 3, 5, 20):
-    for V_ in (2, 3, 4, 6):
+    for V_ in (2, 3, 4, 5, 6, 8):
         for tol in (0.2, 0.1):
             rep = {p for p, v in votes.items() if len([x for x in v if x[2] < K_]) >= V_ and consistent([x for x in v if x[2] < K_], tol) >= V_}
             if not rep: continue

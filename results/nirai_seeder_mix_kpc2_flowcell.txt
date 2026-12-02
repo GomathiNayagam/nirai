@@ -1,0 +1,26 @@
+
+=== KPC2 K2+K3 isolation run, pairs with overlap >= 2 kb: 14715, found 63.7% ===
+reads from FAV69578: 649
+reads from FAX39616: 422
+reads from FAX39617: 387
+reads from FAX76295: 544
+same flow cell: n 3740, found 65.2% | different flow cells: n 10975, found 63.1%
+  FAV69578 x FAV69578: n 1542, found 68.4%
+  FAV69578 x FAX39616: n 2192, found 64.2%
+  FAV69578 x FAX39617: n 1812, found 61.6%
+  FAV69578 x FAX76295: n 2513, found 61.6%
+  FAX39616 x FAX39616: n 776, found 61.5%
+  FAX39616 x FAX39617: n 1262, found 64.3%
+  FAX39616 x FAX76295: n 1760, found 64.0%
+  FAX39617 x FAX39617: n 480, found 68.5%
+  FAX39617 x FAX76295: n 1436, found 64.1%
+  FAX76295 x FAX76295: n 942, found 61.1%
+speed ratio (samples per ref base, rough) 1-1.1: n 7152, found 72.8%
+speed ratio (samples per ref base, rough) 1.1-1.2: n 3506, found 67.6%
+speed ratio (samples per ref base, rough) 1.2-1.4: n 2539, found 53.0%
+speed ratio (samples per ref base, rough) 1.4-9: n 1518, found 29.4%
+median samples per ref base, FAV69578: 13.3
+median samples per ref base, FAX39616: 12.5
+median samples per ref base, FAX39617: 12.2
+median samples per ref base, FAX76295: 12.4
+FC_DONE
