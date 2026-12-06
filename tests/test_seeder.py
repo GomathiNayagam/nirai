@@ -1,0 +1,45 @@
+import numpy as np, pytest
+torch = pytest.importorskip("torch")
+from nirai.seeder import Seeder, Encoder, chain, pair_score, normalize
+from nirai.triage import triage
+
+
+def _signal(n, seed):
+    r = np.random.default_rng(seed); lv = r.normal(0, 1, n // 12 + 1); return (np.repeat(lv, 12)[:n] * 20 + 500 + r.normal(0, 3, n)).astype(np.int16)
+
+
+def test_encoder_unit_vectors():
+    e = Encoder().eval(); y = e(torch.randn(3, 1, 2000)); assert y.shape == (3, 64) and np.allclose(y.norm(dim=1).detach().numpy(), 1, atol=1e-5)
+
+
+def test_chain_finds_line_and_ignores_scatter():
+    pts = np.array([[i * 500, i * 500 + 100, 0.9] for i in range(6)] + [[100, 9000, 0.9], [3000, 50, 0.9]], float)
+    m = chain(pts); assert m[:6].all() and not m[6:].any()
+
+
+def test_pair_score_needs_three_matches_and_crowd_gap():
+    v = [(i * 500, i * 500, 0.95, 0.2) for i in range(5)]
+    S, lo, hi = pair_score(v); assert abs(S - 5 * 0.25) < 1e-6 and lo == 0 and hi == 2000
+    assert pair_score(v[:2]) is None and pair_score([(a, b, c, 0.01) for a, b, c, _ in v]) is None
+
+
+def test_same_signal_is_found_and_unrelated_is_not():
+    a = _signal(40000, 1); s = Seeder(min_score=0.4, max_matches=500); r1 = s.add_reads(["a", "b"], [a, _signal(40000, 2)])
+    assert r1 == {"a": [], "b": []}                                   # reads of one call do not see each other
+    r2 = s.add_reads(["a2", "c"], [a.copy(), _signal(40000, 3)])
+    t = [x[0] for x in r2["a2"]]; assert t == ["a"] and r2["c"] == []
+    lo, hi = r2["a2"][0][1:]; assert lo < 300 and hi > 0.8 * s.qlen["a2"]
+
+
+def test_triage_with_seeder_overlaps_skips_a_duplicate():
+    a = _signal(40000, 1); s = Seeder(min_score=0.4, max_matches=500); names = ["a", "a2", "a3", "a4", "u"]
+    recs = {}; recs.update(s.add_reads(names[:1], [a]))
+    for nm in names[1:4]: recs.update(s.add_reads([nm], [a.copy()]))
+    recs.update(s.add_reads(["u"], [_signal(40000, 9)]))
+    ch = triage(names, s.qlen, recs, D=2, length_correct=False, min_bases=1000)
+    assert list(ch) == [True, True, False, False, True]
+
+
+def test_default_cap_limits_reported_overlap():
+    a = _signal(40000, 1); s = Seeder(min_score=0.4); s.add_reads(["a"], [a]); r = s.add_reads(["a2"], [a.copy()])["a2"]
+    assert len(r) == 1 and r[0][2] < 0.6 * s.qlen["a2"]
