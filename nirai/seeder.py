@@ -63,9 +63,9 @@ def pair_score(votes, crowd=True, max_matches=40):
 
 
 class Seeder:
-    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=False, hnsw_ef=None):
+    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=True, hnsw_ef=None):
         if threads: torch.set_num_threads(threads)
-        self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once   # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
+        self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once; self.score_scale = (15 * 32 / STRIDE) if run_once else 1.0   # run-once windows are 480 samples apart (not 500), so the score is multiplied by 480/500 to keep the same threshold meaning;  # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
         self.bank = []; self.rid = []; self.pos = []; self.n = 0; self.names = []; self.qlen = {}; self.nsamples = {}; self._faiss = None
         try:
             import faiss
@@ -121,7 +121,7 @@ class Seeder:
                 for j, vv in votes.items():
                     if len(vv) < 3: continue
                     r = pair_score(vv, self.crowd, self.max_matches)
-                    if r is not None and r[0] >= self.min_score:
+                    if r is not None and r[0] * self.score_scale >= self.min_score:
                         recs[nm].append((self.names[j], int(max(0, r[1] - CH // 2) / SAMPLES_PER_BASE), int(min(len(signals[k]), r[2] + CH // 2) / SAMPLES_PER_BASE)))
         for k, (E, cs) in enumerate(emb):          # reads of this call join the bank only after all of them were searched
             if len(E) == 0: continue

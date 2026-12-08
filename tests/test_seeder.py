@@ -49,7 +49,7 @@ def test_run_once_matches_per_window_encoder():
     import numpy as np
     from nirai.seeder import Seeder
     rng = np.random.default_rng(0); sig = np.cumsum(rng.normal(0, 1, 30000)).astype(np.float32)
-    a = Seeder(); b = Seeder(run_once=True)
+    a = Seeder(run_once=False); b = Seeder(run_once=True)
     Ea, ca = a._embed(sig); Eb, cb = b._embed(sig)
     assert Eb.shape[1] == 64 and len(cb) > 0 and np.allclose(np.linalg.norm(Eb, axis=1), 1, atol=1e-4)
     # embeddings of the same window agree closely: pick window centres present in both sets (500 vs 480 steps) by direct comparison with the per-window encoder

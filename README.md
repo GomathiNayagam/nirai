@@ -63,6 +63,8 @@ for names, signals in batches:                 # reads in arrival order (raw sig
 chosen = triage(all_names, s.qlen, recs, D=5, length_correct=False)   # boolean array
 ```
 
+Defaults: the conv layers run once per read (`run_once=True`, windows every 480 samples, score scaled by 480/500 so the threshold keeps its meaning), exact search done once per block of reads. `Seeder(run_once=False)` gives the original per-window setting; `Seeder(hnsw_ef=256)` turns on approximate (HNSW) search, which is much faster on large banks (about 99.8% of the useful neighbours found) but uses more memory (8 GB at 271 Mb of signal).
+
 The gate CNN is available as `nirai.gate_cnn.load_cnn_gate("nirai/data/gate_cnn_1.0s.pt")`.
 
 ## How the seeder works
