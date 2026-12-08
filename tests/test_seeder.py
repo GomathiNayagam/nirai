@@ -43,3 +43,18 @@ def test_triage_with_seeder_overlaps_skips_a_duplicate():
 def test_default_cap_limits_reported_overlap():
     a = _signal(40000, 1); s = Seeder(min_score=0.4); s.add_reads(["a"], [a]); r = s.add_reads(["a2"], [a.copy()])["a2"]
     assert len(r) == 1 and r[0][2] < 0.6 * s.qlen["a2"]
+
+
+def test_run_once_matches_per_window_encoder():
+    import numpy as np
+    from nirai.seeder import Seeder
+    rng = np.random.default_rng(0); sig = np.cumsum(rng.normal(0, 1, 30000)).astype(np.float32)
+    a = Seeder(); b = Seeder(run_once=True)
+    Ea, ca = a._embed(sig); Eb, cb = b._embed(sig)
+    assert Eb.shape[1] == 64 and len(cb) > 0 and np.allclose(np.linalg.norm(Eb, axis=1), 1, atol=1e-4)
+    # embeddings of the same window agree closely: pick window centres present in both sets (500 vs 480 steps) by direct comparison with the per-window encoder
+    import torch
+    from nirai.seeder import normalize
+    xn = normalize(sig).astype(np.float32); k = len(cb) // 2; c = int(cb[k]); w = torch.from_numpy(xn[c - 1000:c + 1000])[None, None]
+    with torch.no_grad(): ref = a.net(w).numpy()[0]
+    assert float(ref @ Eb[k]) > 0.98

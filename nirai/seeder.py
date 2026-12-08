@@ -63,15 +63,27 @@ def pair_score(votes, crowd=True, max_matches=40):
 
 
 class Seeder:
-    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40):
+    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=False):
         if threads: torch.set_num_threads(threads)
-        self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches   # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
+        self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once   # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
         self.bank = []; self.rid = []; self.pos = []; self.n = 0; self.names = []; self.qlen = {}; self.nsamples = {}; self._faiss = None
         try:
             import faiss; self._faiss = faiss.IndexFlatIP(64)
         except Exception: pass
 
+    def _embed_once(self, x):
+        """same encoder, but the five convolutions run once over the whole read; each window (63 frames = 2016 samples, every 15 frames = 480 samples) is pooled from the frame features"""
+        f_ = self.net.f
+        with torch.no_grad():
+            f = f_[:15](torch.from_numpy(x.astype(np.float32))[None, None])[0]
+            st = [a for a in range(0, f.shape[1] - 63 + 1, 15) if a * 32 + CH <= len(x)]
+            if not st: return np.zeros((0, 64), np.float32), np.zeros(0, np.int64)
+            w = torch.stack([torch.nn.functional.adaptive_avg_pool1d(f[:, a:a + 63][None], 8)[0].flatten() for a in st])
+            E = torch.nn.functional.normalize(f_[17](w), dim=1).numpy()
+        return np.ascontiguousarray(E, np.float32), np.array(st, np.int64) * 32 + CH // 2
+
     def _embed(self, sig):
+        if self.run_once: return self._embed_once(normalize(sig))
         x = normalize(sig); cs = np.arange(CH // 2, len(x) - CH // 2, STRIDE)
         if len(cs) == 0: return np.zeros((0, 64), np.float32), cs
         with torch.no_grad():
@@ -94,9 +106,10 @@ class Seeder:
             self.names.append(nm); self.nsamples[nm] = len(sig); self.qlen[nm] = int(len(sig) / SAMPLES_PER_BASE); recs[nm] = []; emb.append(self._embed(sig))
         rid_all = np.array(self.rid, np.int64); pos_all = np.array(self.pos, np.int64); first = len(self.names) - len(names)
         if self.n:
+            ne = [len(E) for E, _ in emb]; DD, II = self._search(np.ascontiguousarray(np.concatenate([E for E, _ in emb]), np.float32)) if sum(ne) else (None, None); off = np.r_[0, np.cumsum(ne)]   # one search for the whole block (same results, much faster than one call per read)
             for k, (E, cs) in enumerate(emb):
                 if len(E) == 0: continue
-                D_, I_ = self._search(E); votes = collections.defaultdict(list); nm = names[k]
+                D_, I_ = DD[off[k]:off[k + 1]], II[off[k]:off[k + 1]]; votes = collections.defaultdict(list); nm = names[k]
                 for q in range(len(E)):
                     gap = float(D_[q, 0] - D_[q, K - 1])
                     for rk in range(min(RANK, D_.shape[1])):
