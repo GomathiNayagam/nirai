@@ -58,3 +58,12 @@ def test_run_once_matches_per_window_encoder():
     xn = normalize(sig).astype(np.float32); k = len(cb) // 2; c = int(cb[k]); w = torch.from_numpy(xn[c - 1000:c + 1000])[None, None]
     with torch.no_grad(): ref = a.net(w).numpy()[0]
     assert float(ref @ Eb[k]) > 0.98
+
+
+def test_hnsw_option_finds_same_pair_as_exact():
+    pytest.importorskip("faiss")
+    a = _signal(40000, 1); out = []
+    for ef in (None, 256):
+        s = Seeder(min_score=0.4, max_matches=500, hnsw_ef=ef); s.add_reads(["a", "b"], [a, _signal(40000, 2)]); r = s.add_reads(["a2", "c"], [a.copy(), _signal(40000, 3)])
+        out.append(([x[0] for x in r["a2"]], r["c"]))
+    assert out[0] == out[1] == (["a"], [])

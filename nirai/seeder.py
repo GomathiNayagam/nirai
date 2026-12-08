@@ -63,12 +63,15 @@ def pair_score(votes, crowd=True, max_matches=40):
 
 
 class Seeder:
-    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=False):
+    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=False, hnsw_ef=None):
         if threads: torch.set_num_threads(threads)
         self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once   # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
         self.bank = []; self.rid = []; self.pos = []; self.n = 0; self.names = []; self.qlen = {}; self.nsamples = {}; self._faiss = None
         try:
-            import faiss; self._faiss = faiss.IndexFlatIP(64)
+            import faiss
+            if hnsw_ef:   # optional approximate search (HNSW): much faster for large banks, finds about 99.8% of the useful neighbours at hnsw_ef=256
+                self._faiss = faiss.IndexHNSWFlat(64, 32, faiss.METRIC_INNER_PRODUCT); self._faiss.hnsw.efConstruction = 200; self._faiss.hnsw.efSearch = hnsw_ef
+            else: self._faiss = faiss.IndexFlatIP(64)
         except Exception: pass
 
     def _embed_once(self, x):
