@@ -4,6 +4,7 @@ Nirai decides, from raw nanopore signal alone, which reads are worth basecalling
 
 - **Triage (redundancy):** once a region of the sample is already covered to the depth you want, further reads of it are put on the back burner. A small neural network (the *seeder*) finds overlaps between reads directly from the signal, and a causal rule uses only earlier reads to decide each new one.
 - **Gate (quality):** predicts from the first 0.4 to 1 s of a read whether it will be a low-quality read, so it need not be basecalled.
+- **Stack (joint calling, research prototype, library only):** calls the bases of one stretch of DNA from the signals of several overlapping reads at once. The seeder finds the partner reads, DTW lines their signals up, and a small network reads them together and uses each partner's DTW cost to decide how far to trust it. See *Stack* below.
 
 Scope: ONT R10.4.1 (5 kHz, 400 bases/s) and newer, recorded POD5 files. Status: research prototype. Nirai writes decisions to a table; it does not eject reads from the pore (no Read Until).
 
@@ -17,7 +18,7 @@ pip install ".[fast]"         # + faiss-cpu: faster search for large runs
 pytest -q                     # optional: run the tests (pip install ".[dev]")
 ```
 
-The frozen model weights (seeder 1.3 MB, gate CNN 160 KB) ship inside the package.
+The frozen model weights (seeder 1.3 MB, gate CNN 160 KB, Stack 2.5 MB) ship inside the package.
 
 ## Use
 
@@ -92,9 +93,32 @@ Measured on recorded runs, replaying reads in arrival order:
 - The gate transfers weakly to a new run and organism; use the per-run threshold (`--keep`) and check the share of reads it flags.
 - Everything runs on recorded POD5 files; there is no live integration with the sequencer.
 
+## Stack (joint calling of overlapping reads; research prototype)
+
+Idea: when several reads cover the same stretch, call it from all of their signals together instead of one read at a time. Stack is a library module (`nirai.stack`), not part of the command line, and it calls windows of about 80 bases, not whole reads.
+
+```python
+from nirai.stack import StackCaller, start_from_chain
+caller = StackCaller()
+# backbone: raw signal of one read; sb0, sb1: a window of about 1,000 samples in it;
+# partners: (raw signal, coarse start sample of the window in that partner), e.g. from seeder matches via start_from_chain
+bases, info = caller.call(backbone, sb0, sb1, [(partner_signal, start), ...])
+```
+
+Steps: banded DTW (a small C function, compiled on first use; a slow pure-Python version is the fallback) aligns each partner to the window and gives its DTW cost; the up to 3 partners with the lowest cost go, with the backbone, into a 620k-parameter network that also receives each partner's cost. Needs `pip install ".[seeder]"`.
+
+What was measured (accuracy = 1 - edit distance / 80 against the reference, 4 reads, on windows where the seeder found at least 3 partners; seeder v4 supplies the partners and coarse starts, nothing from the reference is used at test time):
+
+| Test | single-read model | Stack, cost hidden | Stack, cost input | Stack, 3 lowest-cost partners |
+|---|---|---|---|---|
+| V. parahaemolyticus, 322 windows (held-out region, thin ~10x stream) | 83.8% | 84.1% | 86.5% | 87.0% |
+| K. pneumoniae, 759 windows (44x, organism never seen in training) | 80.0% | 79.5% | 83.0% | 84.3% |
+
+With perfect alignment the gain is larger (88-90% with 4 reads). Limits: trained on one bacterial genome; windows of 80 bases, accuracy per window not per read; the seeder found at least 3 partners for only 21% of windows in the thin 10x stream and 76% at 44x, so depth matters; the single-read comparison model is trained on the same genome; no speed or energy measurement; no basecalls for whole reads yet.
+
 ## Layout
 
-`nirai/` package (`seeder.py`, `triage.py`, `gate.py`, `gate_cnn.py`, `cli.py`), `nirai/data/` frozen weights, `tests/`.
+`nirai/` package (`seeder.py`, `triage.py`, `gate.py`, `gate_cnn.py`, `stack.py`, `cli.py`), `nirai/data/` frozen weights, `tests/`.
 
 ## Licence
 

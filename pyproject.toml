@@ -1,7 +1,7 @@
 [project]
 name = "nirai"
-version = "0.2.0"
-description = "Pre-basecalling gate and redundancy triage for nanopore sequencing from raw signal (R10.4.1+)"
+version = "0.3.0"
+description = "Pre-basecalling gate and redundancy triage for nanopore sequencing from raw signal (R10.4.1+), plus a research prototype for joint calling of overlapping reads"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.9"
@@ -18,6 +18,6 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["nirai"]
 [tool.setuptools.package-data]
-nirai = ["data/*.pt"]
+nirai = ["data/*.pt", "data/*.c"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
