@@ -20,6 +20,8 @@ PEN = 0.3         # DTW step penalty
 COST_MID, COST_SCALE = 0.4, 0.1
 BASES = "ACGT"
 DEFAULT_WEIGHTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stack_v1.pt")
+READ_WEIGHTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stack_read_v1.pt")   # trained for whole-read calling (windows of 1200 samples, variable number of bases)
+WIN = 1200        # window of `call_read`, samples (about 100 bases)
 _C_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dtw_band.c")
 
 
@@ -172,3 +174,32 @@ class StackCaller:
         X = torch.from_numpy(np.stack([grid] + [o[0] for o in al]))[None]; M = torch.ones(1, n, dtype=torch.bool); CF = torch.from_numpy(cost_features([o[1] for o in al]))[None]
         with torch.no_grad(): lp = self.net(X, M, CF)[0]
         return decode(lp), dict(costs=[o[1] for o in al], used=len(al))
+
+    def call_read(self, backbone, partners, first=0, end=None, max_partners=3, min_windows=1):
+        """Bases of a whole backbone read (or of its samples [first, end)): windows of 1,200 samples every 600, each called together with its partners; only the middle half of each call is kept, then the pieces are joined.
+        partners: [(raw signal, span start, span end, slope, intercept)] in backbone sample units: what `Seeder.partners` returns (without the name, signal added by you). A partner is used for a window only if the window lies inside its span; its coarse start is slope * window start + intercept.
+        Uses the whole-read weights `stack_read_v1.pt`. Returns (bases, info) with info = dict(windows=int, mean_partners=float)."""
+        if getattr(self, "_net_read", None) is None:
+            self._net_read = StackNet(True); self._net_read.load_state_dict(torch.load(READ_WEIGHTS, map_location="cpu")); self._net_read.eval()
+        bb = normalize(backbone).astype(np.float32); end = len(bb) if end is None else min(int(end), len(bb)); first = int(first); S = WIN
+        wins = []; s0 = first
+        while s0 + S <= end: wins.append(s0); s0 += S // 2
+        if wins and end - S > wins[-1] + 100: wins.append(end - S)
+        if len(wins) < min_windows or not wins: return "", dict(windows=0, mean_partners=0.0)
+        P = [(normalize(sg).astype(np.float32), lo, hi, sl, ic) for sg, lo, hi, sl, ic in partners]
+        kb = [first] + [min(w + 3 * S // 4, end) for w in wins[:-1]] + [end]; seq = []; used = []
+        for k, w0 in enumerate(wins):
+            xb = bb[w0:w0 + S]; grid = np.interp(np.linspace(0, len(xb) - 1, T), np.arange(len(xb)), xb).astype(np.float32); al = []
+            for sg, lo, hi, sl, ic in P:
+                if len(al) >= 8: break
+                if not (lo <= w0 and w0 + S <= hi): continue
+                o = align(bb, w0, w0 + S, sg, sl * w0 + ic)
+                if o is not None: al.append(o)
+            al.sort(key=lambda o: o[1]); al = al[:max_partners]; used.append(len(al)); n = 1 + len(al)
+            X = torch.from_numpy(np.stack([grid] + [o[0] for o in al]))[None]; M = torch.ones(1, n, dtype=torch.bool); CF = torch.from_numpy(cost_features([o[1] for o in al]))[None]
+            with torch.no_grad(): lp = self._net_read(X, M, CF)[0]
+            prev = 0
+            for f, c in enumerate(lp.argmax(-1).numpy()):
+                if c != prev and c != 0 and kb[k] <= w0 + (f + 0.5) * S / lp.shape[0] < kb[k + 1]: seq.append(BASES[c - 1])
+                prev = c
+        return "".join(seq), dict(windows=len(wins), mean_partners=float(np.mean(used)))

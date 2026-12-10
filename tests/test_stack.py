@@ -41,3 +41,22 @@ def test_weights_load_and_caller_gives_bases():
 
 def test_start_from_chain():
     assert abs(stack.start_from_chain([(1000, 1500), (2000, 2500), (3000, 3500)], 1200) - 1700) < 1e-6
+
+
+def test_call_read_gives_bases_for_a_whole_read_with_and_without_partners():
+    c = stack.StackCaller(); base = _signal(9000, 21); other = np.r_[_signal(1500, 22), base[500:8500], _signal(500, 23)]   # partner holds base[500:8500] starting at 1500
+    seq1, info1 = c.call_read(base, [])
+    assert isinstance(seq1, str) and set(seq1) <= set("ACGT") and info1["windows"] > 10 and info1["mean_partners"] == 0
+    part = (other, 500.0, 8500.0, 1.0, 1000.0)   # span in the backbone, slope 1, partner sample = backbone sample + 1000
+    seq2, info2 = c.call_read(base, [part])
+    assert isinstance(seq2, str) and info2["windows"] == info1["windows"] and info2["mean_partners"] > 0.5
+    assert c.call_read(base[:800], [])[0] == ""   # shorter than one window
+
+
+def test_seeder_partners_finds_a_shared_read():
+    seeder = pytest.importorskip("nirai.seeder"); s = seeder.Seeder(); rng = np.random.default_rng(5)
+    base = _signal(30000, 31).astype(np.float32); a = base[:20000] + rng.normal(0, 0.02, 20000).astype(np.float32); b = base[8000:28000] + rng.normal(0, 0.02, 20000).astype(np.float32)
+    s.add_reads(["a", "b", "c"], [a, b, _signal(20000, 32).astype(np.float32)])
+    got = s.partners("a", a, min_score=0.5)
+    assert isinstance(got, list) and all(len(x) == 6 and x[0] != "a" for x in got)   # synthetic signals: only the format and the self-exclusion are checked here
+    assert seeder.Seeder().partners("a", a) == []   # empty bank

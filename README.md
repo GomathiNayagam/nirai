@@ -4,7 +4,7 @@ Nirai decides, from raw nanopore signal alone, which reads are worth basecalling
 
 - **Triage (redundancy):** once a region of the sample is already covered to the depth you want, further reads of it are put on the back burner. A small neural network (the *seeder*) finds overlaps between reads directly from the signal, and a causal rule uses only earlier reads to decide each new one.
 - **Gate (quality):** predicts from the first 0.4 to 1 s of a read whether it will be a low-quality read, so it need not be basecalled.
-- **Stack (joint calling, research prototype, library only):** calls the bases of one stretch of DNA from the signals of several overlapping reads at once. The seeder finds the partner reads, DTW lines their signals up, and a small network reads them together and uses each partner's DTW cost to decide how far to trust it. See *Stack* below.
+- **Nirai Stack (joint calling, research prototype, library only):** calls the bases of one stretch of DNA from the signals of several overlapping reads at once. The seeder finds the partner reads, DTW lines their signals up, and a small network reads them together and uses each partner's DTW cost to decide how far to trust it. See *Nirai Stack* below.
 
 Scope: ONT R10.4.1 (5 kHz, 400 bases/s) and newer, recorded POD5 files. Status: research prototype. Nirai writes decisions to a table; it does not eject reads from the pore (no Read Until).
 
@@ -93,28 +93,81 @@ Measured on recorded runs, replaying reads in arrival order:
 - The gate transfers weakly to a new run and organism; use the per-run threshold (`--keep`) and check the share of reads it flags.
 - Everything runs on recorded POD5 files; there is no live integration with the sequencer.
 
-## Stack (joint calling of overlapping reads; research prototype)
+## Nirai Stack (joint calling of overlapping reads; research prototype)
 
-Idea: when several reads cover the same stretch, call it from all of their signals together instead of one read at a time. Stack is a library module (`nirai.stack`), not part of the command line, and it calls windows of about 80 bases, not whole reads.
+### What it does
+
+Gate and triage decide which reads to basecall. Stack is the third arm: it calls the bases itself, and it does so from several overlapping reads at once instead of one read at a time. Reads of the same stretch of DNA carry independent noise, so calling them together removes part of it.
+
+Steps for one stretch of the backbone read:
+
+1. **Partners.** The seeder finds other reads that overlap the stretch and gives a rough start position in each (`start_from_chain`).
+2. **Align.** Banded DTW lines each partner signal up with the backbone signal. The DTW cost (mean mismatch per point) says how well the two signals agree.
+3. **Call.** A 620k-parameter network (shared conv encoder, a fusion over reads, a 2-layer BiGRU, CTC) reads the backbone plus up to 3 partners and writes the bases. Each partner's DTW cost is an input, so the network can learn to trust a badly aligned partner less.
+
+Stack needs no reference and no basecalls. It is a library module (`nirai.stack`), not part of the command line. Needs `pip install ".[seeder]"`; the banded DTW is a small C function compiled on first use (a slow pure-Python version is the fallback).
+
+### How to use
+
+**Whole read** (this is what the whole-read table below measures):
+
+```python
+from nirai.seeder import Seeder
+from nirai.stack import StackCaller
+
+seeder = Seeder()
+seeder.add_reads(names, signals)                  # the bank: all reads you have (raw signal arrays)
+caller = StackCaller()
+name, signal = names[0], signals[0]               # the read to call (the backbone)
+found = seeder.partners(name, signal, min_score=0.5)       # [(partner name, score, span start, span end, slope, intercept)]
+partners = [(signals[names.index(n)], lo, hi, sl, ic) for n, sc, lo, hi, sl, ic in found]
+bases, info = caller.call_read(signal, partners)  # info = dict(windows=..., mean_partners=...)
+```
+
+`call_read` cuts the read into windows of 1,200 samples (about 100 bases) every 600 samples. For each window it uses the partners whose span covers the window, aligns them with DTW, keeps the 3 with the lowest cost, calls the window, and keeps the middle half of each call. Windows with no partner are called from the backbone alone. The weights are `stack_read_v1.pt`. Calls are in the backbone read's direction (same strand partners only, as the seeder finds).
+
+**One window** (the 80-base model, `stack_v1.pt`):
 
 ```python
 from nirai.stack import StackCaller, start_from_chain
 caller = StackCaller()
-# backbone: raw signal of one read; sb0, sb1: a window of about 1,000 samples in it;
-# partners: (raw signal, coarse start sample of the window in that partner), e.g. from seeder matches via start_from_chain
-bases, info = caller.call(backbone, sb0, sb1, [(partner_signal, start), ...])
+# sb0, sb1: a window of about 1,000 samples inside the backbone
+# partners: [(raw signal of a partner read, coarse start sample of the window in that read), ...]
+bases, info = caller.call(backbone, sb0, sb1, partners, max_partners=3)   # info = dict(costs=[...], used=int)
 ```
 
-Steps: banded DTW (a small C function, compiled on first use; a slow pure-Python version is the fallback) aligns each partner to the window and gives its DTW cost; the up to 3 partners with the lowest cost go, with the backbone, into a 620k-parameter network that also receives each partner's cost. Needs `pip install ".[seeder]"`.
+Notes:
+- With no usable partner you get a single-read call (`info["used"] == 0`).
+- The seeder bank holds all reads in memory (about 1.5 million windows for 46,000 reads); depth matters, see the limits.
+- Speed (rough, 4 CPU cores, not a benchmark): the test runs scored two models per read and took about 20 reads per minute on the 1.1 kb-average melb2 reads and about 5 per minute on KPC2, where reads are longer and nearly every window has 3 partners. No speed work has been done.
 
-What was measured (accuracy = 1 - edit distance / 80 against the reference, 4 reads, on windows where the seeder found at least 3 partners; seeder v4 supplies the partners and coarse starts, nothing from the reference is used at test time):
+### What was measured
+
+Seeder v4 supplied the partners and the rough starts. Nothing from the reference was used at test time.
+
+**Windows of 80 bases** (accuracy = 1 - edit distance / 80, 4 reads, windows where the seeder found at least 3 partners):
 
 | Test | single-read model | Stack, cost hidden | Stack, cost input | Stack, 3 lowest-cost partners |
 |---|---|---|---|---|
 | V. parahaemolyticus, 322 windows (held-out region, thin ~10x stream) | 83.8% | 84.1% | 86.5% | 87.0% |
 | K. pneumoniae, 759 windows (44x, organism never seen in training) | 80.0% | 79.5% | 83.0% | 84.3% |
 
-With perfect alignment the gain is larger (88-90% with 4 reads). Limits: trained on one bacterial genome; windows of 80 bases, accuracy per window not per read; the seeder found at least 3 partners for only 21% of windows in the thin 10x stream and 76% at 44x, so depth matters; the single-read comparison model is trained on the same genome; no speed or energy measurement; no basecalls for whole reads yet.
+**Whole reads** (windows of about 100 bases tiled with half overlap, central half of each call kept; pooled accuracy = 1 - total edit distance / total length against the reference stretch; Dorado fast, same stretches, for scale):
+
+| Test | single-read model | Stack | Dorado fast |
+|---|---|---|---|
+| V. parahaemolyticus, 200 held-out reads, 1.07 Mb | 82.9% | 87.9% | 92.9% |
+| K. pneumoniae, 150 reads, 2.42 Mb (44x, new genome for the models) | 79.2% | 86.2% | 91.0% |
+
+Stack has 29% and 34% fewer errors than the single-read model in the same pipeline, and it is still about 5 points below Dorado fast. Do not read this as a replacement for a basecaller. The claim is the relative gain from sharing signal across reads.
+
+### Limits
+
+- Accuracy is far from a normal basecaller (Dorado hac is about 97-98%).
+- Trained on one bacterial genome. The single-read comparison model uses the same data, steps and pipeline.
+- Depth matters: at 44x, 98% of windows had all 3 partners; in the thin 10x stream only 65%, and in windows without partners Stack is a single-read caller.
+- One run per genome, no repeated seeds. No speed or energy measurement yet (DTW and the seeder bank search dominate the cost).
+- The whole-read result was produced by the research script; the package's `call_read` was checked against it on 40 reads (87.77% in both, same partners) and `Seeder.partners` against the research seeder search on 15 reads (identical partners, slopes and spans).
 
 ## Layout
 

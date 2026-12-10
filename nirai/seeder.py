@@ -102,6 +102,35 @@ class Seeder:
             else: s2, j = torch.cat([best_s, s], 1).topk(K, dim=1); best_i = torch.cat([best_i, i], 1).gather(1, j); best_s = s2
         return best_s.numpy(), best_i.numpy()
 
+    def partners(self, name, signal, min_score=0.5):
+        """Partner reads of ONE read, for Nirai Stack. Searches the bank (reads added with `add_reads`; the read itself is skipped by name) and returns
+        [(partner name, score, span start, span end, slope, intercept)] best score first. Span = samples of this read covered by the chained chunk matches;
+        slope and intercept map a sample position in this read to the partner (partner sample = slope * x + intercept). Use `min_score` 0.5 (Stack was tested with it)."""
+        E, cs = self._embed(signal)
+        if len(E) == 0 or not self.n: return []
+        D_, I_ = self._search(E); rid_all = np.array(self.rid, np.int64); pos_all = np.array(self.pos, np.int64); votes = collections.defaultdict(list)
+        me = self.names.index(name) if name in self.names else -1
+        for q in range(len(E)):
+            gap = float(D_[q, 0] - D_[q, K - 1])
+            for rk in range(min(RANK, D_.shape[1])):
+                t = I_[q, rk]
+                if t >= 0 and D_[q, rk] >= MIN_SIM and rid_all[t] != me: votes[int(rid_all[t])].append((int(cs[q]), int(pos_all[t]), float(D_[q, rk]), gap))
+        out = []
+        for j, vv in votes.items():
+            if len(vv) < 3: continue
+            u = {}
+            for cq, ct, s, g in vv:
+                if self.crowd and g <= CROWD_GAP: continue
+                if (cq, ct) not in u or s > u[(cq, ct)]: u[(cq, ct)] = s
+            if len(u) < 3: continue
+            pts = np.array(sorted((x, y, s) for (x, y), s in u.items()))[:self.max_matches]; m = chain(pts)
+            if m.sum() < 3: continue
+            c = pts[m]; sc = float((c[:, 2] - MIN_SIM).clip(0).sum()) * self.score_scale
+            if sc < min_score: continue
+            sl, ic = np.polyfit(c[:, 0], c[:, 1], 1) if len(c) > 2 and np.ptp(c[:, 0]) > 0 else (1.0, 0.0)
+            out.append((self.names[j], sc, float(c[:, 0].min() - CH // 2), float(c[:, 0].max() + CH // 2), float(sl), float(ic)))
+        return sorted(out, key=lambda o: -o[1])
+
     def add_reads(self, names, signals):
         """Add reads in arrival order. Returns {name: [(target_name, start, end)]} for pairs with S >= min_score; start/end are positions on the new read in base-like units."""
         emb = []; recs = {}
