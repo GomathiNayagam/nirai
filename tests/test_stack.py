@@ -46,11 +46,12 @@ def test_start_from_chain():
 def test_call_read_gives_bases_for_a_whole_read_with_and_without_partners():
     c = stack.StackCaller(); base = _signal(9000, 21); other = np.r_[_signal(1500, 22), base[500:8500], _signal(500, 23)]   # partner holds base[500:8500] starting at 1500
     seq1, info1 = c.call_read(base, [])
-    assert isinstance(seq1, str) and set(seq1) <= set("ACGT") and info1["windows"] > 10 and info1["mean_partners"] == 0
+    assert isinstance(seq1, str) and set(seq1) <= set("ACGT") and info1["windows"] > 5 and info1["mean_partners"] == 0
     part = (other, 500.0, 8500.0, 1.0, 1000.0)   # span in the backbone, slope 1, partner sample = backbone sample + 1000
     seq2, info2 = c.call_read(base, [part])
     assert isinstance(seq2, str) and info2["windows"] == info1["windows"] and info2["mean_partners"] > 0.5
     assert c.call_read(base[:800], [])[0] == ""   # shorter than one window
+    assert c.call_read(base, [], stride=600, max_align=8)[1]["windows"] > 10   # the earlier setting: windows every 600 samples
 
 
 def test_seeder_partners_finds_a_shared_read():

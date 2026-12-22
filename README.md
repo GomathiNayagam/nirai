@@ -30,16 +30,27 @@ nirai triage --pod5 run/pod5/*.pod5 -D 5 -o decisions.tsv
 
 `decisions.tsv` has one line per read: `basecall` or `back_burner`. Basecall the first group now and the second only if you need more depth later.
 
-- `-D` is the wanted same-strand depth per position. The rule counts overlaps on the same strand only, so `-D 5` gives roughly 10x total. Use 5 by default and 10 when you need more depth for variant calling.
+- `-D` is the wanted same-strand depth per position. The rule counts overlaps on the same strand only, so `-D 5` gives roughly 10x total. Use 5 by default and **10 when the reads go to variant calling or assembly** (44x *K. pneumoniae*: D=5 skips 49% of bases and loses indel accuracy, D=10 skips 30% and stays at the all-reads indel F1; two-species assembly needed D=10).
+- Search is approximate (HNSW, M=16, efConstruction=100) by default: on 10,000 reads it found 99.4% of the pairs the exact search finds, gave the same decision for 99.8% of reads and ran 2.4 times faster. `--exact` gives exact search. It needs `faiss-cpu` (`pip install ".[fast]"`); without it the exact search runs.
+- `--index-chosen-only`: only reads chosen for basecalling join the search bank. The front end is about 20% faster and the bank smaller, but fewer reads are skipped (at D=5 on 44x: 51% of bases kept becomes 57%; same decision for 95% of reads). Off by default.
 - Reads shorter than about 1 kb are always basecalled (they cost little and carry little overlap information). `--min-bases 0` turns this off.
 - `--min-score` (default 1.0) is the seeder's pair score needed to call an overlap. Lower values find more overlaps with lower precision.
 - `--batch` (default 400): reads of one batch do not see each other, as in a live run.
+
+**Amplicon libraries (16S, ITS, other short fragments).** If you know the library is an amplicon library, add `--amplicon`:
+
+```
+nirai triage --pod5 run/pod5/*.pod5 --amplicon -o decisions.tsv          # D=10, --sim 0.8
+nirai abundance --decisions decisions.tsv --labels labels.tsv              # labels.tsv: read_id<TAB>species for the basecalled reads
+```
+
+The genomic rule builds overlap chains and finds few skippable reads when thousands of reads carry the same sequence. `--amplicon` instead counts how many earlier chosen reads already hold near-identical chunks and skips a read when that count reaches `-D`. For every skipped read `decisions.tsv` lists its nearest chosen reads; `nirai abundance` counts each skipped read as the majority group of those neighbours, so the abundance table stays close to the all-reads table. Measured on one ZymoBIOMICS D6305 16S run (30,000 reads, one replicate, 8 species): D=5 skips 73% of reads and the abundance is 3.3 points from the all-reads result (sum of absolute differences), D=10 skips 62% (2.3 points); wrong group on 4.6% of the skipped reads (mostly *E. coli* vs *Salmonella*). The all-reads result is itself 28.8 points from the certificate (PCR and primer bias); this does not fix that. Against Dorado hac it saves compute; against Dorado fast the front end costs about as much as it saves. Not tested: other amplicon libraries, a threshold sweep other than 0.8/0.9, rare species. Do not use it on genomic data (6% of bases saved at best). `--amplicon` also works in `nirai watch`.
 
 Gate (scalar-feature model; train it on pass and fail folders of a run with known labels):
 
 ```
 nirai train-gate --pass-dir run/pod5_pass --fail-dir run/pod5_fail -o gate.joblib
-nirai gate --model gate.joblib run/pod5/*.pod5 --keep 0.98 --anchor median -o gate.tsv
+nirai gate --model gate.joblib run/pod5/*.pod5 --keep 0.98 -o gate.tsv          # median-anchored threshold is the default
 nirai triage --pod5 run/pod5/*.pod5 -D 5 --gate gate.tsv -o decisions.tsv    # reads the gate marked skip are not basecalled
 ```
 
@@ -64,9 +75,23 @@ for names, signals in batches:                 # reads in arrival order (raw sig
 chosen = triage(all_names, s.qlen, recs, D=5, length_correct=False)   # boolean array
 ```
 
-Defaults: the conv layers run once per read (`run_once=True`, windows every 480 samples, score scaled by 480/500 so the threshold keeps its meaning), exact search done once per block of reads. `Seeder(run_once=False)` gives the original per-window setting; `Seeder(hnsw_ef=256)` turns on approximate (HNSW) search, which is much faster on large banks (about 99.8% of the useful neighbours found) but uses more memory (8 GB at 271 Mb of signal).
+Defaults: the conv layers run once per read (`run_once=True`, windows every 480 samples, score scaled by 480/500 so the threshold keeps its meaning), one search per block of reads, approximate (HNSW M=16, efConstruction=100, efSearch 128) when faiss is installed. `Seeder(run_once=False)` gives the original per-window setting; `Seeder(hnsw_ef=0)` gives exact search; `Seeder(k=50, rank=50)` raises the neighbours kept per chunk (needed only for chain rules on amplicon data; `--amplicon` does not use it). `index=` on `add_reads` / `add_reads_chains` (a list of bool, or a function of the search result) keeps reads out of the bank.
 
-The gate CNN is available as `nirai.gate_cnn.load_cnn_gate("nirai/data/gate_cnn_1.0s.pt")`.
+The 1.0 s CNN gate is on the command line too: `nirai gate --cnn run/pod5/*.pod5 -o gate.tsv` (label-free median-anchored threshold, keep 0.98; native-barcode R10.4.1 runs only; the first ~800 reads are warm-up and always basecalled). It was tested on several species and on PromethION data (AUC 0.8-0.94, weaker on rapid-barcode runs: 0.64); the share of low-quality reads it catches at 98% good reads kept varies a lot between runs (about 17% to 66%) and is small in pass-heavy runs. The gate CNN is also available as `nirai.gate_cnn.load_cnn_gate("nirai/data/gate_cnn_1.0s.pt")`.
+
+### Live mode (watch a folder)
+
+```
+nirai watch /path/to/pod5_folder -o decisions.tsv -D 5 [--gate] [--amplicon] [--index-chosen-only] [--stack 3] [--telemetry t.jsonl]
+```
+
+`--gate` puts the CNN gate in front of triage; `--stack N` calls up to N skipped reads per file with Nirai Stack (research prototype, written to `decisions.tsv.stack.fa`); `--telemetry` writes one JSON line per file (stage times, counts) for a dashboard (`tools/telemetry_server.py`).
+
+Watches a folder that the sequencer software fills with POD5 files. When a file has stayed unchanged for `--settle` seconds (default 2) and opens, every read in it gets a decision (`basecall` or `back_burner`), appended to the output TSV with the time from "file finished" to "decision". Decisions use only earlier reads, the same rule as `nirai triage`. It stops after `--idle-exit` seconds with no new file (default: runs until you stop it).
+
+To try it without a sequencer, replay a recorded run into a folder: `python3 tools/replay_pod5.py SORTED.pod5 folder --reads-per-file 400 --reads-per-second 2.3 --files 10`.
+
+What was tested: a replay of 4,000 melb2 reads (10 files of 400, sped up to 20 reads/s) on 6 cores. Every file got its decisions 1.3-2.6 s after the settle wait ended (so about 3-5 s after the file was finished, with the default 2 s settle). Not tested: a real MinKNOW run, files of 4,000 reads, long runs, or what happens at deep coverage. This mode only writes decisions; it does not eject reads (no Read Until).
 
 ## How the seeder works
 
@@ -124,7 +149,9 @@ partners = [(signals[names.index(n)], lo, hi, sl, ic) for n, sc, lo, hi, sl, ic 
 bases, info = caller.call_read(signal, partners)  # info = dict(windows=..., mean_partners=...)
 ```
 
-`call_read` cuts the read into windows of 1,200 samples (about 100 bases) every 600 samples. For each window it uses the partners whose span covers the window, aligns them with DTW, keeps the 3 with the lowest cost, calls the window, and keeps the middle half of each call. Windows with no partner are called from the backbone alone. The weights are `stack_read_v1.pt`. Calls are in the backbone read's direction (same strand partners only, as the seeder finds).
+**Reusing triage's overlap pass (no second search).** `Seeder.add_reads_chains(names, signals)` does the same search and chaining as `add_reads` but keeps each pair's slope and intercept. Triage uses the pairs with S >= 1.0; Stack gets its partners from the same list with `partners_from_chains(chains, name, min_score=1.0)` (forward pairs plus reversed pairs). On 2,997 reads (4 cores) the overlap pass costs 0.11 s/read and a separate `partners()` search 0.54 s/read on top; on 60 Klebsiella reads (6x pathogen in a 20x relative) identity was 84.78% (S >= 0.5) and 84.53% (S >= 1.0) against 84.91% with the separate search. 60 reads, one mix, one run: see `results/nirai_stack_speed_and_reuse.md` in nirai-dev. Not yet checked: that the S >= 1.0 list is identical to `add_reads` output on a large bank (the unit test checks a small case).
+
+`call_read` cuts the read into windows of 1,200 samples (about 100 bases) every 900 samples (`stride=900`). For each window it takes the first 3 partners (best seeder score first) whose span covers the window, aligns them with DTW on 4 threads, calls all windows in batches, and keeps the middle 900 samples of each call. `stride=600, max_align=8` gives the earlier setting (same output, 2.1 times slower). Windows 900 against 600 apart, only 3 partners aligned: 0.62 s against 1.31 s per 98k-sample read on 4 cores (60 Klebsiella reads, one mix), identity 84.07% against 84.89%. Windows with no partner are called from the backbone alone. The weights are `stack_read_v1.pt`. Calls are in the backbone read's direction (same strand partners only, as the seeder finds).
 
 **One window** (the 80-base model, `stack_v1.pt`):
 
@@ -139,7 +166,7 @@ bases, info = caller.call(backbone, sb0, sb1, partners, max_partners=3)   # info
 Notes:
 - With no usable partner you get a single-read call (`info["used"] == 0`).
 - The seeder bank holds all reads in memory (about 1.5 million windows for 46,000 reads); depth matters, see the limits.
-- Speed (rough, 4 CPU cores, not a benchmark): the test runs scored two models per read and took about 20 reads per minute on the 1.1 kb-average melb2 reads and about 5 per minute on KPC2, where reads are longer and nearly every window has 3 partners. No speed work has been done.
+- Speed (rough, 4 CPU cores, not a benchmark): the test runs scored two models per read and took about 20 reads per minute on the 1.1 kb-average melb2 reads and about 5 per minute on KPC2, where reads are longer and nearly every window has 3 partners. Speed work since: see the call_read note below (0.62 s per 98k-sample read on 4 cores).
 
 ### What was measured
 

@@ -61,3 +61,18 @@ def test_groups_bring_each_barcode_to_depth_separately():
     ch = triage(names, qlen, recs, D=3, groups=g)
     assert ch[::2].sum() == 3 and ch[1::2].sum() == 3       # 3 reads per barcode instead of 3 in total
     assert triage(names, qlen, recs, D=3).sum() == 3
+
+
+def test_stream_triage_gives_the_same_choices_as_batch_triage():
+    import numpy as np
+    from nirai.triage import triage, StreamTriage
+    rng = np.random.default_rng(1); names = [f"r{i}" for i in range(300)]; qlen = {n: int(rng.integers(500, 9000)) for n in names}; recs = {}
+    for i, n in enumerate(names):
+        recs[n] = []
+        for j in rng.choice(i, min(i, 4), replace=False) if i else []:
+            s = int(rng.integers(0, max(1, qlen[n] - 400))); recs[n].append((names[j], s, min(qlen[n], s + int(rng.integers(300, 3000)))))
+    for D in (3, 5):
+        batch = triage(names, qlen, recs, D, 0.25, 1000, None, 1000, False, "basecall", None)
+        st = StreamTriage(D); got = []
+        for k in range(0, 300, 70): got += [c for _, c in st.push(names[k:k + 70], qlen, recs)]
+        assert list(batch) == got

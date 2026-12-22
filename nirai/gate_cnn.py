@@ -36,3 +36,33 @@ def save_cnn_gate(net, window, mean, std, path, notes=""):
     torch.save({"state": net.state_dict(), "window": int(window), "mean": np.asarray(mean, np.float32), "std": np.asarray(std, np.float32), "notes": notes}, path)
 def load_cnn_gate(path):
     d = torch.load(path, map_location="cpu", weights_only=False); net = Net(len(d["mean"]) + 3); net.load_state_dict(d["state"]); return CNNGate(net, d["window"], d["mean"], d["std"])
+
+
+import os
+DEFAULT_GATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "gate_cnn_1.0s.pt")
+class LiveGate:
+    """The CNN gate with the label-free median-anchored threshold, for a live stream (R10.4.1, native-barcode kit is the one it was tested on).
+    push(names, windows): windows = first >= 5000 samples of each read in pA (shorter reads cannot be scored and are always basecalled), in arrival order.
+    Returns {name: 'basecall' | 'skip'}. Warm-up: the first 500 full-length reads give the run reference and are all basecalled; then the next `warmup` (300) scores are held and those reads are
+    basecalled too (their late decisions are kept in `late`). The cutoff is the rolling median of recent scores minus an offset learned from the first `offset_warmup` (3000) scores, so
+    about 1 - keep of reads are skipped in a steady run and more when quality really drops. Native-barcode runs only; on a rapid-barcode run the CNN failed (AUC 0.64)."""
+    def __init__(self, path=None, kit="native", keep=0.98, warmup=300, offset_warmup=3000):
+        from .gate import CalibratedGate
+        self.g = load_cnn_gate(path or DEFAULT_GATE); self.kit = kit; self.ref = None; self._refw = []; self.cg = CalibratedGate(keep, warmup, anchor="median", offset_warmup=offset_warmup); self.late = []; self.scores = {}
+
+    def push(self, names, windows):
+        w = self.g.window; out = {n: "basecall" for n in names}
+        if self.ref is None:
+            for x in windows:
+                if len(x) >= w and len(self._refw) < 500: self._refw.append(np.asarray(x[:w], np.float32))
+            if len(self._refw) >= 500: self.ref = self.g.run_reference(np.stack(self._refw)); self._refw = []
+            return out
+        full = [i for i, x in enumerate(windows) if len(x) >= w]
+        sc = np.full(len(names), np.nan)
+        if full: sc[full] = self.g.score(np.stack([np.asarray(windows[i][:w], np.float32) for i in full]), self.ref, self.kit)
+        for n, s in zip(names, sc):
+            self.scores[n] = float(s)
+            for r, _, d in self.cg.push(n, float(s)):
+                if r == n: out[n] = d
+                else: self.late.append((r, d))      # released after warm-up: these reads were already basecalled
+        return out

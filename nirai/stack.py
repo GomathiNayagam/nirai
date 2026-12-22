@@ -175,31 +175,40 @@ class StackCaller:
         with torch.no_grad(): lp = self.net(X, M, CF)[0]
         return decode(lp), dict(costs=[o[1] for o in al], used=len(al))
 
-    def call_read(self, backbone, partners, first=0, end=None, max_partners=3, min_windows=1):
-        """Bases of a whole backbone read (or of its samples [first, end)): windows of 1,200 samples every 600, each called together with its partners; only the middle half of each call is kept, then the pieces are joined.
-        partners: [(raw signal, span start, span end, slope, intercept)] in backbone sample units: what `Seeder.partners` returns (without the name, signal added by you). A partner is used for a window only if the window lies inside its span; its coarse start is slope * window start + intercept.
-        Uses the whole-read weights `stack_read_v1.pt`. Returns (bases, info) with info = dict(windows=int, mean_partners=float)."""
+    def call_read(self, backbone, partners, first=0, end=None, max_partners=3, min_windows=1, stride=900, max_align=3, batch=32, workers=4):
+        """Bases of a whole backbone read (or of its samples [first, end)): windows of 1,200 samples every `stride` samples, each called together with its partners; only the middle `stride` samples of each call are kept, then the pieces are joined.
+        partners: [(raw signal, span start, span end, slope, intercept)] in backbone sample units, best seeder score first (what `Seeder.partners` returns, signal added by you; or `partners_from_chains`). A partner is used for a window only if the window lies inside its span; its coarse start is slope * window start + intercept.
+        DEFAULT (fast) path: stride 900, only the first `max_align` = 3 covering partners of each window (by seeder score) are aligned, windows are batched (`batch`) through the network and aligned on `workers` threads. On 60 Klebsiella reads (4 cores) this took 0.62 s per 98k-sample read against 1.31 s for the earlier setting (`stride=600, max_align=8`), at 84.07% against 84.89% identity (one mix, 60 reads: differences under about 0.5 points are noise).
+        `stride=600, max_align=8` reproduces the earlier behaviour (whole-read weights `stack_read_v1.pt`). Returns (bases, info) with info = dict(windows=int, mean_partners=float)."""
         if getattr(self, "_net_read", None) is None:
             self._net_read = StackNet(True); self._net_read.load_state_dict(torch.load(READ_WEIGHTS, map_location="cpu")); self._net_read.eval()
-        bb = normalize(backbone).astype(np.float32); end = len(bb) if end is None else min(int(end), len(bb)); first = int(first); S = WIN
+        bb = normalize(backbone).astype(np.float32); end = len(bb) if end is None else min(int(end), len(bb)); first = int(first); S = WIN; stride = int(min(max(stride, 100), S))
         wins = []; s0 = first
-        while s0 + S <= end: wins.append(s0); s0 += S // 2
+        while s0 + S <= end: wins.append(s0); s0 += stride
         if wins and end - S > wins[-1] + 100: wins.append(end - S)
         if len(wins) < min_windows or not wins: return "", dict(windows=0, mean_partners=0.0)
         P = [(normalize(sg).astype(np.float32), lo, hi, sl, ic) for sg, lo, hi, sl, ic in partners]
-        kb = [first] + [min(w + 3 * S // 4, end) for w in wins[:-1]] + [end]; seq = []; used = []
-        for k, w0 in enumerate(wins):
+        off = (S - stride) // 2; kb = [first] + [min(w + off + stride, end) for w in wins[:-1]] + [end]
+        def one(w0):
             xb = bb[w0:w0 + S]; grid = np.interp(np.linspace(0, len(xb) - 1, T), np.arange(len(xb)), xb).astype(np.float32); al = []
             for sg, lo, hi, sl, ic in P:
-                if len(al) >= 8: break
+                if len(al) >= max_align: break
                 if not (lo <= w0 and w0 + S <= hi): continue
                 o = align(bb, w0, w0 + S, sg, sl * w0 + ic)
                 if o is not None: al.append(o)
-            al.sort(key=lambda o: o[1]); al = al[:max_partners]; used.append(len(al)); n = 1 + len(al)
-            X = torch.from_numpy(np.stack([grid] + [o[0] for o in al]))[None]; M = torch.ones(1, n, dtype=torch.bool); CF = torch.from_numpy(cost_features([o[1] for o in al]))[None]
-            with torch.no_grad(): lp = self._net_read(X, M, CF)[0]
+            al.sort(key=lambda o: o[1]); al = al[:max_partners]; n = len(al)
+            X = np.zeros((1 + max_partners, T), np.float32); X[0] = grid; cf = np.zeros((1 + max_partners, 2), np.float32); cf[0, 1] = 1.0; mk = np.zeros(1 + max_partners, bool); mk[0] = True
+            for i, o in enumerate(al): X[1 + i] = o[0]; cf[1 + i] = cost_features([o[1]])[1]; mk[1 + i] = True
+            return X, mk, cf, n
+        if workers and workers > 1 and len(wins) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(workers) as ex: R = list(ex.map(one, wins))
+        else: R = [one(w) for w in wins]
+        X = torch.from_numpy(np.stack([r[0] for r in R])); Mk = torch.from_numpy(np.stack([r[1] for r in R])); CF = torch.from_numpy(np.stack([r[2] for r in R])); seq = []
+        with torch.no_grad(): lp = torch.cat([self._net_read(X[i:i + batch], Mk[i:i + batch], CF[i:i + batch]) for i in range(0, len(R), batch)])
+        for k, w0 in enumerate(wins):
             prev = 0
-            for f, c in enumerate(lp.argmax(-1).numpy()):
-                if c != prev and c != 0 and kb[k] <= w0 + (f + 0.5) * S / lp.shape[0] < kb[k + 1]: seq.append(BASES[c - 1])
+            for f, c in enumerate(lp[k].argmax(-1).numpy()):
+                if c != prev and c != 0 and kb[k] <= w0 + (f + 0.5) * S / lp.shape[1] < kb[k + 1]: seq.append(BASES[c - 1])
                 prev = c
-        return "".join(seq), dict(windows=len(wins), mean_partners=float(np.mean(used)))
+        return "".join(seq), dict(windows=len(wins), mean_partners=float(np.mean([r[3] for r in R])))

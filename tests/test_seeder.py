@@ -67,3 +67,17 @@ def test_hnsw_option_finds_same_pair_as_exact():
         s = Seeder(min_score=0.4, max_matches=500, hnsw_ef=ef); s.add_reads(["a", "b"], [a, _signal(40000, 2)]); r = s.add_reads(["a2", "c"], [a.copy(), _signal(40000, 3)])
         out.append(([x[0] for x in r["a2"]], r["c"]))
     assert out[0] == out[1] == (["a"], [])
+
+
+def test_add_reads_chains_matches_add_reads_and_reverses():
+    from nirai.seeder import partners_from_chains
+    a = _signal(40000, 1); other = _signal(40000, 3)
+    s1 = Seeder(min_score=1.0, max_matches=500); r1 = {}
+    for nm, sg in (("a", a), ("a2", a.copy()), ("u", other)): r1.update(s1.add_reads([nm], [sg]))
+    s2 = Seeder(min_score=1.0, max_matches=500); ch = {}
+    for nm, sg in (("a", a), ("a2", a.copy()), ("u", other)): ch.update(s2.add_reads_chains([nm], [sg]))
+    for nm in r1:                                                      # pairs with S >= 1.0 are the ones add_reads reports
+        assert sorted(x[0] for x in ch[nm] if x[1] >= 1.0) == sorted(x[0] for x in r1[nm])
+    assert [x[0] for x in ch["a2"]] == ["a"] and abs(ch["a2"][0][4] - 1.0) < 0.1
+    pa = partners_from_chains(ch, "a", min_score=0.5); pb = partners_from_chains(ch, "a2", min_score=0.5)
+    assert [x[0] for x in pa] == ["a2"] and [x[0] for x in pb] == ["a"] and abs(pa[0][4] - 1.0 / ch["a2"][0][4]) < 1e-6

@@ -65,3 +65,27 @@ def triage(names, qlen, recs, D=5, tau=0.25, window=1000, eligible=None, min_bas
         if length_correct: e = np.minimum(e / length_recall(nb), D)
         if np.maximum(0, D - e).mean() / D >= tau: chosen[i] = True
     return chosen
+
+
+class StreamTriage:
+    """The same rule as triage(), but fed in pieces as reads arrive (for live use). Keeps the choices made so far; a decision never changes later.
+    push(names, qlen, recs) -> list of (name, chosen). qlen: {name: length in the units the Seeder reports}, recs: {name: [(target, qstart, qend)]}."""
+    def __init__(self, D=5, tau=0.25, window=1000, min_bases=1000, length_correct=False, short_reads="basecall"):
+        self.D, self.tau, self.window, self.min_bases, self.lc, self.short = D, tau, window, min_bases, length_correct, short_reads
+        self.idx_of = {}; self.chosen = []
+
+    def push(self, names, qlen, recs, eligible=None):
+        """eligible: optional list of bool per name (False = removed by the gate: never chosen, same as `triage(eligible=...)`)"""
+        out = []
+        for n_, r in enumerate(names):
+            i = len(self.chosen); self.idx_of[r] = i; self.chosen.append(False)
+            if eligible is not None and not eligible[n_]: out.append((r, False)); continue
+            nb = qlen[r] / EVENTS_PER_BASE
+            if self.min_bases and nb < self.min_bases:
+                self.chosen[i] = self.short == "basecall"
+            else:
+                e = window_depth(qlen[r], recs.get(r, []), self.chosen, self.idx_of, self.window)
+                if self.lc: e = np.minimum(e / length_recall(nb), self.D)
+                if np.maximum(0, self.D - e).mean() / self.D >= self.tau: self.chosen[i] = True
+            out.append((r, self.chosen[i]))
+        return out

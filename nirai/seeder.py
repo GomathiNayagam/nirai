@@ -1,7 +1,7 @@
 """Learned overlap seeder: finds overlaps between nanopore reads from raw signal only (no basecalls, no reference, no organism label).
 
 Each read is cut into 2000-sample chunks (stride 500). A small 1D CNN (333k parameters, frozen) turns every chunk into a 64-number unit vector, so chunks from the same place in
-the genome land close together whatever the read. A new read is searched against the chunks of all EARLIER reads (exact inner-product search); matches are kept when
+the genome land close together whatever the read. A new read is searched against the chunks of all EARLIER reads (HNSW approximate inner-product search by default, exact with hnsw_ef=0); matches are kept when
 rank < 3 and similarity >= 0.70, a 'crowd' filter drops chunks whose 10th neighbour is nearly as close as the best (repeat-like), and a pair of reads is reported when >= 3 chunk
 matches lie on one line (slope 0.55 to 1.8). The pair score is S = sum over the chain of max(similarity - 0.70, 0); the default rule reports pairs with S >= 1.0.
 
@@ -62,15 +62,48 @@ def pair_score(votes, crowd=True, max_matches=40):
     c = pts[m]; return float((c[:, 2] - MIN_SIM).clip(0).sum()), int(c[:, 0].min()), int(c[:, 0].max())
 
 
+def pair_chain(votes, crowd=True, max_matches=40):
+    """like `pair_score`, but also returns the line through the chain: (S, first query centre, last query centre, slope, intercept) or None.
+    Same votes, same crowd filter, same chain, so S and the span are identical to `pair_score`; slope and intercept map a sample position in the query read to the target read."""
+    u = {}
+    for cq, ct, s, g in votes:
+        if crowd and g <= CROWD_GAP: continue
+        k = (cq, ct)
+        if k not in u or s > u[k]: u[k] = s
+    if len(u) < 3: return None
+    pts = np.array(sorted((x, y, s) for (x, y), s in u.items()))[:max_matches]; m = chain(pts)
+    if m.sum() < 3: return None
+    c = pts[m]; sl, ic = np.polyfit(c[:, 0], c[:, 1], 1) if len(c) > 2 and np.ptp(c[:, 0]) > 0 else (1.0, 0.0)
+    return float((c[:, 2] - MIN_SIM).clip(0).sum()), int(c[:, 0].min()), int(c[:, 0].max()), float(sl), float(ic)
+
+
+def partners_from_chains(chains, name, min_score=1.0):
+    """Partner lists for Nirai Stack from the pairs `Seeder.add_reads_chains` returned (one pass, no second search).
+    chains: {read: [(earlier read, S, span start, span end, slope, intercept)]} collected over all calls. Returns, for `name`, [(partner, S, span start, span end, slope, intercept)]
+    best score first, in the same form as `Seeder.partners`: the pairs where `name` was the new read, plus the reversed pairs where it was the earlier read
+    (a line y = sl x + ic from name to the partner becomes x = (y - ic) / sl from the partner back). Spans are in samples of `name`. min_score 1.0 = the pairs triage uses."""
+    out = [p for p in chains.get(name, []) if p[1] >= min_score]
+    for q, lst in chains.items():
+        for t, sc, lo, hi, sl, ic in lst:
+            if t == name and sc >= min_score and sl != 0: out.append((q, sc, sl * lo + ic, sl * hi + ic, 1.0 / sl, -ic / sl))
+    return sorted(out, key=lambda o: -o[1])
+
+
+def recs_from_chains(chains, nsamples, min_score=1.0):
+    """The triage records `add_reads` returns, from the chains `add_reads_chains` returns (pairs with S >= min_score, positions in base-like units)."""
+    return {n: [(t, int(max(0, lo) / SAMPLES_PER_BASE), int(min(nsamples[n], hi) / SAMPLES_PER_BASE)) for t, sc, lo, hi, sl, ic in lst if sc >= min_score] for n, lst in chains.items()}
+
+
 class Seeder:
-    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=True, hnsw_ef=None):
+    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=True, hnsw_ef=128, k=None, rank=None):
         if threads: torch.set_num_threads(threads)
         self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once; self.score_scale = (15 * 32 / STRIDE) if run_once else 1.0   # run-once windows are 480 samples apart (not 500), so the score is multiplied by 480/500 to keep the same threshold meaning;  # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
+        self.K = int(k or K); self.RANK = int(rank or RANK)   # K nearest chunks kept per query chunk, of which the best RANK vote; defaults 10 and 3 (genomic data); amplicon data needs 50 and 50
         self.bank = []; self.rid = []; self.pos = []; self.n = 0; self.names = []; self.qlen = {}; self.nsamples = {}; self._faiss = None
         try:
             import faiss
-            if hnsw_ef:   # optional approximate search (HNSW): much faster for large banks, finds about 99.8% of the useful neighbours at hnsw_ef=256
-                self._faiss = faiss.IndexHNSWFlat(64, 32, faiss.METRIC_INNER_PRODUCT); self._faiss.hnsw.efConstruction = 200; self._faiss.hnsw.efSearch = hnsw_ef
+            if hnsw_ef:   # approximate search (HNSW, M=16, efConstruction=100): default. On 10,000 reads it found 99.4% of the exact pairs, gave identical triage decisions for 99.8% of reads and was 2.4x faster; `hnsw_ef=0` gives exact search
+                self._faiss = faiss.IndexHNSWFlat(64, 16, faiss.METRIC_INNER_PRODUCT); self._faiss.hnsw.efConstruction = 100; self._faiss.hnsw.efSearch = hnsw_ef
             else: self._faiss = faiss.IndexFlatIP(64)
         except Exception: pass
 
@@ -94,12 +127,12 @@ class Seeder:
         return np.ascontiguousarray(E, np.float32), cs
 
     def _search(self, E):
-        if self._faiss is not None: return self._faiss.search(E, K)
+        if self._faiss is not None: return self._faiss.search(E, self.K)
         B = torch.from_numpy(np.concatenate(self.bank)); Q = torch.from_numpy(E); best_s = best_i = None
         for lo in range(0, len(B), 200000):
-            s, i = (Q @ B[lo:lo + 200000].T).topk(min(K, len(B) - lo), dim=1); i = i + lo
+            s, i = (Q @ B[lo:lo + 200000].T).topk(min(self.K, len(B) - lo), dim=1); i = i + lo
             if best_s is None: best_s, best_i = s, i
-            else: s2, j = torch.cat([best_s, s], 1).topk(K, dim=1); best_i = torch.cat([best_i, i], 1).gather(1, j); best_s = s2
+            else: s2, j = torch.cat([best_s, s], 1).topk(self.K, dim=1); best_i = torch.cat([best_i, i], 1).gather(1, j); best_s = s2
         return best_s.numpy(), best_i.numpy()
 
     def partners(self, name, signal, min_score=0.5):
@@ -111,8 +144,8 @@ class Seeder:
         D_, I_ = self._search(E); rid_all = np.array(self.rid, np.int64); pos_all = np.array(self.pos, np.int64); votes = collections.defaultdict(list)
         me = self.names.index(name) if name in self.names else -1
         for q in range(len(E)):
-            gap = float(D_[q, 0] - D_[q, K - 1])
-            for rk in range(min(RANK, D_.shape[1])):
+            gap = float(D_[q, 0] - D_[q, self.K - 1])
+            for rk in range(min(self.RANK, D_.shape[1])):
                 t = I_[q, rk]
                 if t >= 0 and D_[q, rk] >= MIN_SIM and rid_all[t] != me: votes[int(rid_all[t])].append((int(cs[q]), int(pos_all[t]), float(D_[q, rk]), gap))
         out = []
@@ -131,8 +164,8 @@ class Seeder:
             out.append((self.names[j], sc, float(c[:, 0].min() - CH // 2), float(c[:, 0].max() + CH // 2), float(sl), float(ic)))
         return sorted(out, key=lambda o: -o[1])
 
-    def add_reads(self, names, signals):
-        """Add reads in arrival order. Returns {name: [(target_name, start, end)]} for pairs with S >= min_score; start/end are positions on the new read in base-like units."""
+    def add_reads(self, names, signals, index=None):
+        """Add reads in arrival order (index: optional list of bool, False keeps a read out of the bank; or a function recs -> list of bool, called after the search, so a decision can depend on the overlaps just found). Returns {name: [(target_name, start, end)]} for pairs with S >= min_score; start/end are positions on the new read in base-like units."""
         emb = []; recs = {}
         for nm, sig in zip(names, signals):
             self.names.append(nm); self.nsamples[nm] = len(sig); self.qlen[nm] = int(len(sig) / SAMPLES_PER_BASE); recs[nm] = []; emb.append(self._embed(sig))
@@ -143,8 +176,8 @@ class Seeder:
                 if len(E) == 0: continue
                 D_, I_ = DD[off[k]:off[k + 1]], II[off[k]:off[k + 1]]; votes = collections.defaultdict(list); nm = names[k]
                 for q in range(len(E)):
-                    gap = float(D_[q, 0] - D_[q, K - 1])
-                    for rk in range(min(RANK, D_.shape[1])):
+                    gap = float(D_[q, 0] - D_[q, self.K - 1])
+                    for rk in range(min(self.RANK, D_.shape[1])):
                         t = I_[q, rk]
                         if t >= 0 and D_[q, rk] >= MIN_SIM: votes[int(rid_all[t])].append((int(cs[q]), int(pos_all[t]), float(D_[q, rk]), gap))
                 for j, vv in votes.items():
@@ -152,9 +185,42 @@ class Seeder:
                     r = pair_score(vv, self.crowd, self.max_matches)
                     if r is not None and r[0] * self.score_scale >= self.min_score:
                         recs[nm].append((self.names[j], int(max(0, r[1] - CH // 2) / SAMPLES_PER_BASE), int(min(len(signals[k]), r[2] + CH // 2) / SAMPLES_PER_BASE)))
+        if callable(index): index = list(index(recs))      # index(recs) -> bool per read: decide from the search result which reads join the bank (chosen-only indexing)
         for k, (E, cs) in enumerate(emb):          # reads of this call join the bank only after all of them were searched
-            if len(E) == 0: continue
+            if len(E) == 0 or (index is not None and not index[k]): continue
             if self._faiss is not None: self._faiss.add(E)
             else: self.bank.append(E)
             self.rid += [first + k] * len(cs); self.pos += [int(c) for c in cs]; self.n += len(cs)
         return recs
+
+    def add_reads_chains(self, names, signals, min_score=0.5, index=None):
+        """Same bank update and search as `add_reads` (same votes, same chains), but returns the whole chain per pair for Nirai Stack:
+        {name: [(earlier read, S, span start, span end, slope, intercept)]}; spans in samples of the new read, partner sample = slope * x + intercept, S on the scale of `partners`.
+        Pairs with S >= 1.0 are the ones `add_reads` reports (triage uses those). Lower `min_score` (default 0.5, what Stack was tested with) also returns weaker pairs.
+        Feed the results of all calls to `partners_from_chains` to get Stack's partner lists without a second search over the bank."""
+        emb = []; out = {}
+        for nm, sig in zip(names, signals):
+            self.names.append(nm); self.nsamples[nm] = len(sig); self.qlen[nm] = int(len(sig) / SAMPLES_PER_BASE); out[nm] = []; emb.append(self._embed(sig))
+        rid_all = np.array(self.rid, np.int64); pos_all = np.array(self.pos, np.int64); first = len(self.names) - len(names)
+        if self.n:
+            ne = [len(E) for E, _ in emb]; DD, II = self._search(np.ascontiguousarray(np.concatenate([E for E, _ in emb]), np.float32)) if sum(ne) else (None, None); off = np.r_[0, np.cumsum(ne)]
+            for k, (E, cs) in enumerate(emb):
+                if len(E) == 0: continue
+                D_, I_ = DD[off[k]:off[k + 1]], II[off[k]:off[k + 1]]; votes = collections.defaultdict(list)
+                for q in range(len(E)):
+                    gap = float(D_[q, 0] - D_[q, self.K - 1])
+                    for rk in range(min(self.RANK, D_.shape[1])):
+                        t = I_[q, rk]
+                        if t >= 0 and D_[q, rk] >= MIN_SIM: votes[int(rid_all[t])].append((int(cs[q]), int(pos_all[t]), float(D_[q, rk]), gap))
+                for j, vv in votes.items():
+                    if len(vv) < 3: continue
+                    r = pair_chain(vv, self.crowd, self.max_matches)
+                    if r is not None and r[0] * self.score_scale >= min_score:
+                        out[names[k]].append((self.names[j], r[0] * self.score_scale, float(r[1] - CH // 2), float(r[2] + CH // 2), r[3], r[4]))
+        if callable(index): index = list(index(recs_from_chains(out, self.nsamples)))
+        for k, (E, cs) in enumerate(emb):
+            if len(E) == 0 or (index is not None and not index[k]): continue   # index: optional bool per read; False = searched but not added to the bank (e.g. reads triage skipped)
+            if self._faiss is not None: self._faiss.add(E)
+            else: self.bank.append(E)
+            self.rid += [first + k] * len(cs); self.pos += [int(c) for c in cs]; self.n += len(cs)
+        return out
