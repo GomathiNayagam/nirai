@@ -152,7 +152,7 @@ Cost for those 10,000 reads (500 M samples, CPU only, 4 threads on 2 physical co
 
 Limits of merge:
 - It does little in shallow runs, and nothing for reads without partners.
-- Merged reads share information, so they are not independent observations. A minority variant can be outvoted: use Dorado's own calls (`calls.bam`) to look for rare variants or mixed strains. The effect on variant calling and assembly has not been measured yet.
+- Merged reads share information, so they are not independent observations. A minority variant can be outvoted: use Dorado's own calls (`calls.bam`) to look for rare variants or mixed strains. **Do not call variants from merged reads:** on 44x *K. pneumoniae* (D=5, bcftools) indel F1 fell from 90.5 to 88.4 with hac and from 15.2 to 11.9 with fast, because merged reads repeat each other's errors; SNP F1 did not improve either (99.96 both for hac, 98.3 both for fast). **Do not assemble them either:** Flye assemblies of the same reads were just as complete (closed chromosome in every case), but fast+merge had about twice the errors of fast alone (343-364 vs 174 per 100 kb); hac was near perfect with or without merge (about 2 or fewer per 100 kb).
 - Fast's errors in runs of one letter are systematic and mostly stay (runs of 4 or more read correctly: 60% before, 70% after, hac 88%).
 - With closely related species in one sample, some partners come from the wrong one: 33% for the rarer species in the test above (about 90% identical genomes). Those reads still improved on average (92.5 to 93.4%), but 5.7% of them lost more than 0.5 points.
 
