@@ -81,3 +81,10 @@ def test_add_reads_chains_matches_add_reads_and_reverses():
     assert [x[0] for x in ch["a2"]] == ["a"] and abs(ch["a2"][0][4] - 1.0) < 0.1
     pa = partners_from_chains(ch, "a", min_score=0.5); pb = partners_from_chains(ch, "a2", min_score=0.5)
     assert [x[0] for x in pa] == ["a2"] and [x[0] for x in pb] == ["a"] and abs(pa[0][4] - 1.0 / ch["a2"][0][4]) < 1e-6
+
+
+def test_compact_index_uses_a_fixed_scale_and_finds_the_same_neighbours():
+    pytest.importorskip("faiss"); rng = np.random.default_rng(0); B = rng.normal(size=(3000, 64)).astype(np.float32); B /= np.linalg.norm(B, axis=1, keepdims=True)
+    Q = B[:200] + rng.normal(size=(200, 64)).astype(np.float32) * 0.03; Q /= np.linalg.norm(Q, axis=1, keepdims=True); r = []
+    for compact in (True, False): s = Seeder(compact=compact); s._faiss.add(B); r.append(s._search(Q))
+    assert (r[0][1][:, 0] == r[1][1][:, 0]).mean() > 0.99 and np.abs(r[0][0][:, 0] - r[1][0][:, 0]).max() < 0.02

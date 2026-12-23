@@ -95,7 +95,7 @@ def recs_from_chains(chains, nsamples, min_score=1.0):
 
 
 class Seeder:
-    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=True, hnsw_ef=128, k=None, rank=None):
+    def __init__(self, weights=None, min_score=1.0, crowd=True, threads=None, max_matches=40, run_once=True, hnsw_ef=128, k=None, rank=None, compact=True):
         if threads: torch.set_num_threads(threads)
         self.net = load_encoder(weights); self.min_score = min_score; self.crowd = crowd; self.max_matches = max_matches; self.run_once = run_once; self.score_scale = (15 * 32 / STRIDE) if run_once else 1.0   # run-once windows are 480 samples apart (not 500), so the score is multiplied by 480/500 to keep the same threshold meaning;  # run_once: run the conv layers once per read and pool windows from the frame features (about 3x faster encoding, windows every 480 samples); # max_matches: chunk matches of a pair that enter the chain, in position order (40 = validated setting; it limits a reported overlap to about 1.7 kb)
         self.K = int(k or K); self.RANK = int(rank or RANK)   # K nearest chunks kept per query chunk, of which the best RANK vote; defaults 10 and 3 (genomic data); amplicon data needs 50 and 50
@@ -103,7 +103,10 @@ class Seeder:
         try:
             import faiss
             if hnsw_ef:   # approximate search (HNSW, M=16, efConstruction=100): default. On 10,000 reads it found 99.4% of the exact pairs, gave identical triage decisions for 99.8% of reads and was 2.4x faster; `hnsw_ef=0` gives exact search
-                self._faiss = faiss.IndexHNSWFlat(64, 16, faiss.METRIC_INNER_PRODUCT); self._faiss.hnsw.efConstruction = 100; self._faiss.hnsw.efSearch = hnsw_ef
+                if compact:   # chunk vectors stored in 8 bits per number instead of 32. The scale is fixed to [-1, 1] (vectors have length 1), so nothing is fitted to the run or the organism
+                    self._faiss = faiss.IndexHNSWSQ(64, faiss.ScalarQuantizer.QT_8bit, 16, faiss.METRIC_INNER_PRODUCT); self._faiss.train(np.stack([np.full(64, -1, np.float32), np.full(64, 1, np.float32)]))
+                else: self._faiss = faiss.IndexHNSWFlat(64, 16, faiss.METRIC_INNER_PRODUCT)
+                self._faiss.hnsw.efConstruction = 100; self._faiss.hnsw.efSearch = hnsw_ef
             else: self._faiss = faiss.IndexFlatIP(64)
         except Exception: pass
 

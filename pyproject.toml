@@ -1,6 +1,6 @@
 [project]
 name = "nirai"
-version = "0.6.0"
+version = "0.6.1"
 description = "Pre-basecalling gate and redundancy triage for nanopore sequencing from raw signal (R10.4.1+), merging of overlapping base calls, plus a research prototype for joint calling"
 readme = "README.md"
 license = { text = "Apache-2.0" }
