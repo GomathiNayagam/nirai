@@ -41,8 +41,8 @@ def data():
 
 PAGE = r"""<!doctype html><meta charset=utf-8><title>Nirai live replay</title><meta name=viewport content="width=device-width,initial-scale=1">
 <style>:root{color-scheme:light dark;--b:#2a6fdb;--g:#1f9d63;--o:#d9822b;--r:#c8453b;--m:#8a8f98}body{font:14px system-ui,sans-serif;margin:0;padding:16px;max-width:1100px;margin:auto}h1{font-size:18px;margin:0 0 4px}.sub{color:var(--m);margin-bottom:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.c{border:1px solid #8884;border-radius:8px;padding:8px}.c b{display:block;font-size:22px}.c span{color:var(--m);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:12px}.p{border:1px solid #8884;border-radius:8px;padding:8px}.p h2{font-size:13px;margin:0 0 4px}canvas{width:100%;height:170px}.lg span{margin-right:10px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;margin-right:4px}</style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:8px;margin-bottom:12px}.c{border:1px solid #8884;border-radius:8px;padding:8px}.c b{display:block;font-size:22px}.c span{color:var(--m);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:12px}.p{border:1px solid #8884;border-radius:8px;padding:8px}.p h2{font-size:13px;margin:0 0 4px}canvas{width:100%;height:170px}.lg span{margin-right:10px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;margin-right:4px}</style>
 <h1 id=t></h1><div class=sub id=s></div><div class=cards id=cards></div><div class=grid>
 <div class=p><h2>Machine: CPU % and CPU package power (W)</h2><canvas id=c1></canvas><div class=lg><span><i style=background:var(--b)></i>CPU %</span><span><i style=background:var(--o)></i>package W</span></div></div>
 <div class=p><h2>Memory: whole machine and the watcher (GB)</h2><canvas id=c2></canvas><div class=lg><span><i style=background:var(--b)></i>machine used</span><span><i style=background:var(--g)></i>watch process</span></div></div>
