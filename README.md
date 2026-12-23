@@ -1,12 +1,13 @@
 # Nirai
 
-Nirai decides, from raw nanopore signal alone, which reads are worth basecalling. It never looks at basecalls or a reference, and it does not need to know the organism.
+Nirai decides, from raw nanopore signal alone, which reads are worth basecalling. The decision uses no basecalls and no reference, and it does not need to know the organism. After basecalling, it can also use the overlaps it found to correct the calls.
 
 - **Triage (redundancy):** once a region of the sample is already covered to the depth you want, further reads of it are put on the back burner. A small neural network (the *seeder*) finds overlaps between reads directly from the signal, and a causal rule uses only earlier reads to decide each new one.
 - **Gate (quality):** predicts from the first 0.4 to 1 s of a read whether it will be a low-quality read, so it need not be basecalled.
+- **Merge (better calls from overlapping reads):** after basecalling, overlapping reads vote on each other's letters, using the overlaps the seeder already found from the signal. It makes Dorado's fast model markedly more accurate in deep runs at almost no extra cost. See *Merge* below.
 - **Nirai Stack (joint calling, research prototype, library only):** calls the bases of one stretch of DNA from the signals of several overlapping reads at once. The seeder finds the partner reads, DTW lines their signals up, and a small network reads them together and uses each partner's DTW cost to decide how far to trust it. See *Nirai Stack* below.
 
-Scope: ONT R10.4.1 (5 kHz, 400 bases/s) and newer, recorded POD5 files. Status: research prototype. Nirai writes decisions to a table; it does not eject reads from the pore (no Read Until).
+Scope: ONT R10.4.1 (5 kHz, 400 bases/s) and newer, recorded POD5 files. Status: research prototype. Nirai does not eject reads from the pore (no Read Until).
 
 ## Install
 
@@ -15,12 +16,21 @@ git clone https://github.com/GomathiNayagam/nirai && cd nirai
 pip install .                 # gate and PAF triage: numpy pandas scikit-learn pod5 joblib
 pip install ".[seeder]"       # + torch: signal-based triage (recommended)
 pip install ".[fast]"         # + faiss-cpu: faster search for large runs
+pip install ".[fast,merge]"   # + pysam: everything `nirai run` can use (merge also needs a C compiler)
 pytest -q                     # optional: run the tests (pip install ".[dev]")
 ```
 
 The frozen model weights (seeder 1.3 MB, gate CNN 160 KB, Stack 2.5 MB) ship inside the package.
 
 ## Use
+
+**Everything in one command** (recorded POD5 files; [Dorado](https://github.com/nanoporetech/dorado) must be installed):
+
+```
+nirai run run/pod5/ -o out --dorado /path/to/dorado --model fast
+```
+
+This runs the quality gate, the seeder and triage, Dorado on the kept reads only, and the merge. `out/` holds `merged.fasta` (final reads), `calls.bam` (Dorado's own calls), `decisions.tsv`, `overlaps.tsv` and `summary.json` (counts and seconds per stage). `--model hac` or `sup` works the same way, `-D 10` is the setting for variant calling or assembly, `--no-merge` stops after Dorado. The gate switches itself on only for native-barcode kits, where it was validated (`--gate on|off` overrides). The stages can also be run one by one, as below.
 
 Triage from POD5 files, listed in arrival order:
 
@@ -118,7 +128,37 @@ Measured on recorded runs, replaying reads in arrival order:
 - The gate transfers weakly to a new run and organism; use the per-run threshold (`--keep`) and check the share of reads it flags.
 - Everything runs on recorded POD5 files; there is no live integration with the sequencer.
 
+## Merge
+
+```
+nirai triage --pod5 run/pod5/*.pod5 -D 5 -o decisions.tsv --overlaps overlaps.tsv
+grep -w basecall decisions.tsv | cut -f1 > keep.txt
+dorado basecaller fast run/pod5 --read-ids keep.txt --emit-moves > calls.bam
+nirai merge --overlaps overlaps.tsv --calls calls.bam -o merged.fasta
+```
+
+Each read is called once by Dorado. Nirai then lines up the letters of overlapping reads and takes a vote at every position, weighted by base quality. No reference, no training and no raw-signal alignment. FASTQ works too (base positions are then approximated). `--earlier-only` uses only partners that arrived before the read, as in a live run.
+
+Identity to the reference (aligned part of the reads):
+
+| Data | fast | fast + merge | hac | hac + merge |
+|---|---|---|---|---|
+| *K. pneumoniae*, 44x stream, 40 reads with many partners (partners not limited to triage-kept reads) | 91.8% | 96.2% | 97.7% | 99.5% |
+| *S. dysgalactiae* + *S. pyogenes*, 10,000-read shallow stream, 299 reads, kept partners | 91.6% | 95.0% (94.0% with `--earlier-only`) | 97.6% | not tested |
+
+The gain depends on depth. In the second data set (all reads, `--earlier-only`) reads with almost no partner stayed at 89.7 to 89.8%, reads with about 2 partners went from 92.6 to 95.6%, and with 3 or more from 92.7 to 96.6%.
+
+Cost for those 10,000 reads (500 M samples, CPU only, 4 threads on 2 physical cores, another job running on the machine): Dorado fast 830 s, seeder and triage 380 s, merge 12 to 20 s, peak memory 3.0 GB. Dorado hac would need about 8,500 s at the speed we measured on 300 reads.
+
+Limits of merge:
+- It does little in shallow runs, and nothing for reads without partners.
+- Merged reads share information, so they are not independent observations. A minority variant can be outvoted: use Dorado's own calls (`calls.bam`) to look for rare variants or mixed strains. The effect on variant calling and assembly has not been measured yet.
+- Fast's errors in runs of one letter are systematic and mostly stay (runs of 4 or more read correctly: 60% before, 70% after, hac 88%).
+- With closely related species in one sample, some partners come from the wrong one: 33% for the rarer species in the test above (about 90% identical genomes). Those reads still improved on average (92.5 to 93.4%), but 5.7% of them lost more than 0.5 points.
+
 ## Nirai Stack (joint calling of overlapping reads; research prototype)
+
+**For better calls from overlapping reads, use *Merge* above:** it is faster and more accurate than Stack (Stack 85.9% on the same 40 reads). Stack stays in the package as a research prototype.
 
 ### What it does
 
@@ -198,7 +238,7 @@ Stack has 29% and 34% fewer errors than the single-read model in the same pipeli
 
 ## Layout
 
-`nirai/` package (`seeder.py`, `triage.py`, `gate.py`, `gate_cnn.py`, `stack.py`, `cli.py`), `nirai/data/` frozen weights, `tests/`.
+`nirai/` package (`seeder.py`, `triage.py`, `gate.py`, `gate_cnn.py`, `stack.py`, `merge.py`, `pipeline.py`, `cli.py`), `nirai/data/` frozen weights, `tests/`.
 
 ## Licence
 

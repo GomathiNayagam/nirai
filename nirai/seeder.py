@@ -217,7 +217,7 @@ class Seeder:
                     r = pair_chain(vv, self.crowd, self.max_matches)
                     if r is not None and r[0] * self.score_scale >= min_score:
                         out[names[k]].append((self.names[j], r[0] * self.score_scale, float(r[1] - CH // 2), float(r[2] + CH // 2), r[3], r[4]))
-        if callable(index): index = list(index(recs_from_chains(out, self.nsamples)))
+        if callable(index): index = list(index(recs_from_chains(out, self.nsamples, self.min_score)))
         for k, (E, cs) in enumerate(emb):
             if len(E) == 0 or (index is not None and not index[k]): continue   # index: optional bool per read; False = searched but not added to the bank (e.g. reads triage skipped)
             if self._faiss is not None: self._faiss.add(E)

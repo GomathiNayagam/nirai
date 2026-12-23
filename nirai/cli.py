@@ -44,8 +44,19 @@ def main(argv=None):
     r.add_argument("--groups", help="TSV read_id<TAB>group (e.g. barcode): depth is counted within each group separately")
     r.add_argument("--short-reads", choices=["basecall", "drop"], default="basecall", help="what to do with reads under --min-bases: basecall them (default) or drop them (whole-genome sequencing only)")
     r.add_argument("--length-correct", choices=["auto", "on", "off"], default="auto", help="divide estimated depth by the overlap recall for the read length (auto: on when D>=5)"); r.add_argument("--gate", help="decisions.tsv from `nirai gate`; reads marked skip are not eligible")
+    r.add_argument("--overlaps", help="with --pod5: also write the overlaps found, for `nirai merge` (no second search needed)")
     r.add_argument("-o", "--out", required=True)
+    m_ = sub.add_parser("merge", help="improve base calls (Dorado fast or hac) with the calls of overlapping reads, using the overlaps `nirai triage --overlaps` found")
+    m_.add_argument("--overlaps", required=True); m_.add_argument("--calls", required=True, help="Dorado BAM/SAM (best with --emit-moves; needs pysam) or FASTQ(.gz) of the basecalled reads"); m_.add_argument("-o", "--out", required=True, help="merged reads, FASTA")
+    m_.add_argument("--max-partners", type=int, default=8, help="partners voting per position"); m_.add_argument("--min-score", type=float, default=1.0, help="seeder pair score needed for a partner")
+    m_.add_argument("--earlier-only", action="store_true", help="use only partners that arrived before the read, as in a live run (default: all basecalled partners)"); m_.add_argument("--threads", type=int, default=4)
+    n_ = sub.add_parser("run", help="everything in one command: gate -> triage -> Dorado on the kept reads -> merge")
+    n_.add_argument("pod5", nargs="+", help="POD5 files or folders (sorted by the time of their first read)"); n_.add_argument("-o", "--out", required=True, help="new output folder"); n_.add_argument("-D", type=int, default=5, help="wanted same-strand depth; use 10 for variant calling or assembly")
+    n_.add_argument("--dorado", default="dorado", help="path of the Dorado program"); n_.add_argument("--model", default="fast", help="Dorado model name or folder: fast, hac, sup, or a path"); n_.add_argument("--device", default="auto", help="passed to Dorado: auto, cpu, cuda:0 ..."); n_.add_argument("--batchsize", type=int, default=0, help="passed to Dorado (0 = Dorado decides)")
+    n_.add_argument("--gate", choices=["auto", "on", "off"], default="auto", help="CNN quality gate; auto = only for native-barcode kits, where it was validated"); n_.add_argument("--no-merge", action="store_true"); n_.add_argument("--max-partners", type=int, default=8)
+    n_.add_argument("--index-chosen-only", action="store_true"); n_.add_argument("--threads", type=int, default=4, help="threads for the seeder and merge (Dorado uses its own setting)")
     a = ap.parse_args(argv)
+    if getattr(a, "overlaps", None) and a.cmd == "triage" and (a.amplicon or not a.pod5): ap.error("--overlaps works with --pod5 and without --amplicon")
     if a.cmd == "train-gate":
         from .gate import train, save_model
         m = train(a.pass_dir, a.fail_dir, a.prefix, a.pass_recall, a.max_reads); save_model(m, a.out); c = m["cv"]
@@ -95,6 +106,13 @@ def main(argv=None):
         n, k = watch(a.folder, a.out, D, a.tau, a.window, a.min_bases, a.min_score, settle=a.settle, poll=a.poll, idle_exit=a.idle_exit, seeder=None if (a.amplicon or not a.exact) else Seeder(min_score=a.min_score, hnsw_ef=0),
                      amplicon=a.amplicon, sim=a.sim, chosen_only=a.index_chosen_only, gate=lg, stack=a.stack, telemetry=a.telemetry, max_reads=a.max_reads)
         print(f"stopped: {n} reads, {k} chosen for basecalling")
+    elif a.cmd == "run":
+        from .pipeline import run
+        run(a.pod5, a.out, a.D, a.dorado, a.model, a.device, a.gate, not a.no_merge, a.max_partners, a.batchsize, a.threads, a.index_chosen_only)
+    elif a.cmd == "merge":
+        from .merge import merge_file
+        s = merge_file(a.overlaps, a.calls, a.out, a.max_partners, a.min_score, a.earlier_only, a.threads)
+        print(f"{s['reads']} reads merged, {s['with_partner']} had a partner ({s['with_partner']/max(s['reads'],1)*100:.1f}%), {s['mean_partners']:.2f} partners per base on average; {s['passed_through']} reads not in the overlap file passed through unchanged")
     elif a.cmd == "abundance":
         import collections
         from .amplicon import correct_abundance
@@ -126,16 +144,20 @@ def main(argv=None):
         import pod5 as p5
         a.D = a.D or 5; gd = dict(l.rstrip("\n").split("\t")[::2] for l in list(open(a.gate))[1:]) if a.gate else {}
         names, sigs = [], []; sd = Seeder(min_score=a.min_score, hnsw_ef=0 if a.exact else 128); recs = {}; order = []; got = {}
-        st = StreamTriage(a.D, a.tau, a.window, a.min_bases, False, a.short_reads) if a.index_chosen_only else None
+        st = StreamTriage(a.D, a.tau, a.window, a.min_bases, False, a.short_reads) if a.index_chosen_only else None; chains = {}
+        def add(nm, sg, index=None):
+            if not a.overlaps: return sd.add_reads(nm, sg, index=index)
+            from .seeder import recs_from_chains      # same search, but keeps where each overlap lies on the partner
+            c = sd.add_reads_chains(nm, sg, min_score=a.min_score, index=index); chains.update(c); return recs_from_chains(c, sd.nsamples, a.min_score)
         def flush():
             if not names: return
-            if st is None: recs.update(sd.add_reads(names, sigs))
+            if st is None: recs.update(add(names, sigs))
             else:      # chosen-only bank: the decision is made right after the search, and only chosen reads are added
                 nm = list(names); el = [gd.get(n, "basecall") != "skip" for n in nm]; res = []
                 def decide(r_):
                     if not res: res.extend(st.push(nm, sd.qlen, r_, el))
                     return [c for _, c in res]
-                recs.update(sd.add_reads(nm, sigs, index=decide)); decide(recs); got.update(res)
+                recs.update(add(nm, sigs, decide)); decide(recs); got.update(res)
             names.clear(); sigs.clear()
         for f in a.pod5:
             with p5.Reader(f) as rd:
@@ -147,6 +169,9 @@ def main(argv=None):
         with open(a.out, "w") as o:
             o.write("read_id\tdecision\n")
             for n, c in zip(order, ch): o.write(f"{n}\t{'basecall' if c else 'back_burner'}\n")
+        if a.overlaps:
+            from .merge import write_overlaps
+            write_overlaps(a.overlaps, order, sd.nsamples, chains)
         print(f"{len(order)} reads, {int(ch.sum())} chosen for basecalling ({ch.mean()*100:.1f}% of reads)")
     else:
         if not a.paf: ap.error("triage needs --pod5 or --paf")
