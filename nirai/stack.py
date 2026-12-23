@@ -111,8 +111,7 @@ def align(backbone, sb0, sb1, other, start):
     if good.sum() < 20: return None
     tt = np.arange(n); jj = np.interp(tt / DEC, np.flatnonzero(good) + 0.5, jp[good] * DEC + DEC / 2); sk = s0 + np.interp(np.linspace(0, n - 1, T), tt, jj)
     if sk[0] < 0 or sk[-1] > len(other) - 1: return None
-    lo_ = int(np.floor(sk.min())); hi_ = int(np.ceil(sk.max())) + 2; part = other[lo_:hi_].astype(np.float32)      # only the stretch the path touches (sk.min to sk.max): same values as interpolating the whole read, without copying it for every window
-    return np.interp(sk, np.arange(lo_, lo_ + len(part)), part).astype(np.float32), total / len(ad)
+    return np.interp(sk, np.arange(len(other)), other.astype(np.float32)).astype(np.float32), total / len(ad)
 
 
 def start_from_chain(matches, sb0):
