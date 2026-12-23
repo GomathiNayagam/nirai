@@ -120,6 +120,29 @@ Measured on recorded runs, replaying reads in arrival order:
 | Regions at 21x on an 11x background | the over-covered regions lose 23% of their reads, the rest 8% (first-come: both 7%); no position drops below 5x |
 | Pair precision of the overlaps | 91 to 98% on bacterial mixes, 86% on yeast (nuclear), 72% on human chr20 |
 
+### Assembly: eleven read sets, one genome
+
+The 44x *K. pneumoniae* KPC2 run (Dorado hac reads), assembled with Flye `--nano-hq` at the same settings and compared with the known genome (one chromosome, three plasmids). Random and first-come sets hold the same number of bases as the triage set they are compared with. One Flye run per set.
+
+| Reads | Bases (Mb) | Chromosome closed | Plasmids closed (of 3) | Genome covered | Errors per 100 kb | *S. aureus* contigs |
+|---|---|---|---|---|---|---|
+| All | 270.7 | yes | 3 | 100% | 0.5 | 0 |
+| **Triage `-D 5`** | 135.8 | yes | 1 | 100% | 2.2 | **14 (0.77 Mb)** |
+| Random 1 | 135.8 | yes | 2 | 100% | 1.1 | 0 |
+| Random 2 | 135.8 | yes | 2 | 100% | 2.4 | 0 |
+| Random 3 | 135.8 | yes | 2 | 99.96% | 1.1 | 0 |
+| First-come | 135.8 | yes | 3 | 100% | 0.8 | 0 |
+| **Triage `-D 3`** | 109.8 | yes | 3 | 100% | 1.0 | **19 (1.12 Mb)** |
+| Random 1 | 109.9 | yes | 3 | 100% | 2.5 | 1 (0.02 Mb) |
+| Random 2 | 109.9 | yes | 2 | 99.97% | 2.1 | 0 |
+| Random 3 | 109.9 | yes | 2 | 100% | 1.9 | 0 |
+| First-come | 109.9 | yes | 3 | 100% | 1.5 | 0 |
+
+- **For the main genome, triage does no clear harm and gives no clear gain.** Half the data is enough here however it is picked, and the differences in errors and plasmids go both ways (worse than most at D=5, best at D=3).
+- **Triage keeps rare DNA.** This public run holds a little DNA from other bacteria, mostly *Staphylococcus aureus* (probably reads from other samples on the flow cells; not confirmed). Triage at D=5 kept 47% of the KPC2 bases but about 99% of the bases that match no KPC2 sequence, without being told which is which.
+- **It is not only an effect of the assembler's settings.** Normal Flye drops low-depth DNA, so the main sets were repeated with `--meta`, which does not. *S. aureus* sequence recovered: all reads 0.56 Mb, triage 1.11 Mb (D=5) and 0.86 Mb (D=3), random halves 0.10 to 0.13 Mb (D=5) and 0 to 0.09 Mb (D=3). These are partial genomes (about 2.8 Mb in full) at only 3 to 8x, so expect errors in them.
+- **For a pure isolate this is a side effect to watch:** contamination becomes easier to see in the assembly, so check small low-depth contigs. Kept reads also no longer show the true species proportions.
+
 ## Limits
 
 - The seeder finds roughly half of the true overlaps and reports them shorter than they are, so Nirai under-estimates depth and skips less than a perfect overlap finder would (about 20% of what it could in one test). Errors are on the safe side: it keeps extra reads, it does not lose coverage.
