@@ -1,6 +1,6 @@
 # Nirai
 
-Nirai decides, from raw nanopore signal alone, which reads are worth basecalling. The decision uses no basecalls and no reference, and it does not need to know the organism. After basecalling, it can also use the overlaps it found to correct the calls.
+Nirai decides, from raw nanopore signal alone, which reads are worth basecalling. The decision uses no basecalls and no reference, and it does not need to know the organism. After basecalling, it can also correct the calls by letting overlapping reads vote.
 
 - **Triage (redundancy):** once a region of the sample is already covered to the depth you want, further reads of it are put on the back burner. A small neural network (the *seeder*) finds overlaps between reads directly from the signal, and a causal rule uses only earlier reads to decide each new one.
 - **Gate (quality):** predicts from the first 0.4 to 1 s of a read whether it will be a low-quality read, so it need not be basecalled.
@@ -174,6 +174,25 @@ Average identity to the reference (aligned part of the reads, same reads in each
 
 The median *K. pneumoniae* read is still better with hac (98.21%) than with fast + merge (97.75%).
 
+**Against sup (24 Dec 2026).** Public hac and sup calls of the same reads (NanoVarBench, SRA), next to our own newer hac calls. *K. pneumoniae* 44x, triage D=10, the same 14,968 reads in each row; assembly = Flye, one run per row.
+
+| Reads | Identity per read | Errors per 1,000 letters | Reads without any error | Assembly errors per 100 kb |
+|---|---|---|---|---|
+| public hac | 96.36% | 36.4 | 0.2% | 3.0 |
+| our hac | 97.32% | 26.8 | 0.6% | 0.5 |
+| public sup | 97.88% | 21.2 | 1.4% | **0.2** |
+| fast + merge | 97.40% | 26.0 | 0% | 152 (16 partners, before the filter was added) |
+| **public hac + merge** | **99.49%** | **5.1** | 3.8% | 6.3 |
+| **our hac + merge** | **99.72%** | **2.8** | 14.0% | 2.0 |
+| public sup + merge | 99.79% | 2.1 | 24.4% | 0.9 |
+
+- Per read, hac + merge has about 4 times fewer errors than sup (both public), because merge combines several reads and sup sees only one.
+- **This does not carry over to assemblies.** Merging first made the assembly slightly worse for all three (hac 0.5 to 2.0, sup 0.2 to 0.9). The assembler already combines the reads itself.
+- 95% of these reads had 6 or more partners. For the 586 reads without a partner, sup is slightly better (88.75 vs 88.41%).
+- One genome. The public sup calls may come from an older model than today's sup.
+
+**Related work.** Correcting reads from their overlaps is an established idea ([Canu](https://github.com/marbl/canu), [Racon](https://github.com/isovic/racon), [HERRO](https://github.com/lbcb-sci/herro), which is also in Dorado as `dorado correct`). Merge is a small, training-free version of it that runs on a CPU. The new part of Nirai is the overlap search in raw signal before basecalling.
+
 Settings:
 - `--strands same` is the old way: the seeder's same-strand overlaps, from `nirai triage --overlaps overlaps.tsv`. It is faster and less accurate. It is also used, with a message, when minimap2 is missing and an overlaps file is given.
 - `--max-partners` (default 8): 16 gave +0.1 points on *K. pneumoniae* and nothing on the strep mix.
@@ -181,9 +200,22 @@ Settings:
 
 Limits of merge:
 - **Do not assemble merged reads, and do not call variants or resistance genes from them.** Use Dorado's own calls (`calls.bam`), best with hac. *K. pneumoniae*, D=10, Flye, errors per 100 kb: fast 134, fast + merge 152 with both strands (260 with one strand), hac 0.5. Wrong letters fall (48 to 29) but extra and missing letters rise (86 to 123), because fast miscounts runs of one letter on both strands. Genes with an intact reading frame: fast 55%, fast + merge 43%, hac 98%. (Both-strand figures are with up to 16 partners, before the filter for related species was added.) Indel F1 also fell when variants were called from merged reads (measured with the same-strand version).
-- **Closely related species in one sample:** reads of the rarer species can take letters from the common one. An overlap is therefore dropped when the two reads differ more than their own base qualities explain. In the strep mix (about 90% identical genomes) this cut the *S. pyogenes* reads that got worse by more than 0.5 points from 13.6% to 0.7%, but 93 of 1,510 (6%) still ended up closer to the other species (1 with fast alone, 4 with `--strands same`). For mixed strains or rare species, use Dorado's own calls or `--strands same`. The cutoff was chosen on this mix and has not been checked on another one.
+- **Closely related species in one sample:** reads of the rarer species can take letters from the common one. An overlap is therefore dropped when the two reads differ more than their own base qualities explain. In the strep mix (about 90% identical genomes) this cut the *S. pyogenes* reads that got worse by more than 0.5 points from 13.6% to 0.7%, but 93 of 1,510 (6%) still ended up closer to the other species (1 with fast alone, 4 with `--strands same`). For mixed strains or rare species, use Dorado's own calls or `--strands same`. The cutoff was chosen on this mix; a second mix is shown below.
 - Merged reads share information, so they are not independent observations. A minority variant can be outvoted.
 - It does little in shallow runs, and nothing for reads without partners.
+
+**Closely related species, second test (24 Dec 2026).** *K. pneumoniae* + *K. variicola* (about 95% identical), fast reads, one species common and 2,500 reads of the other. Neither species was used to choose the cutoff, and it was not changed (0.70).
+
+| Rare species | | fast | merge, no filter | merge, released filter | hac |
+|---|---|---|---|---|---|
+| *K. variicola*, 1,857 reads | identity | 92.46% | 95.07% | **96.36%** | 98.24% |
+| | worse than fast by more than 0.5 points | - | 4.7% | **0.9%** | 0.2% |
+| | closer to the other species | 2% | 31% | **11%** | 2% |
+| *K. pneumoniae*, 1,705 reads | identity | 90.72% | 93.87% | **94.83%** | 97.10% |
+| | worse than fast by more than 0.5 points | - | 5.9% | **0.7%** | 0.2% |
+| | closer to the other species | 2% | 42% | **13%** | 2% |
+
+The cutoff holds on this mix (0.80 and 0.60 were both worse on average identity), and the common species loses at most 0.06 points. The problem is reduced, not solved: 11 to 13% of the rare reads still end up closer to the wrong species. hac + merge was not tested on this mix.
 
 ## Nirai Stack (joint calling of overlapping reads; research prototype)
 
@@ -264,6 +296,34 @@ Stack has 29% and 34% fewer errors than the single-read model in the same pipeli
 - Depth matters: at 44x, 98% of windows had all 3 partners; in the thin 10x stream only 65%, and in windows without partners Stack is a single-read caller.
 - One run per genome, no repeated seeds. No speed or energy measurement yet (DTW and the seeder bank search dominate the cost).
 - The whole-read result was produced by the research script; the package's `call_read` was checked against it on 40 reads (87.77% in both, same partners) and `Seeder.partners` against the research seeder search on 15 reads (identical partners, slopes and spans).
+
+## Research goals
+
+### A bigger role for the seeder
+
+Seeder overlaps already help after basecalling. Identity per read on *K. pneumoniae* (44x, D=10, 15,458 reads):
+
+| | no correction | seeder overlaps (same strand, found in raw signal) | minimap2 overlaps (both strands, found in called letters) |
+|---|---|---|---|
+| fast | 90.95% | 95.37% | 97.34% |
+| hac | 97.32% | 99.18% | 99.71% |
+
+For hac, the seeder's overlaps alone remove about 70% of the errors, and minimap2's about 90%. minimap2 does better because it sees both strands and works on finished letters. The seeder sees one strand and finds about half of the true overlaps, but it does so before any basecalling. The question is **how much can be learned from raw-signal overlaps before basecalling?** These are ideas, not results:
+
+1. **Both strands from signal.** The two strands of one piece of DNA give different signals, so this needs new training on reads from both strands with known positions. If it works, one search could serve both triage and merge, and triage would see the full depth instead of about half. It may fail. The present seeder weights stay as they are.
+2. **Choose the basecalling model per read.** The seeder knows the depth before basecalling, so well-covered reads could get a cheaper model plus merge, and reads with few partners a better one.
+3. **Correct reads during the run,** with the overlaps triage has already found.
+
+### The seeder on a GPU
+
+**Why.** Dorado runs on GPUs, but Nirai's own steps run on the CPU. Every time and energy saving reported here is for a CPU. By our estimate from published GPU speeds, hac on a small GPU is so fast that today's CPU triage would cost more than it saves.
+
+**What has to move.** Per read, the seeder's network takes about 28 ms and its search index about 24 ms on 4 cores. The network is the easy part. The index (HNSW in FAISS) has no GPU version and grows with every read.
+
+**Plan.**
+1. Test an IVF index, which FAISS supports on GPUs and which can take new reads. On the CPU, with 10,000 *K. pneumoniae* reads, it gave the same decision as HNSW for 98.5% of reads. Its groups must be fixed once from the training species and never refitted to a run or organism.
+2. Move the network and the index to the GPU, then measure time and energy next to Dorado on the same GPU.
+3. **Pass mark:** the full 44x *K. pneumoniae* stream (31,422 reads) in under about 3 minutes and 12 kJ on a T4-class GPU, against about 26 minutes and 138 kJ on 4 CPU cores (both CPU figures scaled from another run). Above that, running hac on every read is cheaper.
 
 ## Layout
 
