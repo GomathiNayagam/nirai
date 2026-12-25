@@ -4,7 +4,7 @@ Nirai decides, from raw nanopore signal alone, which reads are worth basecalling
 
 - **Triage (redundancy):** once a region of the sample is already covered to the depth you want, further reads of it are put on the back burner. A small neural network (the *seeder*) finds overlaps between reads directly from the signal, and a causal rule uses only earlier reads to decide each new one.
 - **Gate (quality):** predicts from the first 0.4 to 1 s of a read whether it will be a low-quality read, so it need not be basecalled.
-- **Merge (better calls from overlapping reads):** after basecalling, overlapping reads vote on each other's letters, using the overlaps the seeder already found from the signal. It makes Dorado's fast model markedly more accurate in deep runs at almost no extra cost. See *Merge* below.
+- **Merge (better calls from overlapping reads):** after basecalling, overlapping reads from both strands vote on each other's letters. In deep runs this brings single reads of Dorado's fast model close to hac on average, but not assemblies or variant calls. See *Merge* below.
 - **Nirai Stack (joint calling, research prototype, library only):** calls the bases of one stretch of DNA from the signals of several overlapping reads at once. The seeder finds the partner reads, DTW lines their signals up, and a small network reads them together and uses each partner's DTW cost to decide how far to trust it. See *Nirai Stack* below.
 
 Scope: ONT R10.4.1 (5 kHz, 400 bases/s) and newer, recorded POD5 files. Status: research prototype. Nirai does not eject reads from the pore (no Read Until).
@@ -16,7 +16,7 @@ git clone https://github.com/GomathiNayagam/nirai && cd nirai
 pip install .                 # gate and PAF triage: numpy pandas scikit-learn pod5 joblib
 pip install ".[seeder]"       # + torch: signal-based triage (recommended)
 pip install ".[fast]"         # + faiss-cpu: faster search for large runs
-pip install ".[fast,merge]"   # + pysam: everything `nirai run` can use (merge also needs a C compiler)
+pip install ".[fast,merge]"   # + pysam: everything `nirai run` can use (merge also needs a C compiler and minimap2)
 pytest -q                     # optional: run the tests (pip install ".[dev]")
 ```
 
@@ -154,30 +154,36 @@ The 44x *K. pneumoniae* KPC2 run (Dorado hac reads), assembled with Flye `--nano
 ## Merge
 
 ```
-nirai triage --pod5 run/pod5/*.pod5 -D 5 -o decisions.tsv --overlaps overlaps.tsv
+nirai triage --pod5 run/pod5/*.pod5 -D 10 -o decisions.tsv
 grep -w basecall decisions.tsv | cut -f1 > keep.txt
 dorado basecaller fast run/pod5 --read-ids keep.txt --emit-moves > calls.bam
-nirai merge --overlaps overlaps.tsv --calls calls.bam -o merged.fasta
+nirai merge --calls calls.bam -o merged.fasta
 ```
 
-Each read is called once by Dorado. Nirai then lines up the letters of overlapping reads and takes a vote at every position, weighted by base quality. No reference, no training and no raw-signal alignment. FASTQ works too (base positions are then approximated). `--earlier-only` uses only partners that arrived before the read, as in a live run.
+Each read is called once by Dorado. [minimap2](https://github.com/lh3/minimap2) then compares the letters of all called reads with each other, Nirai lines up the overlapping ones, turns those from the opposite strand around, and takes a vote at every position, weighted by base quality. No reference and no training. FASTQ works too.
 
-Identity to the reference (aligned part of the reads):
+**Why both strands (new in 0.7.0).** A basecaller's repeated mistakes mostly depend on the strand. On 44x *K. pneumoniae*, where a vote of 8 same-strand fast reads was wrong, the opposite strand was right 97% of the time.
 
-| Data | fast | fast + merge | hac | hac + merge |
-|---|---|---|---|---|
-| *K. pneumoniae*, 44x stream, 40 reads with many partners (partners not limited to triage-kept reads) | 91.8% | 96.2% | 97.7% | 99.5% |
-| *S. dysgalactiae* + *S. pyogenes*, 10,000-read shallow stream, 299 reads, kept partners | 91.6% | 95.0% (94.0% with `--earlier-only`) | 97.6% | not tested |
+Average identity to the reference (aligned part of the reads, same reads in each row):
 
-The gain depends on depth. In the second data set (all reads, `--earlier-only`) reads with almost no partner stayed at 89.7 to 89.8%, reads with about 2 partners went from 92.6 to 95.6%, and with 3 or more from 92.7 to 96.6%.
+| Data | fast | fast + merge, same strand (old) | fast + merge, both strands | hac | hac + merge, both strands |
+|---|---|---|---|---|---|
+| *K. pneumoniae*, D=10, 15,458 reads | 90.95% | 95.37% | **97.34%** | 97.32% | **99.71%** |
+| *S. dysgalactiae*, 10,000-read two-species mix, 220 reads with hac calls | 91.45% | 94.78% | **96.71%** | 97.42% | not tested |
+| *S. pyogenes*, the rarer species of that mix, 1,510 reads (hac: 25 reads only) | 91.81% | 92.50% | **94.61%** | 97.85% | not tested |
 
-Cost for those 10,000 reads (500 M samples, CPU only, 4 threads on 2 physical cores, another job running on the machine): Dorado fast 830 s, seeder and triage 380 s, merge 12 to 20 s, peak memory 3.0 GB. Dorado hac would need about 8,500 s at the speed we measured on 300 reads.
+The median *K. pneumoniae* read is still better with hac (98.21%) than with fast + merge (97.75%).
+
+Settings:
+- `--strands same` is the old way: the seeder's same-strand overlaps, from `nirai triage --overlaps overlaps.tsv`. It is faster and less accurate. It is also used, with a message, when minimap2 is missing and an overlaps file is given.
+- `--max-partners` (default 8): 16 gave +0.1 points on *K. pneumoniae* and nothing on the strep mix.
+- `--earlier-only` uses only partners that arrived before the read, as in a live run. It needs `--overlaps`, which holds the arrival order.
 
 Limits of merge:
+- **Do not assemble merged reads, and do not call variants or resistance genes from them.** Use Dorado's own calls (`calls.bam`), best with hac. *K. pneumoniae*, D=10, Flye, errors per 100 kb: fast 134, fast + merge 152 with both strands (260 with one strand), hac 0.5. Wrong letters fall (48 to 29) but extra and missing letters rise (86 to 123), because fast miscounts runs of one letter on both strands. Genes with an intact reading frame: fast 55%, fast + merge 43%, hac 98%. (Both-strand figures are with up to 16 partners, before the filter for related species was added.) Indel F1 also fell when variants were called from merged reads (measured with the same-strand version).
+- **Closely related species in one sample:** reads of the rarer species can take letters from the common one. An overlap is therefore dropped when the two reads differ more than their own base qualities explain. In the strep mix (about 90% identical genomes) this cut the *S. pyogenes* reads that got worse by more than 0.5 points from 13.6% to 0.7%, but 93 of 1,510 (6%) still ended up closer to the other species (1 with fast alone, 4 with `--strands same`). For mixed strains or rare species, use Dorado's own calls or `--strands same`. The cutoff was chosen on this mix and has not been checked on another one.
+- Merged reads share information, so they are not independent observations. A minority variant can be outvoted.
 - It does little in shallow runs, and nothing for reads without partners.
-- Merged reads share information, so they are not independent observations. A minority variant can be outvoted: use Dorado's own calls (`calls.bam`) to look for rare variants or mixed strains. **Do not call variants from merged reads:** on 44x *K. pneumoniae* (D=5, bcftools) indel F1 fell from 90.5 to 88.4 with hac and from 15.2 to 11.9 with fast, because merged reads repeat each other's errors; SNP F1 did not improve either (99.96 both for hac, 98.3 both for fast). **Do not assemble them either:** Flye assemblies of the same reads were just as complete (closed chromosome in every case), but fast+merge had about twice the errors of fast alone (343-364 vs 174 per 100 kb); hac was near perfect with or without merge (about 2 or fewer per 100 kb).
-- Fast's errors in runs of one letter are systematic and mostly stay (runs of 4 or more read correctly: 60% before, 70% after, hac 88%).
-- With closely related species in one sample, some partners come from the wrong one: 33% for the rarer species in the test above (about 90% identical genomes). Those reads still improved on average (92.5 to 93.4%), but 5.7% of them lost more than 0.5 points.
 
 ## Nirai Stack (joint calling of overlapping reads; research prototype)
 

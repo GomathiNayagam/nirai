@@ -46,10 +46,11 @@ def main(argv=None):
     r.add_argument("--length-correct", choices=["auto", "on", "off"], default="auto", help="divide estimated depth by the overlap recall for the read length (auto: on when D>=5)"); r.add_argument("--gate", help="decisions.tsv from `nirai gate`; reads marked skip are not eligible")
     r.add_argument("--overlaps", help="with --pod5: also write the overlaps found, for `nirai merge` (no second search needed)")
     r.add_argument("-o", "--out", required=True)
-    m_ = sub.add_parser("merge", help="improve base calls (Dorado fast or hac) with the calls of overlapping reads, using the overlaps `nirai triage --overlaps` found")
-    m_.add_argument("--overlaps", required=True); m_.add_argument("--calls", required=True, help="Dorado BAM/SAM (best with --emit-moves; needs pysam) or FASTQ(.gz) of the basecalled reads"); m_.add_argument("-o", "--out", required=True, help="merged reads, FASTA")
+    m_ = sub.add_parser("merge", help="improve base calls (Dorado fast or hac) with the calls of overlapping reads from both strands")
+    m_.add_argument("--overlaps", help="overlaps file of `nirai triage --overlaps`; needed only for --strands same and --earlier-only"); m_.add_argument("--calls", required=True, help="Dorado BAM/SAM (best with --emit-moves; needs pysam) or FASTQ(.gz) of the basecalled reads"); m_.add_argument("-o", "--out", required=True, help="merged reads, FASTA")
     m_.add_argument("--max-partners", type=int, default=8, help="partners voting per position"); m_.add_argument("--min-score", type=float, default=1.0, help="seeder pair score needed for a partner")
     m_.add_argument("--earlier-only", action="store_true", help="use only partners that arrived before the read, as in a live run (default: all basecalled partners)"); m_.add_argument("--threads", type=int, default=4)
+    m_.add_argument("--strands", choices=["both", "same"], default="both", help="both (default): partners from both strands, found by comparing the called letters with minimap2; same: the seeder's same-strand overlaps (faster, less accurate)"); m_.add_argument("--minimap2", default="minimap2", help="path of the minimap2 program")
     n_ = sub.add_parser("run", help="everything in one command: gate -> triage -> Dorado on the kept reads -> merge")
     n_.add_argument("pod5", nargs="+", help="POD5 files or folders (sorted by the time of their first read)"); n_.add_argument("-o", "--out", required=True, help="new output folder"); n_.add_argument("-D", type=int, default=5, help="wanted same-strand depth; use 10 for variant calling or assembly")
     n_.add_argument("--dorado", default="dorado", help="path of the Dorado program"); n_.add_argument("--model", default="fast", help="Dorado model name or folder: fast, hac, sup, or a path"); n_.add_argument("--device", default="auto", help="passed to Dorado: auto, cpu, cuda:0 ..."); n_.add_argument("--batchsize", type=int, default=0, help="passed to Dorado (0 = Dorado decides)")
@@ -111,8 +112,9 @@ def main(argv=None):
         run(a.pod5, a.out, a.D, a.dorado, a.model, a.device, a.gate, not a.no_merge, a.max_partners, a.batchsize, a.threads, a.index_chosen_only)
     elif a.cmd == "merge":
         from .merge import merge_file
-        s = merge_file(a.overlaps, a.calls, a.out, a.max_partners, a.min_score, a.earlier_only, a.threads)
-        print(f"{s['reads']} reads merged, {s['with_partner']} had a partner ({s['with_partner']/max(s['reads'],1)*100:.1f}%), {s['mean_partners']:.2f} partners per base on average; {s['passed_through']} reads not in the overlap file passed through unchanged")
+        if not a.overlaps and (a.strands == "same" or a.earlier_only): ap.error("--strands same and --earlier-only need --overlaps")
+        s = merge_file(a.overlaps, a.calls, a.out, a.max_partners, a.min_score, a.earlier_only, a.threads, a.strands, a.minimap2)
+        print(f"{s['reads']} reads merged ({s['strands']} strand{'s' * (s['strands'] == 'both')}), {s['with_partner']} had a partner ({s['with_partner']/max(s['reads'],1)*100:.1f}%), {s['mean_partners']:.2f} partners per base on average; {s['passed_through']} reads not in the overlap file passed through unchanged")
     elif a.cmd == "abundance":
         import collections
         from .amplicon import correct_abundance
